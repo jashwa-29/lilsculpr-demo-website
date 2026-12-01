@@ -1,361 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parents Portal - Lil Sculpr</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #f97316;
-      --primary-dk: #ea580c;
-      --secondary: #6366f1;
-      --bg: #f8f7ff;
-      --text: #1e1b18;
-      --muted: #6b7280;
-      --border: #e8e4f0;
-      --green: #22c55e;
-      --red: #ef4444;
-      --yellow: #f59e0b;
-      --radius: 12px;
-    }
-    
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 30px;
-    }
-
-    .logo {
-      height: 40px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      padding: 30px;
-      margin-bottom: 20px;
-    }
-
-    /* Form Styles */
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      transition: all 0.2s;
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dk);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Dashboard Layout */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 768px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stat-box {
-      background: #fff5eb;
-      border: 1px solid #fed7aa;
-      border-radius: 8px;
-      padding: 15px;
-      text-align: center;
-      margin-bottom: 15px;
-    }
-
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--primary-dk);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #ea580c;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 5px;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    .pill-green { background: #dcfce7; color: #166534; }
-    .pill-red { background: #fee2e2; color: #991b1b; }
-    .pill-yellow { background: #fef9c3; color: #854d0e; }
-    .pill-blue { background: #dbeafe; color: #1e40af; }
-
-    .table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .table th {
-      text-align: left;
-      padding: 12px 16px;
-      background: #f9fafb;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .table td {
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tabs {
-      display: flex;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      padding: 10px 20px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--muted);
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-      transition: all 0.2s;
-    }
-
-    .tab:hover {
-      color: var(--text);
-    }
-
-    .tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .batch-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .batch-card .batch-info {
-      flex: 1;
-    }
-
-    #loginView, #dashboardView {
-      display: none;
-    }
-
-    #loginView.active, #dashboardView.active {
-      display: block;
-    }
-
-    .toast {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: #333;
-      color: #fff;
-      padding: 15px 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      z-index: 1000;
-      opacity: 0;
-      transform: translateY(-20px);
-      transition: all 0.3s;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .loading-spinner {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(0,0,0,0.1);
-      border-radius: 50%;
-      border-top-color: var(--primary);
-      animation: spin 0.8s ease infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .text-center { text-align: center; }
-    .mt-20 { margin-top: 20px; }
-    .mb-10 { margin-bottom: 10px; }
-
-    /* Token breakdown styling */
-    .token-breakdown {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      font-size: 0.75rem;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .token-breakdown .available { color: var(--green); }
-    .token-breakdown .used { color: var(--muted); }
-    .token-breakdown .expired { color: var(--red); }
-
-    .booking-section {
-      margin-top: 15px;
-    }
-
-    .no-tokens-msg {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-
-    .certificate-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .certificate-item .cert-info {
-      flex: 1;
-    }
-
-    /* Responsive fixes */
-    @media (max-width: 600px) {
-      .batch-card {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .certificate-item {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .tabs {
-        flex-direction: column;
-        border-bottom: none;
-      }
-      .tab {
-        border-bottom: 2px solid var(--border);
-        margin-bottom: 2px;
-      }
-      .tab.active {
-        border-bottom-color: var(--primary);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/custom.css">
+    <script src="assets/js/config.js"></script>
 </head>
-<body>
+<body class="page-parents-portal">
+<!-- Googl Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK89945D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=886450287373984&ev=PageView&noscript=1" /></noscript>
 
 <div id="toast" class="toast">Message goes here</div>
 
@@ -396,7 +61,7 @@
       <div>
         <div class="card">
           <h3 id="childName" style="font-family: 'Nunito', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 5px;">Child Name</h3>
-          <p id="childDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Age 6 · Offline Class</p>
+          <p id="childDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Age 6 Â· Offline Class</p>
           
           <div style="border-top: 1px solid var(--border); padding-top: 15px; margin-bottom: 15px;">
             <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 5px;">Current Batch</div>
@@ -501,15 +166,14 @@
 </div>
 
 <script>
-  // ─── CONFIG ──────────────────────────────────────────────────────────────
+  // â”€â”€â”€ CONFIG â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // Use the production backend URL
-  const API_BASE = 'https://backend.lilsculpr.com/api/portal';
-  // For local development, uncomment this line and comment the one above:
- // const API_BASE = 'http://localhost:5000/api/portal';
+  const API_BASE = ((window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api') + '/portal';
+  // To point at another backend, edit assets/js/config.js
   
   let globalStudentId = localStorage.getItem('lilsculpr_portal_sid');
 
-  // ─── UTILITY FUNCTIONS ──────────────────────────────────────────────────
+  // â”€â”€â”€ UTILITY FUNCTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -519,7 +183,7 @@
   }
 
   function formatDate(dateStr) {
-    if (!dateStr) return '—';
+    if (!dateStr) return 'â€”';
     try {
       return new Date(dateStr).toLocaleDateString('en-IN', {
         weekday: 'short',
@@ -533,7 +197,7 @@
   }
 
   function formatDateTime(dateStr) {
-    if (!dateStr) return '—';
+    if (!dateStr) return 'â€”';
     try {
       return new Date(dateStr).toLocaleString('en-IN', {
         weekday: 'short',
@@ -548,7 +212,7 @@
     }
   }
 
-  // ─── TAB SWITCHING ──────────────────────────────────────────────────────
+  // â”€â”€â”€ TAB SWITCHING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   function switchTab(tabId, clickedElement) {
     // Remove active class from all tabs and content
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -574,7 +238,7 @@
     }
   }
 
-  // ─── LOGIN / LOGOUT ─────────────────────────────────────────────────────
+  // â”€â”€â”€ LOGIN / LOGOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function handleLogin(e) {
     e.preventDefault();
     const btn = document.getElementById('loginBtn');
@@ -596,13 +260,13 @@
         localStorage.setItem('lilsculpr_portal_sid', data.studentId);
         globalStudentId = data.studentId;
         loadDashboard();
-        showToast('✅ Login successful!');
+        showToast('âœ… Login successful!');
       } else {
-        showToast('❌ ' + (data.error || 'Login failed'));
+        showToast('âŒ ' + (data.error || 'Login failed'));
       }
     } catch (err) {
       console.error('Login error:', err);
-      showToast('❌ Server error. Please try again.');
+      showToast('âŒ Server error. Please try again.');
     }
     btn.textContent = 'Login to Portal';
     btn.disabled = false;
@@ -614,10 +278,10 @@
     document.getElementById('loginView').classList.add('active');
     document.getElementById('dashboardView').classList.remove('active');
     document.getElementById('userHeader').style.display = 'none';
-    showToast('👋 Logged out successfully');
+    showToast('ðŸ‘‹ Logged out successfully');
   }
 
-  // ─── DASHBOARD LOADING ──────────────────────────────────────────────────
+  // â”€â”€â”€ DASHBOARD LOADING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function loadDashboard() {
     if (!globalStudentId) {
       logout();
@@ -635,34 +299,34 @@
         
         renderDashboard(data);
       } else {
-        showToast('❌ Session expired. Please login again.');
+        showToast('âŒ Session expired. Please login again.');
         logout();
       }
     } catch (err) {
       console.error('Dashboard load error:', err);
-      showToast('❌ Error loading dashboard');
+      showToast('âŒ Error loading dashboard');
       logout();
     }
   }
 
-  // ─── RENDER DASHBOARD ──────────────────────────────────────────────────
+  // â”€â”€â”€ RENDER DASHBOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   function renderDashboard(data) {
     const s = data.student;
     
-    // ── Header ──
+    // â”€â”€ Header â”€â”€
     document.getElementById('headerName').textContent = s.parentName || 'Parent';
     
-    // ── Student Info ──
-    document.getElementById('childName').textContent = s.childName || '—';
+    // â”€â”€ Student Info â”€â”€
+    document.getElementById('childName').textContent = s.childName || 'â€”';
     document.getElementById('childDetails').textContent = 
-      `Age ${s.childAge || '—'} · ${s.classType === 'offline' ? '🏫 Offline' : '💻 Online'} Class`;
+      `Age ${s.childAge || 'â€”'} Â· ${s.classType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Class`;
     
     const dayLabel = s.dayId === 'monfri' ? 'Mon & Fri' :
                      s.dayId === 'tuethu' ? 'Tue & Thu' :
                      s.dayId === 'satsu' ? 'Sat & Sun' : s.dayId;
-    document.getElementById('batchInfo').textContent = `${dayLabel} (${s.time || '—'})`;
+    document.getElementById('batchInfo').textContent = `${dayLabel} (${s.time || 'â€”'})`;
     
-    // ── Pre-fill DOB ──
+    // â”€â”€ Pre-fill DOB â”€â”€
     if (s.dateOfBirth) {
       try {
         document.getElementById('profileDob').value = new Date(s.dateOfBirth).toISOString().split('T')[0];
@@ -671,20 +335,20 @@
       }
     }
     
-    // ── Token Count (CRITICAL FIX) ──
-    // ✅ Using data.tokens.available (correct field from API)
+    // â”€â”€ Token Count (CRITICAL FIX) â”€â”€
+    // âœ… Using data.tokens.available (correct field from API)
     const availableTokens = data.tokens?.available || 0;
     document.getElementById('tokenCount').textContent = availableTokens;
     
-    // ── Token Breakdown ──
+    // â”€â”€ Token Breakdown â”€â”€
     const breakdown = document.getElementById('tokenBreakdown');
     breakdown.innerHTML = `
-      <span class="available">✅ ${data.tokens?.available || 0} Available</span>
-      <span class="used">📚 ${data.tokens?.used || 0} Used</span>
-      <span class="expired">⏰ ${data.tokens?.expired || 0} Expired</span>
+      <span class="available">âœ… ${data.tokens?.available || 0} Available</span>
+      <span class="used">ðŸ“š ${data.tokens?.used || 0} Used</span>
+      <span class="expired">â° ${data.tokens?.expired || 0} Expired</span>
     `;
 
-    // ── Booking Section (Always show for request system) ──
+    // â”€â”€ Booking Section (Always show for request system) â”€â”€
     document.getElementById('bookingSection').style.display = 'block';
     document.getElementById('noTokensMsg').style.display = 'block';
     
@@ -702,7 +366,7 @@
     // Also fetch pending requests and prepend them to the booking list
     loadCompensationRequests(globalStudentId);
 
-    // ── Bookings List ──
+    // â”€â”€ Bookings List â”€â”€
     const bList = document.getElementById('bookingsList');
     bList.innerHTML = '';
     if (!data.compensations || data.compensations.length === 0) {
@@ -719,7 +383,7 @@
             <div class="batch-info">
               <div style="font-weight:600; margin-bottom:4px;">${formatDate(c.date)}</div>
               <div style="font-size:0.85rem; color:var(--muted);">
-                ${c.batchType === 'offline' ? '🏫 Offline' : '💻 Online'} · ${c.time || '—'}
+                ${c.batchType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${c.time || 'â€”'}
               </div>
             </div>
             <div>${statusPill}</div>
@@ -728,7 +392,7 @@
       });
     }
 
-    // ── Attendance ──
+    // â”€â”€ Attendance â”€â”€
     const aTbody = document.getElementById('attendanceTbody');
     aTbody.innerHTML = '';
     if (!data.attendance || data.attendance.length === 0) {
@@ -742,7 +406,7 @@
       });
     }
 
-    // ── Fees ──
+    // â”€â”€ Fees â”€â”€
     const fTbody = document.getElementById('feesTbody');
     fTbody.innerHTML = '';
     if (!data.fees || data.fees.length === 0) {
@@ -753,14 +417,14 @@
           ? `<span class="pill pill-green">Paid</span>` 
           : `<span class="pill pill-yellow">Pending</span>`;
         fTbody.innerHTML += `<tr>
-          <td><strong>${f.month || '—'} ${f.year || ''}</strong></td>
+          <td><strong>${f.month || 'â€”'} ${f.year || ''}</strong></td>
           <td>${p}</td>
-          <td>₹${(f.amount || 0).toLocaleString('en-IN')}</td>
+          <td>â‚¹${(f.amount || 0).toLocaleString('en-IN')}</td>
         </tr>`;
       });
     }
 
-    // ── Certificates ──
+    // â”€â”€ Certificates â”€â”€
     const cList = document.getElementById('certificatesList');
     cList.innerHTML = '';
     const levelHistory = s.levelHistory || [];
@@ -780,7 +444,7 @@
         cList.innerHTML += `
           <div class="certificate-item">
             <div class="cert-info">
-              <div style="font-weight:600; margin-bottom:4px;">Level ${h.level} Completion ✅</div>
+              <div style="font-weight:600; margin-bottom:4px;">Level ${h.level} Completion âœ…</div>
               <div style="font-size:0.85rem; color:var(--muted);">Completed on ${completedDate}</div>
             </div>
             <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" 
@@ -793,7 +457,7 @@
     }
   }
 
-  // ─── AVAILABLE BATCHES ──────────────────────────────────────────────────
+  // â”€â”€â”€ AVAILABLE BATCHES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function loadAvailableBatches() {
     const date = document.getElementById('makeupDate').value;
     if (!date) {
@@ -803,7 +467,7 @@
     }
 
     document.getElementById('availableBatchesContainer').innerHTML = 
-      '<p style="color:var(--muted); font-size:0.9rem;">⏳ Loading available slots...</p>';
+      '<p style="color:var(--muted); font-size:0.9rem;">â³ Loading available slots...</p>';
     
     try {
       const res = await fetch(`${API_BASE}/available-batches`);
@@ -815,14 +479,14 @@
           html = '<p style="color:var(--muted); font-size:0.9rem;">No open slots available for this day.</p>';
         } else {
           data.availableSlots.forEach(slot => {
-            const dayLabel = slot.dayLabel || slot.dayId || '—';
+            const dayLabel = slot.dayLabel || slot.dayId || 'â€”';
             html += `
               <div class="batch-card">
                 <div class="batch-info">
-                  <div style="font-weight:600; margin-bottom:4px;">⏰ ${slot.time || '—'}</div>
+                  <div style="font-weight:600; margin-bottom:4px;">â° ${slot.time || 'â€”'}</div>
                   <div style="font-size:0.85rem; color:var(--muted);">
-                    ${slot.type === 'offline' ? '🏫 Offline' : '💻 Online'} · ${dayLabel}
-                    · <span style="color: var(--green, #22c55e); font-weight: 600;">Open</span>
+                    ${slot.type === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${dayLabel}
+                    Â· <span style="color: var(--green, #22c55e); font-weight: 600;">Open</span>
                   </div>
                 </div>
                 <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" 
@@ -845,16 +509,16 @@
     }
   }
 
-  // ─── SUBMIT COMPENSATION REQUEST ───────────────────────────────────────
+  // â”€â”€â”€ SUBMIT COMPENSATION REQUEST â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function submitCompensationRequest(date, batchType, dayId, time) {
     if (!globalStudentId) {
-      showToast('❌ Please login first.');
+      showToast('âŒ Please login first.');
       return;
     }
     
     const reason = document.getElementById('makeupReason').value.trim();
     if (!reason) {
-      showToast('❌ Please enter a reason for the make-up class.');
+      showToast('âŒ Please enter a reason for the make-up class.');
       document.getElementById('makeupReason').focus();
       return;
     }
@@ -883,22 +547,22 @@
       const data = await res.json();
       
       if (data.success) {
-        showToast('✅ Request submitted successfully!');
+        showToast('âœ… Request submitted successfully!');
         document.getElementById('makeupDate').value = '';
         document.getElementById('makeupReason').value = '';
         document.getElementById('availableBatchesContainer').innerHTML = '';
         // Refresh dashboard after a short delay
         setTimeout(loadDashboard, 500);
       } else {
-        showToast('❌ ' + (data.error || 'Failed to submit request'));
+        showToast('âŒ ' + (data.error || 'Failed to submit request'));
       }
     } catch (err) {
       console.error('Request error:', err);
-      showToast('❌ Server error during submission');
+      showToast('âŒ Server error during submission');
     }
   }
 
-  // ─── LOAD COMPENSATION REQUESTS ────────────────────────────────────────
+  // â”€â”€â”€ LOAD COMPENSATION REQUESTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function loadCompensationRequests(studentId) {
     const requestApiUrl = API_BASE.replace('/portal', `/compensation-requests/student/${studentId}`);
     try {
@@ -923,7 +587,7 @@
               <div class="batch-info">
                 <div style="font-weight:600; margin-bottom:4px;">Requested: ${formatDate(req.requestedDate)}</div>
                 <div style="font-size:0.85rem; color:var(--muted);">
-                  ${req.requestedBatchType === 'offline' ? '🏫 Offline' : '💻 Online'} · ${req.requestedTime || '—'}
+                  ${req.requestedBatchType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${req.requestedTime || 'â€”'}
                 </div>
                 ${req.rejectionReason ? `<div style="font-size:0.8rem; color:#991b1b; margin-top:4px;">Reason: ${req.rejectionReason}</div>` : ''}
               </div>
@@ -942,12 +606,12 @@
     }
   }
 
-  // ─── UPDATE DOB ─────────────────────────────────────────────────────────
+  // â”€â”€â”€ UPDATE DOB â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function updateDob() {
     if (!globalStudentId) return;
     const dobInput = document.getElementById('profileDob').value;
     if (!dobInput) {
-      showToast('❌ Please select a date.');
+      showToast('âŒ Please select a date.');
       return;
     }
 
@@ -959,18 +623,18 @@
       });
       const data = await res.json();
       if (data.success) {
-        showToast('✅ Date of birth updated successfully!');
+        showToast('âœ… Date of birth updated successfully!');
         loadDashboard(); // reload to show updated age
       } else {
-        showToast('❌ ' + (data.error || 'Update failed'));
+        showToast('âŒ ' + (data.error || 'Update failed'));
       }
     } catch (err) {
       console.error('Update DOB error:', err);
-      showToast('❌ Server error during update');
+      showToast('âŒ Server error during update');
     }
   }
 
-  // ─── INIT ──────────────────────────────────────────────────────────────
+  // â”€â”€â”€ INIT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   document.addEventListener('DOMContentLoaded', () => {
     // Check if user is already logged in
     if (globalStudentId) {

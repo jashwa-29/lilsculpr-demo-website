@@ -2,6 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monthly Fee Portal - Lil Sculpr Academy</title>
@@ -558,6 +566,7 @@
       .step-label { display: none; }
     }
   </style>
+  <script src="assets/js/config.js"></script>
 </head>
 <body>
 
@@ -757,8 +766,8 @@
   <div class="overlay" id="processingOverlay">
     <div class="overlay-box">
       <div class="spinner"></div>
-      <h3>Processing Payment</h3>
-      <p>Please wait, do not close this window…</p>
+      <h3 id="overlayTitle">Processing Payment</h3>
+      <p id="overlayText">Please wait, do not close this window…</p>
       <div class="overlay-meta" id="overlayMeta">—</div>
     </div>
   </div>
@@ -767,8 +776,8 @@
 (function () {
   'use strict';
 
-  const API_BASE = 'https://backend.lilsculpr.com/api/fee-payment';
-  // Local dev: const API_BASE = 'http://localhost:5000/api/fee-payment';
+  const API_BASE = ((window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api') + '/fee-payment';
+  // To point at another backend, edit assets/js/config.js
 
   const $ = (id) => document.getElementById(id);
   const fmtINR = (n) => (Number(n) || 0).toLocaleString('en-IN');
@@ -1029,9 +1038,16 @@
     }
   });
 
-  // ─── VERIFY ─────────────────────────────────────────────
+  // ─── VERIFY (webhook-driven) ─────────────────────────────
+  // The Razorpay webhook is the single source of truth. We never write the
+  // FeeRecord here — we only check the signature and then poll /student-details
+  // until the webhook has flipped feeDetails.isPaid for the current month.
   async function verifyPayment(response, month, year, amount) {
+    const maxAttempts = 45;   // 45 x 2s = 90s
+    const pollInterval = 2000;
+
     try {
+      // 1. Signature check only (the backend marks nothing as paid here).
       const verifyRes = await fetch(API_BASE + '/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1045,16 +1061,48 @@
       });
       const data = await verifyRes.json();
 
-      $('processingOverlay').classList.remove('active');
-
-      if (data.success) {
-        toast('Payment confirmed! ' + month + ' ' + year + ' is paid.', 'success');
-        await refreshDetails();
-      } else {
+      if (!data.success) {
+        $('processingOverlay').classList.remove('active');
         toast(data.error || 'Payment verification failed.', 'error');
+        $('payBtn').disabled = false;
+        $('payBtnText').textContent = 'Pay ₹' + fmtINR(amount) + '';
+        return;
       }
+
+      // 2. Wait for the webhook to confirm.
+      toast('Payment received. Confirming with bank...', 'info');
+      $('overlayTitle').textContent = 'Confirming Payment';
+      $('overlayText').textContent = 'Payment received. Confirming with bank…';
+      $('payBtnText').textContent = 'Confirming…';
+
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        await new Promise(function (r) { setTimeout(r, pollInterval); });
+
+        const res = await fetch(API_BASE + '/student-details', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ enrollmentId: student.enrollmentId, contact1: student.contact1 })
+        });
+        const pd = await res.json();
+
+        if (pd.success && pd.feeDetails && pd.feeDetails.isPaid) {
+          $('processingOverlay').classList.remove('active');
+          toast('Payment confirmed! ' + month + ' ' + year + ' is paid.', 'success');
+          await refreshDetails();
+          $('payBtn').disabled = false;
+          $('payBtnText').textContent = 'Pay ₹' + fmtINR(amount) + '';
+          return;
+        }
+      }
+
+      // 3. Timed out — the webhook may still arrive later.
+      console.warn('⏳ Fee confirmation timed out — webhook still pending.');
+      $('processingOverlay').classList.remove('active');
+      toast('Payment received. Confirmation is taking longer than expected — it will reflect in your account shortly.', 'info');
+      await refreshDetails();
       $('payBtn').disabled = false;
       $('payBtnText').textContent = 'Pay ₹' + fmtINR(amount) + '';
+
     } catch (err) {
       console.error('Verification error:', err);
       $('processingOverlay').classList.remove('active');

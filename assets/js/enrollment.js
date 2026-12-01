@@ -1,9 +1,7 @@
 (function($) {
     "use strict";
-//    const BACKEND_BASE = 'http://localhost:5000/api';
-   const BACKEND_BASE = 'https://backend.lilsculpr.com/api';
+   const BACKEND_BASE = (window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api';
    const BACKEND_API = `${BACKEND_BASE}/enrollment`;
-    // const BACKEND_API = 'https://backend.lilsculpr.com/api/enrollment';
     
     // UI elements
     const form = '#admissionForm';
@@ -224,6 +222,30 @@
             const errorMessage = error.response?.data?.error || error.message || 'Failed to submit enrollment';
             throw new Error(errorMessage);
         }
+    }
+
+    // ═══ PAYMENT STATUS POLLING ═══════════════════════════
+    // The Razorpay webhook is the single source of truth for payment state.
+    // After checkout succeeds we poll a lightweight public endpoint until the
+    // backend confirms (paymentStatus === 'Completed') or rejects the payment
+    // (paymentStatus === 'Failed'). Never optimistically mark it paid here.
+    async function pollPaymentStatus(studentId, timeoutMs = 90000, intervalMs = 2000) {
+        const startedAt = Date.now();
+        while (Date.now() - startedAt < timeoutMs) {
+            try {
+                const res = await axios.get(`${BACKEND_API}/payment-status/${studentId}`);
+                if (res.data && res.data.success && res.data.student) {
+                    const status = res.data.student.paymentStatus;
+                    console.log('🔄 Payment status:', status);
+                    if (status === 'Completed') return { status: 'Completed', student: res.data.student };
+                    if (status === 'Failed') return { status: 'Failed', student: res.data.student };
+                }
+            } catch (err) {
+                console.warn('⚠️ Payment status poll failed, retrying...', err.message);
+            }
+            await new Promise(resolve => setTimeout(resolve, intervalMs));
+        }
+        return { status: 'Pending', student: null };
     }
 
     // ==================== UI FUNCTIONS ====================
@@ -461,9 +483,24 @@
                         }
 
                         const result = await submitEnrollment(formData);
-                        
-                        // Instead of showing a popup, we redirect to the success page!
-                        window.location.href = `success.html?enrollmentId=${result.student.enrollmentId}&paymentId=${response.razorpay_payment_id}`;
+                        const enrollmentId = result.student.enrollmentId;
+                        const studentId = result.student._id || result.student.id;
+
+                        // The webhook confirms the payment — poll until it does.
+                        submitBtn.text('Confirming Payment...');
+                        const confirmed = await pollPaymentStatus(studentId);
+
+                        if (confirmed.status === 'Completed') {
+                            window.location.href = `success.html?enrollmentId=${enrollmentId}&paymentId=${response.razorpay_payment_id}`;
+                        } else if (confirmed.status === 'Failed') {
+                            window.location.href = `failed.html?reason=${encodeURIComponent('Payment failed or was declined')}`;
+                        } else {
+                            // Timed out — the webhook may still land later. Send the
+                            // parent to the success page with a "pending" flag so the
+                            // page can explain that confirmation is still in progress.
+                            console.warn('⏳ Payment confirmation timed out — still pending.');
+                            window.location.href = `success.html?enrollmentId=${enrollmentId}&paymentId=${response.razorpay_payment_id}&pending=1`;
+                        }
                     } catch (submitError) {
                         alert('Enrollment failed: ' + submitError.message);
                         submitBtn.prop('disabled', false).text('🎨 Submit Admission Form');

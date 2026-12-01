@@ -1,7 +1,6 @@
 (function() {
   'use strict';
-const API_BASE = 'https://backend.lilsculpr.com/api/special-course';
-  // const API_BASE = 'http://localhost:5000/api/special-course';
+const API_BASE = ((window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api') + '/special-course';
   const WORKSHOP_NAME = 'Koi Fish Frame Art';
   const WORKSHOP_PRICE = 499;
   const WORKSHOP_DATE = '2026-08-08';
@@ -247,51 +246,67 @@ const API_BASE = 'https://backend.lilsculpr.com/api/special-course';
 
     try {
       const registerResult = await registerWorkshop(formData);
-
-      if (!registerResult.success) {
-        throw { message: registerResult.message || 'Registration failed' };
-      }
+      if (!registerResult.success) throw { message: registerResult.message || 'Registration failed' };
 
       const registrationId = registerResult.data.registrationId;
       showStatus('✅ Registration created! Creating payment order...', 'info');
 
       const orderResult = await createPaymentOrder(registrationId);
-
-      if (!orderResult.success) {
-        throw { message: orderResult.message || 'Failed to create payment order' };
-      }
+      if (!orderResult.success) throw { message: orderResult.message || 'Failed to create payment order' };
 
       showStatus('💳 Opening payment gateway...', 'info');
-
       const paymentResponse = await openRazorpay(orderResult, registrationId);
 
-      showStatus('✅ Payment successful! Verifying...', 'info');
-
-      const verifyResult = await verifyPayment({
+      showStatus('✅ Payment received. Confirming with bank...', 'info');
+      await verifyPayment({
         razorpay_payment_id: paymentResponse.razorpay_payment_id,
         razorpay_order_id: paymentResponse.razorpay_order_id,
         razorpay_signature: paymentResponse.razorpay_signature,
-        registrationId: registrationId
+        registrationId: registrationId,
       });
 
-      if (verifyResult.success) {
+      // ⚠️ Poll until the Razorpay webhook confirms the payment
+      const final = await pollRegistrationStatus(registrationId);
+
+      if (final.status === 'registered' && final.payment_status === 'paid') {
         setLoading(false);
         showSuccessModal();
         form.reset();
         document.getElementById('paymentConfirm').checked = false;
         checkSlotAvailability();
+      } else if (final.status === 'timeout') {
+        setLoading(false);
+        showFailureModal('Payment received. Confirmation is taking longer than expected. Please check your email in a few minutes or contact support.');
       } else {
-        throw { message: verifyResult.message || 'Payment verification failed' };
+        setLoading(false);
+        showFailureModal(final.message || 'Payment could not be confirmed.');
       }
-
     } catch (error) {
       console.error('Workshop registration error:', error);
       setLoading(false);
-      showFailureModal(error.message || 'Something went wrong. Please try again.');
+      showFailureModal(error.message || 'Something went wrong.');
     } finally {
       setLoading(false);
     }
   });
+
+  // ── Poll the registration until the webhook confirms the payment ──
+  async function pollRegistrationStatus(registrationId, timeoutMs) {
+    const t = timeoutMs || 90000; // 90 seconds
+    const start = Date.now();
+    while (Date.now() - start < t) {
+      try {
+        const r = await axios.get(API_BASE + '/' + registrationId);
+        const d = r.data && r.data.data;
+        if (d) {
+          if (d.status === 'registered' && d.payment_status === 'paid') return d;
+          if (d.status === 'cancelled' || d.payment_status === 'failed') return d;
+        }
+      } catch (e) { /* transient */ }
+      await new Promise(function(res) { setTimeout(res, 2000); });
+    }
+    return { status: 'timeout' };
+  }
 
   document.getElementById('successModalBtn').addEventListener('click', hideSuccessModal);
   document.getElementById('failureModalBtn').addEventListener('click', hideFailureModal);

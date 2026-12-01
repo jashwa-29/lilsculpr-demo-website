@@ -1,0 +1,1386 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <title>My Account &amp; Orders | Lil Sculpr Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in or create your Lil Sculpr shop account to check out faster and track your orders.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Catamaran:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <style>
+    .acct-nav { display: flex; flex-direction: column; gap: 6px; }
+    .acct-nav button {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; text-align: left;
+      font-family: var(--title-font); font-weight: 700; font-size: 14px;
+      color: #7a6f66; background: transparent; border: none;
+      padding: 12px 16px; border-radius: 12px; cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+    .acct-nav button:hover { background: #FAF5EC; }
+    .acct-nav button.active { background: #FAF5EC; color: #D36C45; }
+    .acct-nav button i { width: 18px; text-align: center; }
+    .acct-panel { display: none; }
+    .acct-panel.active { display: block; }
+    .tracker { display: flex; align-items: flex-start; gap: 0; margin: 16px 0 4px; }
+    .tracker-step { flex: 1; text-align: center; position: relative; }
+    .tracker-step::before {
+      content: ''; position: absolute; top: 13px; left: 0; right: 50%;
+      height: 3px; background: #efe6d9;
+    }
+    .tracker-step::after {
+      content: ''; position: absolute; top: 13px; left: 50%; right: 0;
+      height: 3px; background: #efe6d9;
+    }
+    .tracker-step:first-child::before,
+    .tracker-step:last-child::after { display: none; }
+    .tracker-dot {
+      position: relative; z-index: 1;
+      width: 29px; height: 29px; border-radius: 50%;
+      background: #fff; border: 3px solid #e6dccd;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #b3a89c; font-size: 11px;
+    }
+    .tracker-step.done .tracker-dot { background: #1e7e34; border-color: #1e7e34; color: #fff; }
+    .tracker-step.current .tracker-dot { background: #D36C45; border-color: #D36C45; color: #fff; box-shadow: 0 0 0 4px rgba(211,108,69,.18); }
+    .tracker-step.done::before, .tracker-step.done::after,
+    .tracker-step.current::before { background: #1e7e34; }
+    .tracker-label { font-family: var(--para-font); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #9b9086; margin-top: 6px; }
+    .tracker-step.done .tracker-label, .tracker-step.current .tracker-label { color: #4A3C31; }
+    .order-detail { display: none; border-top: 1px dashed #efe6d9; margin-top: 14px; padding-top: 14px; }
+    .order-detail.open { display: block; }
+    .detail-line { display: flex; justify-content: space-between; font-family: var(--para-font); font-size: 13px; color: #7a6f66; padding: 4px 0; }
+    .address-card { border: 1px solid #efe6d9; border-radius: 14px; padding: 16px; margin-bottom: 12px; position: relative; }
+    .address-card.default { border-color: #D36C45; background: #FFFBF6; }
+    .address-card .badge-default { position: absolute; top: 12px; right: 12px; font-size: 10px; background: #D36C45; color: #fff; padding: 3px 10px; border-radius: 50px; font-family: var(--para-font); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+    .address-card p { font-family: var(--para-font); font-size: 13px; color: #7a6f66; margin: 2px 0; }
+
+    /* ───────── ENHANCED AUTH & BENEFITS STYLING ───────── */
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #efe4d6;
+      border-radius: 26px;
+      padding: 36px 38px;
+      box-shadow: 0 16px 45px rgba(74, 60, 49, 0.08);
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (max-width: 575px) {
+      .auth-card { padding: 26px 20px; }
+    }
+    .auth-pill-nav {
+      display: inline-flex;
+      background: #FAF5EC;
+      padding: 5px;
+      border-radius: 50px;
+      border: 1px solid #ebd9c8;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .auth-pill-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--title-font);
+      font-weight: 800;
+      font-size: 14px;
+      color: #8c7e73;
+      padding: 10px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .2s ease;
+    }
+    .auth-pill-btn:hover { color: #D36C45; }
+    .auth-pill-btn.active {
+      background: #ffffff;
+      color: #D36C45;
+      box-shadow: 0 4px 14px rgba(211, 108, 69, 0.16);
+    }
+    .auth-form-title {
+      font-family: var(--title-font);
+      font-size: 24px;
+      font-weight: 800;
+      color: #4A3C31;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .auth-form-subtitle {
+      font-family: var(--para-font);
+      font-size: 14px;
+      color: #8a7c70;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .form-group-custom { margin-bottom: 18px; }
+    .custom-label {
+      display: block;
+      font-family: var(--title-font);
+      font-size: 13px;
+      font-weight: 700;
+      color: #4A3C31;
+      margin-bottom: 7px;
+      letter-spacing: .2px;
+    }
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-with-icon .field-icon {
+      position: absolute;
+      left: 16px;
+      color: #a89a8e;
+      font-size: 15px;
+      pointer-events: none;
+      transition: color .2s ease;
+    }
+    .input-with-icon:focus-within .field-icon { color: #D36C45; }
+    .custom-input {
+      width: 100%;
+      height: 48px;
+      background: #FFFDF9;
+      border: 1.5px solid #ebd9c8;
+      border-radius: 14px;
+      padding: 0 44px 0 44px;
+      font-family: var(--para-font);
+      font-size: 14px;
+      color: #4A3C31;
+      transition: all .2s ease;
+    }
+    .custom-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #D36C45;
+      box-shadow: 0 0 0 4px rgba(211, 108, 69, 0.12);
+    }
+    .custom-input::placeholder { color: #b8aba1; }
+    .toggle-password-btn {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: #9f9185;
+      padding: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      border-radius: 8px;
+      transition: color .15s ease;
+    }
+    .toggle-password-btn:hover { color: #D36C45; }
+    .password-hint {
+      display: block;
+      font-family: var(--para-font);
+      font-size: 12px;
+      color: #9f9185;
+      margin-top: 5px;
+    }
+    .auth-submit-btn {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, #D36C45 0%, #e27d56 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-family: var(--title-font);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: .3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(211, 108, 69, 0.32);
+      transition: all .22s ease;
+      margin-top: 24px;
+    }
+    .auth-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(211, 108, 69, 0.42);
+      color: #fff;
+    }
+    .auth-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    /* Sign-In specific polish */
+    .auth-security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(30, 126, 52, 0.08);
+      border: 1px solid rgba(30, 126, 52, 0.18);
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-family: var(--para-font);
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e7e34;
+      margin-bottom: 14px;
+    }
+    .auth-form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .custom-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--para-font);
+      font-size: 13px;
+      color: #7b6d61;
+      cursor: pointer;
+      margin: 0;
+      user-select: none;
+    }
+    .custom-check-label input[type="checkbox"] {
+      accent-color: #D36C45;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .auth-forgot-link {
+      font-family: var(--para-font);
+      font-size: 13px;
+      font-weight: 700;
+      color: #D36C45;
+      text-decoration: none;
+      transition: opacity .15s ease;
+    }
+    .auth-forgot-link:hover {
+      text-decoration: underline;
+      color: #b8542e;
+    }
+    .auth-switch-prompt {
+      text-align: center;
+      margin-top: 18px;
+      font-family: var(--para-font);
+      font-size: 13px;
+      color: #7b6d61;
+    }
+    .auth-switch-prompt button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--title-font);
+      font-weight: 800;
+      color: #D36C45;
+      cursor: pointer;
+      margin-left: 4px;
+      text-decoration: underline;
+    }
+    .auth-switch-prompt button:hover {
+      color: #034395;
+    }
+
+    .auth-footer-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed #ebd9c8;
+      font-family: var(--para-font);
+      font-size: 12px;
+      color: #8c7e73;
+      text-align: center;
+    }
+    .auth-footer-notice a {
+      color: #D36C45;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    /* ─── BENEFITS SHOWCASE PANEL ─── */
+    .benefits-showcase-panel {
+      background: linear-gradient(160deg, #FAF4EB 0%, #FFF9F3 50%, #F5ECE0 100%);
+      border: 1px solid #ebd9c8;
+      border-radius: 26px;
+      padding: 38px 36px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(74, 60, 49, 0.05);
+    }
+    .benefits-showcase-panel::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(211, 108, 69, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .benefits-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--para-font);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #D36C45;
+      background: rgba(211, 108, 69, 0.1);
+      padding: 6px 14px;
+      border-radius: 50px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .benefits-main-title {
+      font-family: var(--title-font);
+      font-size: 26px;
+      font-weight: 800;
+      color: #4A3C31;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .benefits-main-desc {
+      font-family: var(--para-font);
+      font-size: 14px;
+      color: #7b6d61;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .benefit-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .benefit-item-card {
+      background: #ffffff;
+      border: 1px solid #eedecf;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .benefit-item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(74, 60, 49, 0.08);
+      border-color: #D36C45;
+    }
+    .benefit-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .bg-terracotta { background: rgba(211, 108, 69, 0.12); color: #D36C45; }
+    .bg-saffron { background: rgba(248, 180, 74, 0.18); color: #d98818; }
+    .bg-navy { background: rgba(3, 67, 149, 0.12); color: #034395; }
+    .bg-sage { background: rgba(30, 126, 52, 0.12); color: #1e7e34; }
+
+    .benefit-title {
+      font-family: var(--title-font);
+      font-size: 15px;
+      font-weight: 800;
+      color: #4A3C31;
+      margin: 0 0 3px;
+    }
+    .benefit-desc {
+      font-family: var(--para-font);
+      font-size: 13px;
+      color: #7a6e63;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .benefits-trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px dashed #e6d4c1;
+      border-radius: 14px;
+      gap: 10px;
+    }
+    .trust-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--para-font);
+      font-size: 11px;
+      font-weight: 700;
+      color: #6d6054;
+    }
+    .trust-badge-item i { color: #D36C45; font-size: 12px; }
+    .trust-badge-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #cbb8a5;
+    }
+    @media (max-width: 575px) {
+      .benefits-trust-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .trust-badge-dot { display: none; }
+    }
+  </style>
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+  <div class="preloader"><div class="preloader-inner"><img src="assets/img/logo.webp" alt="Lil Sculpr" width="188"></div></div>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK89945D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <script src="assets/js/header.js"></script>
+
+  <main>
+    <section class="shop-page-hero">
+      <div class="container text-center">
+        <span class="eyebrow"><i class="fal fa-user-circle"></i> My Account</span>
+        <h1 id="accountHeroTitle">Welcome Back</h1>
+        <p id="accountHeroText">Sign in to check out faster and keep an eye on every order.</p>
+      </div>
+    </section>
+
+    <section style="padding: 55px 0 90px;">
+      <div class="container">
+
+        <!-- ───────── LOGGED OUT: AUTH ───────── -->
+        <div id="authWrap" style="display:none;">
+          <div class="row align-items-stretch justify-content-center g-4 g-xl-5 auth-container-row">
+            
+            <!-- LEFT COLUMN: AUTH FORM CARD -->
+            <div class="col-lg-6 col-md-11">
+              <div class="auth-card">
+                <div class="auth-card-header">
+                  <div class="auth-pill-nav">
+                    <button type="button" class="auth-pill-btn active" data-auth-tab="login">
+                      <i class="fal fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <button type="button" class="auth-pill-btn" data-auth-tab="register">
+                      <i class="fal fa-user-plus"></i> Create Account
+                    </button>
+                  </div>
+                  <h2 class="auth-form-title" id="authFormTitle">Sign In to Your Account</h2>
+                  <p class="auth-form-subtitle" id="authFormSubtitle">Access saved carts, track deliveries, and manage your clay workshop orders.</p>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" autocomplete="on" class="auth-form-body">
+                  <div class="auth-security-badge">
+                    <i class="fal fa-shield-alt"></i>
+                    <span>Secure Artist &amp; Member Portal</span>
+                  </div>
+
+                  <div class="form-group-custom">
+                    <label class="custom-label" for="loginEmail">Email Address</label>
+                    <div class="input-with-icon">
+                      <i class="fal fa-envelope field-icon"></i>
+                      <input class="custom-input" type="email" id="loginEmail" placeholder="e.g. jashwa4673@gmail.com" autocomplete="email" required>
+                    </div>
+                  </div>
+
+                  <div class="form-group-custom">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label class="custom-label mb-0" for="loginPassword">Password</label>
+                    </div>
+                    <div class="input-with-icon">
+                      <i class="fal fa-lock-alt field-icon"></i>
+                      <input class="custom-input" type="password" id="loginPassword" placeholder="•••••••••" autocomplete="current-password" required>
+                      <button type="button" class="toggle-password-btn" aria-label="Toggle password visibility" onclick="togglePasswordVis('loginPassword', this)">
+                        <i class="fal fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="auth-form-options">
+                    <label class="custom-check-label">
+                      <input type="checkbox" id="rememberMe" checked>
+                      <span>Keep me signed in</span>
+                    </label>
+                    <a href="javascript:void(0);" class="auth-forgot-link" onclick="Shop.toast('Please contact support@lilsculpr.com to reset your password.', 'info')">
+                      Forgot password?
+                    </a>
+                  </div>
+
+                  <button type="submit" class="auth-submit-btn" id="loginBtn">
+                    <span>Sign In to Account</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+
+                  <div class="auth-switch-prompt">
+                    <span>Don't have an account yet?</span>
+                    <button type="button" onclick="document.querySelector('[data-auth-tab=register]').click()">
+                      Create one now
+                    </button>
+                  </div>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" autocomplete="on" class="auth-form-body" style="display:none;">
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <div class="form-group-custom">
+                        <label class="custom-label" for="regFirst">First Name</label>
+                        <div class="input-with-icon">
+                          <i class="fal fa-user field-icon"></i>
+                          <input class="custom-input" type="text" id="regFirst" placeholder="John" autocomplete="given-name" required>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group-custom">
+                        <label class="custom-label" for="regLast">Last Name</label>
+                        <div class="input-with-icon">
+                          <i class="fal fa-user field-icon"></i>
+                          <input class="custom-input" type="text" id="regLast" placeholder="Doe" autocomplete="family-name" required>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group-custom">
+                    <label class="custom-label" for="regEmail">Email Address</label>
+                    <div class="input-with-icon">
+                      <i class="fal fa-envelope field-icon"></i>
+                      <input class="custom-input" type="email" id="regEmail" placeholder="yourname@domain.com" autocomplete="email" required>
+                    </div>
+                  </div>
+
+                  <div class="form-group-custom">
+                    <label class="custom-label" for="regPhone">Phone Number</label>
+                    <div class="input-with-icon">
+                      <i class="fal fa-phone-alt field-icon"></i>
+                      <input class="custom-input" type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel" required>
+                    </div>
+                  </div>
+
+                  <div class="form-group-custom">
+                    <label class="custom-label" for="regPassword">Create Password</label>
+                    <div class="input-with-icon">
+                      <i class="fal fa-lock-alt field-icon"></i>
+                      <input class="custom-input" type="password" id="regPassword" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+                      <button type="button" class="toggle-password-btn" aria-label="Toggle password visibility" onclick="togglePasswordVis('regPassword', this)">
+                        <i class="fal fa-eye"></i>
+                      </button>
+                    </div>
+                    <span class="password-hint"><i class="fal fa-info-circle"></i> Must be at least 6 characters long.</span>
+                  </div>
+
+                  <button type="submit" class="auth-submit-btn" id="registerBtn">
+                    <span>Create My Account</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+
+                  <div class="auth-switch-prompt">
+                    <span>Already have an account?</span>
+                    <button type="button" onclick="document.querySelector('[data-auth-tab=login]').click()">
+                      Sign in here
+                    </button>
+                  </div>
+                </form>
+
+                <div class="auth-footer-notice">
+                  <i class="fal fa-shield-check"></i>
+                  <span>By continuing, you agree to our <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a>.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: WHY CREATE AN ACCOUNT / BENEFITS SHOWCASE -->
+            <div class="col-lg-6 col-md-11">
+              <div class="benefits-showcase-panel">
+                <div class="benefits-badge">
+                  <i class="fas fa-sparkles"></i> LIL SCULPR PERKS
+                </div>
+                <h3 class="benefits-main-title">Crafting made joyful &amp; seamless</h3>
+                <p class="benefits-main-desc">
+                  Join hundreds of sculptors, hobbyists &amp; artists getting the most out of every creation with a dedicated Lil Sculpr account.
+                </p>
+
+                <div class="benefit-cards-grid">
+                  <div class="benefit-item-card">
+                    <div class="benefit-icon-wrapper bg-terracotta">
+                      <i class="fal fa-shipping-fast"></i>
+                    </div>
+                    <div class="benefit-item-content">
+                      <h4 class="benefit-title">Track Orders Live</h4>
+                      <p class="benefit-desc">Live milestone updates from our artisan studio straight to your doorstep.</p>
+                    </div>
+                  </div>
+
+                  <div class="benefit-item-card">
+                    <div class="benefit-icon-wrapper bg-saffron">
+                      <i class="fal fa-bolt"></i>
+                    </div>
+                    <div class="benefit-item-content">
+                      <h4 class="benefit-title">Speedy 1-Click Checkout</h4>
+                      <p class="benefit-desc">Save multiple delivery addresses &amp; details for instant, breeze checkout.</p>
+                    </div>
+                  </div>
+
+                  <div class="benefit-item-card">
+                    <div class="benefit-icon-wrapper bg-navy">
+                      <i class="fal fa-layer-group"></i>
+                    </div>
+                    <div class="benefit-item-content">
+                      <h4 class="benefit-title">Quick Clay &amp; Kit Re-orders</h4>
+                      <p class="benefit-desc">Restock your favorite tools, glazes, and clay blends in just a few taps.</p>
+                    </div>
+                  </div>
+
+                  <div class="benefit-item-card">
+                    <div class="benefit-icon-wrapper bg-sage">
+                      <i class="fal fa-badge-percent"></i>
+                    </div>
+                    <div class="benefit-item-content">
+                      <h4 class="benefit-title">Receipts &amp; Member Deals</h4>
+                      <p class="benefit-desc">Instant digital invoices, delivery tracking, plus early access to new kit drops.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TRUST STRIP -->
+                <div class="benefits-trust-strip">
+                  <div class="trust-badge-item">
+                    <i class="fal fa-lock"></i>
+                    <span>256-bit Encrypted</span>
+                  </div>
+                  <div class="trust-badge-dot"></div>
+                  <div class="trust-badge-item">
+                    <i class="fal fa-truck"></i>
+                    <span>Pan-India Delivery</span>
+                  </div>
+                  <div class="trust-badge-dot"></div>
+                  <div class="trust-badge-item">
+                    <i class="fal fa-heart"></i>
+                    <span>100% Non-Toxic Clay</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ───────── LOGGED IN: DASHBOARD ───────── -->
+        <div id="dashboardWrap" style="display:none;">
+          <div class="row g-4">
+            <div class="col-lg-4 col-xl-3">
+              <div class="shop-card">
+                <div class="text-center mb-3">
+                  <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D36C45,#e8835c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--title-font);font-weight:800;font-size:24px;" id="avatarInitials">LS</div>
+                  <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:17px;margin:12px 0 2px;" id="acctName">—</h3>
+                  <p style="font-family:var(--para-font);font-size:12px;color:#9b9086;margin:0;" id="acctEmail">—</p>
+                </div>
+                <div class="acct-nav">
+                  <button type="button" class="active" data-panel="orders"><i class="fal fa-box"></i> My Orders</button>
+                  <button type="button" data-panel="profile"><i class="fal fa-user-edit"></i> Profile</button>
+                  <button type="button" data-panel="addresses"><i class="fal fa-map-marker-alt"></i> Addresses</button>
+                  <button type="button" data-panel="logout" id="logoutBtn" style="color:#c0392b;"><i class="fal fa-sign-out-alt"></i> Sign Out</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-8 col-xl-9">
+              <!-- ORDERS -->
+              <div class="acct-panel active" id="panel-orders">
+                <div class="shop-card">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:18px;margin:0;">
+                      <i class="fal fa-box" style="color:#D36C45;"></i> Your Orders
+                    </h3>
+                    <button type="button" class="shop-btn shop-btn-ghost" id="refreshOrders" style="padding:8px 16px;font-size:13px;">
+                      <i class="fal fa-sync-alt"></i> Refresh
+                    </button>
+                  </div>
+                  <div id="ordersLoading" style="text-align:center;padding:30px 0;">
+                    <div class="shop-spinner" style="width:34px;height:34px;border-width:3px;"></div>
+                  </div>
+                  <div id="ordersEmpty" style="display:none;">
+                    <div class="shop-empty" style="padding:40px 10px;">
+                      <div class="icon">📦</div>
+                      <h3>No orders yet</h3>
+                      <p>When you place your first order it will show up here with live tracking.</p>
+                      <a href="shop.html" class="shop-btn shop-btn-primary">Start Shopping</a>
+                    </div>
+                  </div>
+                  <div id="ordersList"></div>
+                </div>
+              </div>
+
+              <!-- PROFILE -->
+              <div class="acct-panel" id="panel-profile">
+                <div class="shop-card">
+                  <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:18px;margin:0 0 18px;">
+                    <i class="fal fa-user-edit" style="color:#D36C45;"></i> Profile Details
+                  </h3>
+                  <form id="profileForm">
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="profFirst">First Name</label>
+                        <input class="shop-input" type="text" id="profFirst" required>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="profLast">Last Name</label>
+                        <input class="shop-input" type="text" id="profLast" required>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="shop-label" for="profEmail">Email (cannot be changed)</label>
+                      <input class="shop-input" type="email" id="profEmail" disabled style="opacity:.7;">
+                    </div>
+                    <div class="mb-3">
+                      <label class="shop-label" for="profPhone">Phone</label>
+                      <input class="shop-input" type="tel" id="profPhone" required>
+                    </div>
+                    <button type="submit" class="shop-btn shop-btn-primary" id="saveProfileBtn">
+                      <i class="fal fa-check"></i> Save Changes
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- ADDRESSES -->
+              <div class="acct-panel" id="panel-addresses">
+                <div class="shop-card mb-4">
+                  <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:18px;margin:0 0 16px;">
+                    <i class="fal fa-map-marker-alt" style="color:#D36C45;"></i> Saved Addresses
+                  </h3>
+                  <div id="addressList"></div>
+                  <p id="noAddresses" style="font-family:var(--para-font);font-size:14px;color:#9b9086;display:none;">
+                    You haven't saved any addresses yet.
+                  </p>
+                </div>
+
+                <div class="shop-card">
+                  <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:16px;margin:0 0 16px;">
+                    <i class="fal fa-plus-circle" style="color:#D36C45;"></i> Add New Address
+                  </h3>
+                  <form id="addressForm">
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="addrLabel">Label</label>
+                        <input class="shop-input" type="text" id="addrLabel" placeholder="Home / Work" value="Home">
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="addrFullName">Full Name</label>
+                        <input class="shop-input" type="text" id="addrFullName" required>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="addrPhone">Phone</label>
+                        <input class="shop-input" type="tel" id="addrPhone" required>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label class="shop-label" for="addrLine1">Address Line 1</label>
+                        <input class="shop-input" type="text" id="addrLine1" required>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="shop-label" for="addrLine2">Address Line 2 <span style="font-weight:400;color:#a99e94;">(optional)</span></label>
+                      <input class="shop-input" type="text" id="addrLine2">
+                    </div>
+                    <div class="row">
+                      <div class="col-md-4 mb-3">
+                        <label class="shop-label" for="addrCity">City</label>
+                        <input class="shop-input" type="text" id="addrCity" required>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label class="shop-label" for="addrState">State</label>
+                        <input class="shop-input" type="text" id="addrState" required>
+                      </div>
+                      <div class="col-md-4 mb-3">
+                        <label class="shop-label" for="addrPincode">Pincode</label>
+                        <input class="shop-input" type="text" id="addrPincode" inputmode="numeric" maxlength="6" required>
+                      </div>
+                    </div>
+                    <div class="form-check mb-3">
+                      <input class="form-check-input" type="checkbox" id="addrDefault">
+                      <label class="form-check-label" for="addrDefault" style="font-family:var(--para-font);font-size:13px;color:#7a6f66;">Make this my default address</label>
+                    </div>
+                    <button type="submit" class="shop-btn shop-btn-primary" id="saveAddressBtn">
+                      <i class="fal fa-plus"></i> Add Address
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <a href="https://wa.me/919600443185" class="whatsapp-float" target="_blank" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <div id="footer-placeholder"></div>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/jquery-3.5.0.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/main.min.js"></script>
+  <script src="assets/js/shop-shared.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var redirectTo = new URLSearchParams(window.location.search).get('redirect') || '';
+      var customer = null;
+      var orders = [];
+      var orderDetails = {}; // orderId -> full order
+      var pollTimers = {};
+
+      var $auth = document.getElementById('authWrap');
+      var $dash = document.getElementById('dashboardWrap');
+
+      function val(id) { return (document.getElementById(id).value || '').trim(); }
+      function esc(s) { return Shop.escapeHtml(s); }
+
+      // ─── AUTH TABS ─────────────────────────────
+      document.querySelectorAll('[data-auth-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-auth-tab]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var tab = btn.getAttribute('data-auth-tab');
+          var isLogin = tab === 'login';
+          document.getElementById('loginForm').style.display = isLogin ? '' : 'none';
+          document.getElementById('registerForm').style.display = isLogin ? 'none' : '';
+          
+          var titleEl = document.getElementById('authFormTitle');
+          var subEl = document.getElementById('authFormSubtitle');
+          if (titleEl && subEl) {
+            if (isLogin) {
+              titleEl.textContent = 'Sign In to Your Account';
+              subEl.textContent = 'Access saved carts, track deliveries, and manage your clay workshop orders.';
+            } else {
+              titleEl.textContent = 'Create Your Lil Sculpr Account';
+              subEl.textContent = 'Join in 30 seconds for instant tracking, saved addresses, and member perks.';
+            }
+          }
+        });
+      });
+
+      window.togglePasswordVis = function (inputId, btn) {
+        var input = document.getElementById(inputId);
+        if (!input) return;
+        var icon = btn.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          if (icon) { icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); }
+        } else {
+          input.type = 'password';
+          if (icon) { icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+        }
+      };
+
+      function afterAuth(token, cust) {
+        Shop.setSession(token, cust);
+        customer = cust;
+        if (redirectTo) {
+          window.location.href = redirectTo;
+        } else {
+          window.location.reload();
+        }
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('loginBtn');
+        btn.disabled = true;
+        Shop.api('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: val('loginEmail'), password: document.getElementById('loginPassword').value })
+        }).then(function (d) {
+          Shop.toast('Welcome back!', 'success');
+          afterAuth(d.token, d.customer);
+        }).catch(function (err) {
+          btn.disabled = false;
+          Shop.toast(err.message || 'Sign in failed.', 'error');
+        });
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('registerBtn');
+        btn.disabled = true;
+        Shop.api('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            firstName: val('regFirst'),
+            lastName: val('regLast'),
+            email: val('regEmail'),
+            phone: val('regPhone'),
+            password: document.getElementById('regPassword').value,
+          })
+        }).then(function (d) {
+          Shop.toast('Account created. Welcome to Lil Sculpr!', 'success');
+          afterAuth(d.token, d.customer);
+        }).catch(function (err) {
+          btn.disabled = false;
+          Shop.toast(err.message || 'Could not create account.', 'error');
+        });
+      });
+
+      // ─── PANEL NAV ─────────────────────────────
+      document.querySelectorAll('[data-panel]').forEach(function (btn) {
+        var panel = btn.getAttribute('data-panel');
+        if (panel === 'logout') return;
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-panel]').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.acct-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('panel-' + panel).classList.add('active');
+        });
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        Shop.clearSession();
+        window.location.href = 'account.html';
+      });
+
+      // ─── RENDER ACCOUNT ────────────────────────
+      function initials(c) {
+        return ((c.firstName || '')[0] || '') + ((c.lastName || '')[0] || '');
+      }
+      function fullName(c) { return ((c.firstName || '') + ' ' + (c.lastName || '')).trim(); }
+
+      function renderCustomer(c) {
+        customer = c;
+        Shop.setSession(Shop.getToken(), c);
+        document.getElementById('avatarInitials').textContent = (initials(c) || 'LS').toUpperCase();
+        document.getElementById('acctName').textContent = fullName(c);
+        document.getElementById('acctEmail').textContent = c.email || '';
+        document.getElementById('accountHeroTitle').textContent = 'Hi, ' + (c.firstName || 'there') + '!';
+        document.getElementById('accountHeroText').textContent = 'Track orders, manage addresses and update your details.';
+
+        document.getElementById('profFirst').value = c.firstName || '';
+        document.getElementById('profLast').value = c.lastName || '';
+        document.getElementById('profEmail').value = c.email || '';
+        document.getElementById('profPhone').value = c.phone || '';
+        document.getElementById('addrFullName').value = fullName(c);
+        document.getElementById('addrPhone').value = c.phone || '';
+
+        renderAddresses(c.addresses || []);
+      }
+
+      function statusPillClass(status) {
+        var map = {
+          pending: 'pending', payment_confirming: 'confirming', paid: 'paid',
+          failed: 'failed', refunded: 'refunded',
+          confirmed: 'confirmed', processing: 'processing',
+          shipped: 'shipped', delivered: 'delivered', cancelled: 'cancelled'
+        };
+        return map[status] || 'pending';
+      }
+
+      function paymentLabel(s) {
+        return {
+          pending: 'Awaiting payment', payment_confirming: 'Confirming payment',
+          paid: 'Paid', failed: 'Payment failed', refunded: 'Refunded'
+        }[s] || s;
+      }
+      function orderLabel(s) {
+        return {
+          pending: 'Pending', confirmed: 'Confirmed', processing: 'Processing',
+          shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled'
+        }[s] || s;
+      }
+
+      function renderOrders() {
+        var $loading = document.getElementById('ordersLoading');
+        var $empty = document.getElementById('ordersEmpty');
+        var $list = document.getElementById('ordersList');
+        $loading.style.display = 'none';
+
+        if (!orders.length) {
+          $empty.style.display = '';
+          $list.innerHTML = '';
+          return;
+        }
+        $empty.style.display = 'none';
+
+        $list.innerHTML = orders.map(function (o) {
+          var itemsSummary = (o.items || []).map(function (i) {
+            return esc(i.productName) + ' × ' + i.quantity;
+          }).join(', ');
+
+          var canPay = (o.paymentStatus === 'pending' || o.paymentStatus === 'failed') && o.orderStatus !== 'cancelled';
+          var canCancel = canPay;
+
+          return '' +
+            '<div class="order-block" data-order-id="' + esc(o.orderId) + '">' +
+              '<div class="order-head">' +
+                '<div>' +
+                  '<div class="order-id">' + esc(o.orderId) + '</div>' +
+                  '<div class="order-meta">Placed ' + new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div>' +
+                '</div>' +
+                '<div class="d-flex flex-wrap gap-2">' +
+                  '<span class="status-pill ' + statusPillClass(o.paymentStatus) + '">' + paymentLabel(o.paymentStatus) + '</span>' +
+                  '<span class="status-pill ' + statusPillClass(o.orderStatus) + '">' + orderLabel(o.orderStatus) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">' +
+                '<div class="order-items-mini">' + itemsSummary + '</div>' +
+                '<div style="font-family:var(--title-font);font-weight:800;color:#034395;">' + Shop.formatINR(o.totalAmount) + '</div>' +
+              '</div>' +
+              '<div class="d-flex flex-wrap gap-2 mt-3">' +
+                '<button type="button" class="shop-btn shop-btn-ghost" data-act="track" style="padding:8px 16px;font-size:13px;"><i class="fal fa-search-location"></i> Track</button>' +
+                (canPay ? '<button type="button" class="shop-btn shop-btn-primary" data-act="pay" style="padding:8px 16px;font-size:13px;"><i class="fal fa-credit-card"></i> Pay Now</button>' : '') +
+                (canCancel ? '<button type="button" class="shop-btn shop-btn-ghost" data-act="cancel" style="padding:8px 16px;font-size:13px;color:#c0392b;border-color:#f3d6d1;"><i class="fal fa-times"></i> Cancel</button>' : '') +
+              '</div>' +
+              '<div class="order-detail" id="detail-' + esc(o.orderId) + '"></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function trackerHtml(o) {
+        var steps = [
+          { key: 'confirmed', label: 'Confirmed' },
+          { key: 'processing', label: 'Processing' },
+          { key: 'shipped', label: 'Shipped' },
+          { key: 'delivered', label: 'Delivered' },
+        ];
+        var orderIndex = ['pending', 'confirmed', 'processing', 'shipped', 'delivered'].indexOf(o.orderStatus);
+
+        if (o.orderStatus === 'cancelled') {
+          return '<div class="status-pill cancelled" style="margin:10px 0;"><i class="fal fa-times-circle"></i> Order cancelled</div>';
+        }
+        if (o.paymentStatus !== 'paid') {
+          return '<div style="font-family:var(--para-font);font-size:13px;color:#8a7f74;margin:12px 0;">' +
+            (o.paymentStatus === 'payment_confirming'
+              ? 'Payment received — waiting for the bank to confirm. This page will update automatically.'
+              : 'Tracking begins once your payment is confirmed.') +
+            '</div>';
+        }
+
+        return '<div class="tracker">' + steps.map(function (s) {
+          var idx = ['confirmed', 'processing', 'shipped', 'delivered'].indexOf(s.key);
+          var cls = '';
+          if (orderIndex > idx + 1) cls = 'done';
+          else if (orderIndex === idx + 1) cls = 'current';
+          return '<div class="tracker-step ' + cls + '">' +
+            '<span class="tracker-dot"><i class="fal fa-check"></i></span>' +
+            '<div class="tracker-label">' + s.label + '</div>' +
+          '</div>';
+        }).join('') + '</div>';
+      }
+
+      function renderOrderDetail(orderId) {
+        var o = orderDetails[orderId];
+        var box = document.getElementById('detail-' + orderId);
+        if (!box) return;
+        if (!o) { box.innerHTML = '<p style="font-family:var(--para-font);font-size:13px;color:#9b9086;">Loading…</p>'; return; }
+
+        var itemsHtml = (o.items || []).map(function (i) {
+          return '<div class="d-flex align-items-center gap-2" style="padding:6px 0;">' +
+            '<img src="' + Shop.productImageUrl(i.productImage) + '" alt="" style="width:38px;height:38px;border-radius:8px;object-fit:cover;background:#FAF5EC;">' +
+            '<div style="flex:1;font-family:var(--para-font);font-size:13px;color:#4A3C31;">' + esc(i.productName) + ' × ' + i.quantity + '</div>' +
+            '<div style="font-family:var(--title-font);font-weight:700;font-size:13px;color:#034395;">' + Shop.formatINR(i.total) + '</div>' +
+          '</div>';
+        }).join('');
+
+        var addr = o.shippingAddress || {};
+        var addrHtml = [addr.fullName, addr.addressLine1, addr.addressLine2, addr.city + (addr.state ? ', ' + addr.state : ''), addr.pincode]
+          .filter(Boolean).map(esc).join('<br>');
+
+        box.innerHTML = '' +
+          trackerHtml(o) +
+          '<div style="margin-top:14px;">' + itemsHtml + '</div>' +
+          '<div class="summary-line"><span>Subtotal</span><span>' + Shop.formatINR(o.subtotal) + '</span></div>' +
+          '<div class="summary-line"><span>Shipping</span><span>' + (o.shippingFee ? Shop.formatINR(o.shippingFee) : 'FREE') + '</span></div>' +
+          '<div class="summary-line total"><span>Total</span><span>' + Shop.formatINR(o.totalAmount) + '</span></div>' +
+          '<div class="row mt-2">' +
+            '<div class="col-md-6"><div style="font-family:var(--title-font);font-weight:700;font-size:12px;color:#4A3C31;margin:6px 0;">Shipping to</div>' +
+              '<p style="font-family:var(--para-font);font-size:13px;color:#7a6f66;line-height:1.6;margin:0;">' + addrHtml + '</p></div>' +
+            '<div class="col-md-6"><div style="font-family:var(--title-font);font-weight:700;font-size:12px;color:#4A3C31;margin:6px 0;">Payment</div>' +
+              '<p style="font-family:var(--para-font);font-size:13px;color:#7a6f66;line-height:1.6;margin:0;">' +
+                paymentLabel(o.paymentStatus) + (o.paidAt ? '<br>Paid on ' + new Date(o.paidAt).toLocaleString('en-IN') : '') +
+                (o.razorpayPaymentId ? '<br>Ref: ' + esc(o.razorpayPaymentId) : '') +
+              '</p></div>' +
+          '</div>' +
+          '<p style="font-family:var(--para-font);font-size:11px;color:#b3a89c;margin:10px 0 0;">Status updates automatically while this panel is open.</p>';
+      }
+
+      function loadOrderDetail(orderId) {
+        Shop.api('/orders/' + encodeURIComponent(orderId)).then(function (d) {
+          orderDetails[orderId] = d.order;
+          renderOrderDetail(orderId);
+          // If payment is still confirming, keep polling this order.
+          if (d.order.paymentStatus === 'payment_confirming' || d.order.paymentStatus === 'pending') {
+            if (!pollTimers[orderId]) {
+              pollTimers[orderId] = setInterval(function () {
+                Shop.api('/orders/' + encodeURIComponent(orderId) + '/status').then(function (s) {
+                  if (!s.order) return;
+                  var existing = orderDetails[orderId] || {};
+                  existing.paymentStatus = s.order.paymentStatus;
+                  existing.orderStatus = s.order.orderStatus;
+                  existing.paidAt = s.order.paidAt;
+                  orderDetails[orderId] = existing;
+                  renderOrderDetail(orderId);
+                  var listItem = orders.filter(function (x) { return x.orderId === orderId; })[0];
+                  if (listItem) {
+                    listItem.paymentStatus = s.order.paymentStatus;
+                    listItem.orderStatus = s.order.orderStatus;
+                  }
+                  // Re-render the list but preserve which details are expanded.
+                  var openIds = [];
+                  document.querySelectorAll('.order-detail.open').forEach(function (el) {
+                    openIds.push(el.id.replace('detail-', ''));
+                  });
+                  renderOrders();
+                  openIds.forEach(function (id) {
+                    var d = document.getElementById('detail-' + id);
+                    if (d) { d.classList.add('open'); renderOrderDetail(id); }
+                  });
+                  if (s.order.paymentStatus === 'paid' || s.order.paymentStatus === 'failed') {
+                    clearInterval(pollTimers[orderId]);
+                    delete pollTimers[orderId];
+                  }
+                }).catch(function () { /* keep trying */ });
+              }, 4000);
+            }
+          }
+        }).catch(function (err) {
+          var box = document.getElementById('detail-' + orderId);
+          if (box) box.innerHTML = '<p style="color:#c0392b;font-family:var(--para-font);font-size:13px;">' + esc(err.message || 'Could not load order.') + '</p>';
+        });
+      }
+
+      function loadOrders() {
+        document.getElementById('ordersLoading').style.display = '';
+        document.getElementById('ordersEmpty').style.display = 'none';
+        Shop.api('/orders').then(function (d) {
+          orders = d.orders || [];
+          renderOrders();
+        }).catch(function (err) {
+          document.getElementById('ordersLoading').style.display = 'none';
+          Shop.toast(err.message || 'Could not load orders.', 'error');
+        });
+      }
+
+      document.getElementById('ordersList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var block = e.target.closest('.order-block');
+        if (!block) return;
+        var orderId = block.getAttribute('data-order-id');
+        var act = btn.getAttribute('data-act');
+
+        if (act === 'track') {
+          var detail = document.getElementById('detail-' + orderId);
+          var isOpen = detail.classList.contains('open');
+          document.querySelectorAll('.order-detail.open').forEach(function (el) { el.classList.remove('open'); });
+          if (!isOpen) {
+            detail.classList.add('open');
+            loadOrderDetail(orderId);
+          }
+        } else if (act === 'pay') {
+          retryPayment(orderId);
+        } else if (act === 'cancel') {
+          if (!confirm('Cancel order ' + orderId + '?')) return;
+          Shop.api('/orders/' + encodeURIComponent(orderId) + '/cancel', { method: 'PUT' })
+            .then(function () {
+              Shop.toast('Order cancelled.', 'info');
+              loadOrders();
+            })
+            .catch(function (err) { Shop.toast(err.message || 'Could not cancel order.', 'error'); });
+        }
+      });
+
+      function retryPayment(orderId) {
+        // Reuse the same Razorpay flow as checkout, without re-creating the order.
+        Shop.api('/orders/' + encodeURIComponent(orderId) + '/pay', { method: 'POST' }).then(function (payData) {
+          if (!window.Razorpay) { Shop.toast('Payment window failed to load. Please refresh.', 'error'); return; }
+          var options = {
+            key: payData.key_id,
+            amount: payData.order.amount,
+            currency: payData.order.currency || 'INR',
+            name: 'Lil Sculpr',
+            description: 'Order ' + orderId,
+            order_id: payData.order.id,
+            prefill: { name: customer ? fullName(customer) : '', email: customer ? customer.email : '', contact: customer ? customer.phone : '' },
+            notes: { orderId: orderId },
+            theme: { color: '#D36C45' },
+            handler: function (response) {
+              Shop.api('/orders/' + encodeURIComponent(orderId) + '/verify', {
+                method: 'POST',
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                })
+              }).then(function () {
+                Shop.toast('Payment received — confirming…', 'info');
+                loadOrders();
+                setTimeout(function () { loadOrderDetail(orderId); }, 3000);
+              }).catch(function (err) { Shop.toast(err.message || 'Verification failed.', 'error'); });
+            },
+            modal: { ondismiss: function () { Shop.toast('Payment cancelled.', 'info'); } }
+          };
+          new window.Razorpay(options).open();
+        }).catch(function (err) { Shop.toast(err.message || 'Could not start payment.', 'error'); });
+      }
+
+      document.getElementById('refreshOrders').addEventListener('click', loadOrders);
+
+      // ─── PROFILE ───────────────────────────────
+      document.getElementById('profileForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('saveProfileBtn');
+        btn.disabled = true;
+        Shop.api('/auth/profile', {
+          method: 'PUT',
+          body: JSON.stringify({ firstName: val('profFirst'), lastName: val('profLast'), phone: val('profPhone') })
+        }).then(function (d) {
+          btn.disabled = false;
+          renderCustomer(d.customer);
+          Shop.toast('Profile updated.', 'success');
+        }).catch(function (err) {
+          btn.disabled = false;
+          Shop.toast(err.message || 'Could not update profile.', 'error');
+        });
+      });
+
+      // ─── ADDRESSES ─────────────────────────────
+      function renderAddresses(addresses) {
+        var $list = document.getElementById('addressList');
+        var $none = document.getElementById('noAddresses');
+        if (!addresses.length) {
+          $list.innerHTML = '';
+          $none.style.display = '';
+          return;
+        }
+        $none.style.display = 'none';
+        $list.innerHTML = addresses.map(function (a) {
+          return '' +
+            '<div class="address-card ' + (a.isDefault ? 'default' : '') + '">' +
+              (a.isDefault ? '<span class="badge-default">Default</span>' : '') +
+              '<div style="font-family:var(--title-font);font-weight:800;font-size:14px;color:#4A3C31;">' + esc(a.label || 'Address') + '</div>' +
+              '<p>' + esc(a.fullName || '') + ' · ' + esc(a.phone || '') + '</p>' +
+              '<p>' + esc(a.addressLine1 || '') + (a.addressLine2 ? ', ' + esc(a.addressLine2) : '') + '</p>' +
+              '<p>' + esc(a.city || '') + ', ' + esc(a.state || '') + ' - ' + esc(a.pincode || '') + '</p>' +
+              '<div class="d-flex gap-2 mt-2">' +
+                (a.isDefault ? '' : '<button type="button" class="shop-btn shop-btn-ghost" data-act="default" data-id="' + a._id + '" style="padding:6px 14px;font-size:12px;">Make default</button>') +
+                '<button type="button" class="shop-btn shop-btn-ghost" data-act="delete" data-id="' + a._id + '" style="padding:6px 14px;font-size:12px;color:#c0392b;border-color:#f3d6d1;">Remove</button>' +
+              '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      document.getElementById('addressList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-act') === 'default') {
+          Shop.api('/auth/addresses/' + encodeURIComponent(id) + '/default', { method: 'PUT' })
+            .then(function (d) { renderCustomer(d.customer); Shop.toast('Default address updated.', 'success'); })
+            .catch(function (err) { Shop.toast(err.message || 'Could not update address.', 'error'); });
+        } else if (btn.getAttribute('data-act') === 'delete') {
+          if (!confirm('Remove this address?')) return;
+          Shop.api('/auth/addresses/' + encodeURIComponent(id), { method: 'DELETE' })
+            .then(function (d) { renderCustomer(d.customer); Shop.toast('Address removed.', 'info'); })
+            .catch(function (err) { Shop.toast(err.message || 'Could not remove address.', 'error'); });
+        }
+      });
+
+      document.getElementById('addressForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('saveAddressBtn');
+        btn.disabled = true;
+        Shop.api('/auth/addresses', {
+          method: 'POST',
+          body: JSON.stringify({
+            label: val('addrLabel') || 'Home',
+            fullName: val('addrFullName'),
+            phone: val('addrPhone'),
+            addressLine1: val('addrLine1'),
+            addressLine2: val('addrLine2'),
+            city: val('addrCity'),
+            state: val('addrState'),
+            pincode: val('addrPincode'),
+            isDefault: document.getElementById('addrDefault').checked,
+          })
+        }).then(function (d) {
+          btn.disabled = false;
+          renderCustomer(d.customer);
+          document.getElementById('addressForm').reset();
+          document.getElementById('addrFullName').value = fullName(customer);
+          document.getElementById('addrPhone').value = customer.phone || '';
+          document.getElementById('addrLabel').value = 'Home';
+          Shop.toast('Address added.', 'success');
+        }).catch(function (err) {
+          btn.disabled = false;
+          Shop.toast(err.message || 'Could not add address.', 'error');
+        });
+      });
+
+      // ─── BOOT ──────────────────────────────────
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!Shop.isLoggedIn()) {
+          $auth.style.display = '';
+          $dash.style.display = 'none';
+          return;
+        }
+
+        $auth.style.display = 'none';
+        $dash.style.display = '';
+
+        var cached = Shop.getCustomer();
+        if (cached) renderCustomer(cached);
+
+        Shop.api('/auth/me').then(function (d) {
+          renderCustomer(d.customer);
+          loadOrders();
+        }).catch(function (err) {
+          if (err.status === 401) {
+            $auth.style.display = '';
+            $dash.style.display = 'none';
+            return;
+          }
+          Shop.toast(err.message || 'Could not load your account.', 'error');
+          loadOrders();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

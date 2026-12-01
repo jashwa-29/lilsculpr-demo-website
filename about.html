@@ -4,7 +4,7 @@
     <!-- Google tag (gtag.js) -->
     <script
       async
-      src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"
+      src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -16,7 +16,7 @@
     </script>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="IE=edge" />
-    <title>About Lil Sculpr | Kids Clay Modelling Academy in Chennai</title>
+    <title>Kids Clay Modelling Classes in Chennai | Lil Sculpr Academy</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -24,18 +24,21 @@
     <meta name="author" content="Lil Sculpr Clay Modeling Academy" />
     <meta
       name="description"
-      content="Lil Sculpr is a creative clay modelling academy in Chennai helping kids learn clay art from basics to advanced with a structured syllabus."
+      content="Lil Sculpr offers fun and structured clay modelling classes for kids in Chennai. Learn clay art from basics to advanced with expert guidance."
     />
-
+    <meta
+      name="google-site-verification"
+      content="xuIWa9hFrUkrNGw1pzrCefvJid0blcyshKTr2vxzs88"
+    />
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="About Lil Sculpr | Kids Clay Modelling Academy in Chennai"
+      content="Kids Clay Modelling Classes in Chennai | Lil Sculpr Academy"
     />
     <meta
       property="og:description"
-      content="Lil Sculpr is a creative clay modelling academy in Chennai helping kids learn clay art from basics to advanced with a structured syllabus."
+      content="Lil Sculpr offers fun and structured clay modelling classes for kids in Chennai. Learn clay art from basics to advanced."
     />
     <meta property="og:image" content="assets/img/logo.webp" />
 
@@ -43,28 +46,14 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta
       property="twitter:title"
-      content="About Lil Sculpr | Kids Clay Modelling Academy in Chennai"
+      content="Kids Clay Modelling Classes in Chennai | Lil Sculpr Academy"
     />
     <meta
       property="twitter:description"
-      content="Lil Sculpr is a creative clay modelling academy in Chennai helping kids learn clay art from basics to advanced with a structured syllabus."
+      content="Lil Sculpr offers fun and structured clay modelling classes for kids in Chennai. Learn clay art from basics to advanced."
     />
     <meta property="twitter:image" content="assets/img/logo.webp" />
-    <link rel="canonical" href="https://www.lilsculpr.com/about.html" />
 
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-KK89945D");
-    </script>
     <!-- Standard favicon -->
     <link rel="icon" href="favicon.ico" sizes="any" />
 
@@ -90,9 +79,13 @@
     <!-- Apple devices -->
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-    <!-- Preconnect for Google Fonts -->
+    <link rel="canonical" href="https://www.lilsculpr.com/" />
+
+    <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://connect.facebook.net" />
 
     <!-- Google Fonts - Optimized Loading -->
     <link
@@ -100,6 +93,7 @@
       href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Catamaran:wght@100;200;300;400;500;600;700;800;900&display=swap"
       media="print"
       onload="this.media = 'all'"
+      font-display="swap"
     />
 
     <noscript>
@@ -109,9 +103,66 @@
       />
     </noscript>
 
-    <!-- CRITICAL CSS (No Defer to Prevent FOUC) -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="assets/css/style.min.css" />
+    <link
+      rel="preload"
+      href="assets/img/lil-sculpr/DSC01311.webp"
+      as="image"
+      fetchpriority="high"
+    />
+    <link rel="preload" href="assets/img/lil-sculpr/DSC01329.webp" as="image" />
+    <link
+      rel="preload"
+      href="assets/img/logo.webp"
+      as="image"
+      fetchpriority="high"
+    />
+
+    <!-- Preload Critical Fonts to Prevent Layout Shift -->
+
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/baloo2/v23/wXKrE3kTposypRyd51jcAA.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/catamaran/v28/o-0IIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjc1anXuluiLyw.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/fontawesome/fa-solid-900.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/fontawesome/fa-light-300.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- CRITICAL CSS (Zero-CLS & Stability) -->
+
+    <!-- MAIN CSS (Deferred for Performance) -->
+    <link
+      rel="stylesheet"
+      href="assets/css/bootstrap.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="assets/css/style.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
 
     <!-- Plugin CSS (Deferred Loading for Performance) -->
     <link
@@ -133,49 +184,15 @@
       onload="this.media = 'all'"
     />
 
+    <!-- CUSTOM CSS (Overrides) -->
+    <link rel="stylesheet" href="assets/css/custom.css" />
+
     <noscript>
       <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
       <link rel="stylesheet" href="assets/css/magnific-popup.min.css" />
       <link rel="stylesheet" href="assets/css/slick.min.css" />
     </noscript>
 
-    <style>
-      /* Stabilize icons while font loads */
-      .fal,
-      .fab,
-      .fas,
-      .far {
-        font-display: swap;
-      }
-    </style>
-
-    <script>
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod
-            ? n.callMethod.apply(n, arguments)
-            : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = "2.0";
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(
-        window,
-        document,
-        "script",
-        "https://connect.facebook.net/en_US/fbevents.js",
-      );
-      fbq("init", "886450287373984");
-      fbq("track", "PageView");
-    </script>
     <!-- JSON-LD Structured Data for LocalBusiness -->
     <script type="application/ld+json">
       {
@@ -219,9 +236,23 @@
         ]
       }
     </script>
-  </head>
+    <script src="assets/js/config.js"></script>
+</head>
 
   <body>
+    <!-- Preloader -->
+    <div class="preloader">
+      <div class="preloader-inner">
+        <img
+          src="assets/img/logo.webp"
+          alt="Lil Sculpr Clay Modelling Academy Logo"
+          class="loader-logo"
+          width="188"
+          height="102"
+        />
+      </div>
+    </div>
+
     <!-- Googl Tag Manager (noscript) -->
     <noscript
       ><iframe
@@ -240,2990 +271,304 @@
         src="https://www.facebook.com/tr?id=886450287373984&ev=PageView&noscript=1"
     /></noscript>
 
-    <div class="popup-search-box d-none d-lg-block">
-      <button class="searchClose border-theme text-theme">
-        <i class="fal fa-times"></i>
-      </button>
-      <form action="#">
-        <input
-          type="text"
-          class="border-theme"
-          placeholder="What are you looking for"
-        />
-        <button type="submit"><i class="fal fa-search"></i></button>
-      </form>
-    </div>
-
-    <!--vs-mobile-menu start-->
-    <div class="vs-menu-wrapper">
-      <div class="vs-menu-area">
-        <button class="vs-menu-toggle" aria-label="Open mobile menu">
-          <i class="fal fa-times"></i>
-        </button>
-        <div class="mobile-logo">
-          <a href="index.html"
-            ><img
-              src="assets/img/logo.webp"
-              alt="Lil Sculpr Clay Modelling Academy Chennai Logo"
-          /></a>
-        </div>
-        <div class="vs-mobile-menu">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="classes.html">Classes</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="awards.html">Awards</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <!--vs-mobile-menu end-->
-
-    <!--======== Header ========-->
-    <header class="vs-header">
-      <!--header-top-wrapper start-->
-      <div class="header-top-area d-none d-lg-block">
+    <!-- Reusable Header Component (includes search, mobile menu, and main header) -->
+    <script src="assets/js/header.js"></script>
+    <main>
+      <!--======== About Hero Section ========-->
+      <section class="about-elegant-hero">
         <div class="container">
-          <div class="row align-items-center justify-content-between">
-            <div class="col-auto">
-              <div class="header-links">
-                <ul>
-                  <li>
-                    <i class="fal fa-clock"></i>3:00 pm - 8:00 pm - Tue - Sun
-                  </li>
-                  <li>
-                    <i class="fal fa-phone"></i
-                    ><a href="tel:+25625921589">+91 96 00 44 31 85</a>
-                  </li>
-                  <li>
-                    <i class="fal fa-map-marker-alt"></i>468 A, C sector, 2nd
-                    Street, AE Block, Anna Nagar West Extension, Chennai -
-                    600101
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-auto">
-              <div class="header-social">
-                <ul>
-                  <li>
-                    <a
-                      href="https://www.facebook.com/profile.php?id=61583300934216"
-                      ><i class="fab fa-facebook-f"></i
-                    ></a>
-                  </li>
-                  <li>
-                    <a href="https://www.pinterest.com/lilsculpr/"
-                      ><i class="fab fa-pinterest-p"></i
-                    ></a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/lilsculpr/"
-                      ><i class="fab fa-instagram"></i
-                    ></a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Infinite News-Style Alert Start -->
-      <!-- <div class="alert-ticker-wrapper">
-        <div class="alert-ticker">
-   <span> Bring Your Child & Get a Free Assessment! | 1st Batch Starts Nov 28 | Admissions Open Now! | Limited Seats Available!</span>
-   <span> Bring Your Child & Get a Free Assessment! | 1st Batch Starts Nov 28 | Admissions Open Now! | Limited Seats Available!</span>
-        </div>
-    </div> -->
-      <!-- Infinite News-Style Alert End -->
-
-      <!--header-top-wrapper end-->
-      <!--vs-main-menu-wrapper start-->
-      <div class="sticky-wrapper">
-        <div class="sticky-active">
-          <div class="header-menu-area">
-            <div class="container position-relative">
-              <div class="row gx-20 align-items-center justify-content-between">
-                <div class="col-auto">
-                  <div class="header-logo">
-                    <a href="index.html">
-                      <img
-                        src="assets/img/logo.webp"
-                        alt="Lil Sculpr Clay Modelling Academy Chennai Logo"
-                      />
-                    </a>
-                  </div>
+          <div class="row align-items-center">
+            
+            <!-- LEFT: Text Content -->
+            <div class="col-lg-6 pe-lg-5">
+              <div class="hero-text-content wow fadeInLeft" data-wow-delay="0.1s">
+                
+                <!-- Eyebrow -->
+                <div class="d-flex align-items-center mb-3" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                  <span style="display: inline-block; width: 8px; height: 8px; background-color: #D36C45; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(211,108,69,0.5);"></span>
+                  Our Story
                 </div>
-                <div class="col-auto">
-                  <nav class="main-menu menu-style1 d-none d-lg-inline-block">
-                    <ul>
-                      <!-- <li class="menu-item-has-children">
-                                            <a href="index.html">Home</a>
-                                            <ul class="sub-menu">
-                                                <li><a href="index.html">Home One</a></li>
-                                                <li><a href="index-3.html">Home Two</a></li>
-                                                <li><a href="index-4.html">Home Three</a></li>
-                                                <li><a href="index-5.html">Home Four</a></li>
-                                                <li><a href="index-6.html">Home Five</a></li>
-                                            </ul>
-                                        </li> -->
-                      <li><a href="index.html">Home</a></li>
-                      <li><a href="about.html">About</a></li>
-                      <li>
-                        <a href="./classes.html">Classes</a>
-                        <!-- <ul class="sub-menu">
-                                                <li><a href="classes.html">Classes</a></li>
-                                                <li><a href="class-details.html">Class Details</a></li>
-                                            </ul> -->
-                      </li>
 
-                      <li><a href="gallery.html">Gallery</a></li>
-                      <!-- <li class="menu-item-has-children">
-                                            <a href="#">Pages</a>
-                                            <ul class="sub-menu">
-                                                <li class="menu-item-has-children">
-                                                    <a href="shop.html">Shop</a>
-                                                    <ul class="sub-menu">
-                                                        <li><a href="shop.html">Shop</a></li>
-                                                        <li><a href="shop-with-sidebar.html">Shop Sidebar</a></li>
-                                                        <li><a href="shop-details.html">Shop Details</a></li>
-                                                        <li><a href="cart.html">Shopping Cart</a></li>
-                                                        <li><a href="checkout.html">Checkout</a></li>
-                                                        <li><a href="wishlist.html">Wishlist</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li><a href="event.html">Event</a></li>
-                                                <li><a href="event-details.html">Event Details</a></li>
-                                                <li><a href="gallery.html">Gallery</a></li>
-                                                <li><a href="team-details.html">Team Details</a></li>
-                                                <li><a href="service.html">Services</a></li>
-                                                <li><a href="service-details.html">Services Details</a></li>
-                                                <li><a href="error.html">Error Page</a></li>
-                                            </ul>
-                                        </li> -->
-                      <li>
-                        <a href="./blog.html">Blog</a>
-                        <!-- <ul class="sub-menu">
-                                                <li><a href="blog.html">Blog</a></li>
-                                                <li><a href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html">Blog Details</a></li>
-                                            </ul> -->
-                      </li>
-                      <li>
-                        <a href="./workshops.html">Workshop</a>
-                      </li>
-                      <li><a href="awards.html">Awards</a></li>
-                    </ul>
-                  </nav>
-                  <button
-                    type="button"
-                    class="vs-menu-toggle d-block d-lg-none"
-                    aria-label="Open mobile menu"
-                  >
-                    <i class="fal fa-bars" aria-hidden="true"></i> Menu
-                  </button>
+                <!-- Headline -->
+                <h1 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 50px); font-weight: 900; line-height: 1.15; color: #4A3C31;">
+                  India's First Academy Built Just for <span class="gradient-text-highlight">Little Sculptors.</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="mb-4" style="font-size: 19px; color: #5A5A5A; line-height: 1.6; font-weight: 500;">
+                  For 15 years, we've helped children turn clay into confidence — one shape, one level, one creation at a time. What began as a small studio in Anna Nagar has grown into a structured 12-level curriculum built the way a real skill should be taught.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="d-flex align-items-center flex-wrap mb-5" style="gap: 20px;">
+                  <a href="contact.html" class="hero-btn-primary text-decoration-none">Book a Free Trial Class</a>
+                  <a href="#our-values" class="hero-btn-secondary text-decoration-none">Explore Our Values</a>
                 </div>
-                <div class="col-auto d-none d-xl-block">
-                  <div class="header-button">
-                    <a href="contact.html" class="vs-btn wave-btn"
-                      >Contact Us</a
-                    >
-                    <!-- <button type="button" class="searchBoxToggler icon-btn"><i class="far fa-search"></i></button> -->
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!--vs-main-menu-wrapper end-->
-    </header>
-    <!--======== / Header ========-->
 
-    <!--======== About Section ========-->
-    <div
-      class="breadcumb-wrapper"
-      data-bg-src="./assets/img/lil-sculpr/coverimg.webp"
-    >
-      <div class="container">
-        <div class="breadcumb-content">
-          <h2 class="breadcumb-title">About Lil Sculpr</h2>
-          <ul class="breadcumb-menu">
-            <li><a href="index.html">Home</a></li>
-            <li class="active">About Us</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <!--======== / About Section ========-->
-
-    <!--======== About Section - Main Intro ========-->
-    <section class="about-section space">
-      <div class="container">
-        <div class="row align-items-center gy-30">
-          <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-            <div class="img-box-2">
-              <img
-                src="assets/img/lil-sculpr/about1.webp"
-                alt="Kids enjoying clay modelling class at Lil Sculpr Chennai"
-                class="big-img"
-              />
-              <img
-                src="assets/img/lil-sculpr/about2.webp"
-                alt="Child sculpting clay masterpiece"
-                class="small-img"
-              />
-            </div>
-          </div>
-          <div class="col-lg-5 wow fadeInRight" data-wow-delay="0.1s">
-            <div class="text-center text-lg-start">
-              <span class="sub-title">About Lil Sculpr</span>
-              <h1 class="sec-title big-title">
-                About Lil Sculpr  A Creative Clay Modelling Academy for Kids
-              </h1>
-              <p class="fs-md mb-30">
-                Lil Sculpr is a dedicated clay modelling academy created
-                especially for children. We help kids explore creativity through
-                hands-on clay art learning in a fun, calm, and supportive
-                environment.
-              </p>
-
-              <div class="call-media">
-                <div class="media-icon"><i class="fas fa-phone-alt"></i></div>
-                <div class="media-body">
-                  <span class="media-label"
-                    >Call anytime between 3PM to 8PM
-                  </span>
-                  <p class="media-info">
-                    <a href="tel:+919600443185" class="text-inherit"
-                      >+91 96 00 44 31 85</a
-                    >
-                  </p>
-                </div>
-              </div>
-
-              <a href="contact.html" class="vs-btn wave-btn style-1"
-                >Contact Us</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="shape-mockup shapePulse d-none d-hd-block"
-        data-bottom="40%"
-        data-left="6%"
-      >
-        <img src="assets/img/icon/dog.webp" alt="shapes" />
-      </div>
-      <div
-        class="shape-mockup rotate d-none d-md-block"
-        data-bottom="40%"
-        data-right="6%"
-      >
-        <img src="assets/img/icon/star.webp" alt="shapes" />
-      </div>
-    </section>
-
-    <!--======== Our Story Section ========-->
-    <section class="space-bottom">
-      <div class="container" style="padding-top: 50px">
-        <div
-          class="title-area text-center mb-50 wow fadeInUp"
-          data-wow-delay="0.1s"
-        >
-          <span
-            class="sub-title"
-            style="
-              color: var(--theme-color);
-              font-weight: 700;
-              letter-spacing: 2px;
-              text-transform: uppercase;
-            "
-            >Our Journey</span
-          >
-          <h2 class="sec-title" style="font-size: 2.5rem; color: #2d3748">
-            How <span style="color: var(--theme-color)">Lil Sculpr</span> Began
-          </h2>
-          <div
-            style="
-              width: 60px;
-              height: 3px;
-              background: var(--theme-color);
-              margin: 20px auto 0;
-              border-radius: 2px;
-            "
-          ></div>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-          <!-- Chapter 1: The Beginning -->
-          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
-            <div
-              class="story-card p-4 p-xl-5 h-100"
-              style="
-                background: white;
-                border-radius: 20px;
-                border: 1px solid rgba(0, 0, 0, 0.05);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-                transition: transform 0.3s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-5px)';
-                this.style.boxShadow = '0 15px 30px rgba(156, 41, 178, 0.08)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.02)';
-              "
-            >
-              <div class="d-flex align-items-center mb-4">
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: rgba(156, 41, 178, 0.1);
-                    border-radius: 12px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                  "
-                >
-                  <i
-                    class="fas fa-lightbulb"
-                    style="color: var(--theme-color); font-size: 22px"
-                  ></i>
-                </div>
-                <h3 class="h4 mb-0" style="color: #2d3748; font-weight: 700">
-                  The Beginning
-                </h3>
-              </div>
-              <p
-                class="mb-0"
-                style="color: #4a5568; line-height: 1.8; font-size: 1.05rem"
-              >
-                Lil Sculpr started with one simple idea  every child is
-                creative and needs the right space to express it. We noticed
-                that many kids love art but do not get proper guidance or
-                structured learning.
-              </p>
-            </div>
-          </div>
-
-          <!-- Chapter 2: The Mission -->
-          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div
-              class="story-card p-4 p-xl-5 h-100"
-              style="
-                background: white;
-                border-radius: 20px;
-                border: 1px solid rgba(0, 0, 0, 0.05);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-                transition: transform 0.3s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-5px)';
-                this.style.boxShadow = '0 15px 30px rgba(156, 41, 178, 0.08)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.02)';
-              "
-            >
-              <div class="d-flex align-items-center mb-4">
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: rgba(156, 41, 178, 0.1);
-                    border-radius: 12px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                  "
-                >
-                  <i
-                    class="fas fa-rocket"
-                    style="color: var(--theme-color); font-size: 22px"
-                  ></i>
-                </div>
-                <h3 class="h4 mb-0" style="color: #2d3748; font-weight: 700">
-                  Our Mission Today
-                </h3>
-              </div>
-              <p
-                class="mb-0"
-                style="color: #4a5568; line-height: 1.8; font-size: 1.05rem"
-              >
-                So we created Lil Sculpr to help children learn clay modelling
-                step by step, starting from basic shapes and moving towards
-                advanced sculptures. Our goal is to make learning enjoyable
-                while building strong creative skills.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== Our Mission Section ========-->
-    <section class="about-section bg-smoke space-shape-plus">
-      ..
-
-      <div class="container">
-        <div class="row gy-40 align-items-center">
-          <div class="col-xl-6 col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-            <div class="mission-content">
-              <h2
-                class="sec-title mb-4"
-                style="font-size: 2.5rem; line-height: 1.2; color: #2d3748"
-              >
-                Our Mission
-              </h2>
-              <p
-                class="mb-4"
-                style="font-size: 1.1rem; line-height: 1.8; color: #4a5568"
-              >
-                Our mission is to help children grow creatively through clay
-                art. We focus on learning by doing, not memorizing.
-              </p>
-              <p
-                class="mb-3"
-                style="font-size: 1.05rem; font-weight: 600; color: #2d3748"
-              >
-                At Lil Sculpr, we aim to:
-              </p>
-
-              <div class="mission-goals mb-4">
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <div
-                      class="goal-item"
-                      style="
-                        background-color: white;
-                        padding: 20px;
-                        border-radius: 15px;
-                        transition: transform 0.3s;
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <div
-                          class="goal-icon"
-                          style="
-                            background: rgba(255, 255, 255, 0.2);
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 50%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 15px;
-                          "
-                        >
-                          <i
-                            class="fas fa-palette"
-                            style="font-size: 24px; color: var(--theme-color)"
-                          ></i>
-                        </div>
-                        <div>
-                          <h5
-                            style="color: #2d3748; margin: 0; font-size: 1rem"
-                          >
-                            Encourage creativity and imagination
-                          </h5>
-                        </div>
-                      </div>
+                <!-- Stats Row with Glassmorphism Cards -->
+                <div class="row text-center text-lg-start" style="gap: 15px 0;">
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="about-stat-card">
+                      <div class="hero-stat-number">15+</div>
+                      <div style="font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; letter-spacing: 0.5px;">Years</div>
                     </div>
                   </div>
-                  <div class="col-md-6">
-                    <div
-                      class="goal-item"
-                      style="
-                        background-color: white;
-                        padding: 20px;
-                        border-radius: 15px;
-                        transition: transform 0.3s;
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <div
-                          class="goal-icon"
-                          style="
-                            background: rgba(255, 255, 255, 0.2);
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 50%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 15px;
-                          "
-                        >
-                          <i
-                            class="fas fa-brain"
-                            style="font-size: 24px; color: var(--theme-color)"
-                          ></i>
-                        </div>
-                        <div>
-                          <h5
-                            style="color: #2d3748; margin: 0; font-size: 1rem"
-                          >
-                            Improve focus and hand coordination
-                          </h5>
-                        </div>
-                      </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="about-stat-card">
+                      <div class="hero-stat-number">565+</div>
+                      <div style="font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; letter-spacing: 0.5px;">Students</div>
                     </div>
                   </div>
-                  <div class="col-md-6">
-                    <div
-                      class="goal-item"
-                      style="
-                        background-color: white;
-                        padding: 20px;
-                        border-radius: 15px;
-                        transition: transform 0.3s;
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <div
-                          class="goal-icon"
-                          style="
-                            background: rgba(255, 255, 255, 0.2);
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 50%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 15px;
-                          "
-                        >
-                          <i
-                            class="fas fa-star"
-                            style="font-size: 24px; color: var(--theme-color)"
-                          ></i>
-                        </div>
-                        <div>
-                          <h5
-                            style="color: #2d3748; margin: 0; font-size: 1rem"
-                          >
-                            Build patience and confidence
-                          </h5>
-                        </div>
-                      </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="about-stat-card">
+                      <div class="hero-stat-number">12</div>
+                      <div style="font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; letter-spacing: 0.5px;">Levels</div>
                     </div>
                   </div>
-                  <div class="col-md-6">
-                    <div
-                      class="goal-item"
-                      style="
-                        background-color: white;
-                        padding: 20px;
-                        border-radius: 15px;
-                        transition: transform 0.3s;
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <div
-                          class="goal-icon"
-                          style="
-                            background: rgba(255, 255, 255, 0.2);
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 50%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 15px;
-                          "
-                        >
-                          <i
-                            class="fas fa-mobile-screen"
-                            style="font-size: 24px; color: var(--theme-color)"
-                          ></i>
-                        </div>
-                        <div>
-                          <h5
-                            style="color: #2d3748; margin: 0; font-size: 1rem"
-                          >
-                            Reduce screen time through art
-                          </h5>
-                        </div>
-                      </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="about-stat-card">
+                      <div class="hero-stat-number">15</div>
+                      <div style="font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; letter-spacing: 0.5px;">Awards</div>
                     </div>
                   </div>
                 </div>
-                <div class="row g-3 mt-3">
-                  <div class="col-12">
-                    <div
-                      class="goal-item"
-                      style="
-                        background-color: white;
-                        padding: 20px;
-                        border-radius: 15px;
-                        transition: transform 0.3s;
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <div
-                          class="goal-icon"
-                          style="
-                            background: rgba(255, 255, 255, 0.2);
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 50%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 15px;
-                          "
-                        >
-                          <i
-                            class="fas fa-smile-beam"
-                            style="font-size: 24px; color: var(--theme-color)"
-                          ></i>
-                        </div>
-                        <div>
-                          <h5
-                            style="color: #2d3748; margin: 0; font-size: 1rem"
-                          >
-                            Make learning fun and meaningful
-                          </h5>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
-              <div class="mission-cta mt-4">
-                <a
-                  href="contact.html"
-                  class="vs-btn wave-btn"
-                  style="
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #8a1fa0 100%
-                    );
-                    border: none;
-                    padding: 15px 35px;
-                    font-size: 1.1rem;
-                    box-shadow: 0 8px 25px rgba(156, 41, 178, 0.4);
-                    transition: all 0.3s;
-                  "
-                >
-                  <i class="fas fa-rocket me-2"></i>Start Your Child's Creative
-                  Journey
+              </div>
+            </div>
+            
+            <!-- RIGHT: Elegant Arch Image -->
+            <div class="col-lg-6 mt-5 mt-lg-0 d-flex justify-content-center justify-content-lg-end">
+              <div class="wow fadeInRight" data-wow-delay="0.3s" style="position: relative; width: 100%; max-width: 550px;">
+                
+                <!-- Arch Shape -->
+                <div class="about-arch-img">
+                  <img src="assets/img/lil-sculpr/about1.webp" alt="Lil Sculpr students" />
+                </div>
+                
+                <!-- Floating Badge -->
+                <div class="hero-floating-badge" style="bottom: 40px; left: -10px;">
+                  15+ Years <br/> <span style="font-size: 14px; font-weight: 600;">of excellence</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!--======== Our Story Section ========-->
+      <section class="text-story-section" style="background: radial-gradient(circle at 50% 50%, #ffffff 0%, #FAF5EC 100%); padding-bottom: 60px;">
+        <div class="container">
+          <div class="text-story-container wow fadeInUp" data-wow-delay="0.1s">
+            
+            <div class="blog-eyebrow justify-content-center">
+              <span></span> Our Story
+            </div>
+            
+            <h2 class="blog-main-title mb-5">How Lil Sculpr <br><em>Began</em></h2>
+            
+            <p class="text-story-para">
+              <span class="story-dropcap">L</span>il Sculpr started with a simple belief: that every child is naturally creative, and clay is one of the most powerful, low-pressure ways to let that creativity out. What began as a small studio in Anna Nagar has grown into India's first dedicated kids' clay modelling academy — with a structured, 12-level curriculum built the way a real skill should be taught: step by step, shape by shape.
+            </p>
+            
+            <div class="story-elegant-quote wow zoomIn" data-wow-delay="0.3s">
+              We didn't want to just teach clay modelling. We wanted to build a place where every child feels capable of making something real with their own hands.
+            </div>
+            
+            <p class="text-story-para">
+              Over 15 years, that idea has grown into more than a classroom. Today, our students don't just sculpt — they earn certificates at every level, compete at district, state, and national competitions, and some go on to join our Young Entrepreneur Program, learning to package, price, and sell their own handmade creations.
+            </p>
+            
+            <p class="text-story-para">
+              We've also learned that clay does more than teach art. Parents consistently tell us their children leave more focused, more patient, and more confident — which is why development and therapy-informed benefits are built into how we design every single session.
+            </p>
+            
+          </div>
+        </div>
+      </section>
+
+      <!--======== What We Stand For Section ========-->
+      <section class="custom-wpc-section" style="background: radial-gradient(circle at 50% 50%, #ffffff 0%, #FAF5EC 100%); padding-top: 60px;">
+        <div class="container position-relative">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 wpc-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="blog-eyebrow justify-content-center">
+                <span></span> What We Stand For
+              </div>
+              <h2 class="blog-main-title">Our <span class="gradient-text-highlight">Values</span></h2>
+            </div>
+          </div>
+
+          <div class="wpc-grid wow fadeInUp" data-wow-delay="0.2s" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="wpc-card">
+              <div class="wpc-icon">🎨</div>
+              <h3 class="wpc-card-title">Creativity First</h3>
+              <p class="wpc-card-desc">Every child's imagination leads — we guide, we don't dictate.</p>
+            </div>
+            <div class="wpc-card">
+              <div class="wpc-icon">🧩</div>
+              <h3 class="wpc-card-title">Structured Growth</h3>
+              <p class="wpc-card-desc">Our 12-level curriculum builds real skill, not just busywork.</p>
+            </div>
+            <div class="wpc-card">
+              <div class="wpc-icon">🛡️</div>
+              <h3 class="wpc-card-title">Safety Always</h3>
+              <p class="wpc-card-desc">Non-toxic, child-friendly materials in every single class.</p>
+            </div>
+            <div class="wpc-card">
+              <div class="wpc-icon">💛</div>
+              <h3 class="wpc-card-title">Every Child Belongs</h3>
+              <p class="wpc-card-desc">A warm, judgment-free space to imagine, create, and grow.</p>
+            </div>
+            <div class="wpc-card">
+              <div class="wpc-icon">🧑‍🎨</div>
+              <h3 class="wpc-card-title">Beyond the Craft</h3>
+              <p class="wpc-card-desc">We teach confidence, patience, and real entrepreneurial thinking.</p>
+            </div>
+            <div class="wpc-card">
+              <div class="wpc-icon">🏆</div>
+              <h3 class="wpc-card-title">Celebrate Progress</h3>
+              <p class="wpc-card-desc">A certificate and a reason to be proud, at every single level.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--======== Meet the Team Section ========-->
+      <section class="other-courses-section" style="background: radial-gradient(circle at 20% 30%, #fdfaf6 0%, #ffffff 70%);">
+        <div class="container position-relative">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 oc-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="blog-eyebrow justify-content-center">
+                <span></span> Meet the Team
+              </div>
+              <h2 class="blog-main-title">The Hands Behind <br><em>Lil Sculpr</em></h2>
+            </div>
+          </div>
+
+          <div class="wpc-grid wow fadeInUp" data-wow-delay="0.2s" style="margin-top: 50px;">
+            <div class="wpc-card" style="padding: 20px; overflow: hidden;">
+              <img src="assets/img/team/t-1.webp" alt="Founder" style="width: 100%; border-radius: 15px; margin-bottom: 20px; aspect-ratio: 1; object-fit: cover;">
+              <h3 class="wpc-card-title">Founder Name</h3>
+              <p class="wpc-card-desc" style="color: #D36C45; font-weight: 700;">Founder & Lead Instructor</p>
+            </div>
+            <div class="wpc-card" style="padding: 20px; overflow: hidden;">
+              <img src="assets/img/team/t-2.webp" alt="Instructor" style="width: 100%; border-radius: 15px; margin-bottom: 20px; aspect-ratio: 1; object-fit: cover;">
+              <h3 class="wpc-card-title">Instructor Name</h3>
+              <p class="wpc-card-desc" style="color: #034395; font-weight: 700;">Senior Clay Instructor</p>
+            </div>
+            <div class="wpc-card" style="padding: 20px; overflow: hidden;">
+              <img src="assets/img/team/t-3.webp" alt="Instructor" style="width: 100%; border-radius: 15px; margin-bottom: 20px; aspect-ratio: 1; object-fit: cover;">
+              <h3 class="wpc-card-title">Instructor Name</h3>
+              <p class="wpc-card-desc" style="color: #F8B44A; font-weight: 700;">Pottery & Wheel Instructor</p>
+            </div>
+            <div class="wpc-card" style="padding: 20px; overflow: hidden;">
+              <img src="assets/img/team/t-1.webp" alt="Instructor" style="width: 100%; border-radius: 15px; margin-bottom: 20px; aspect-ratio: 1; object-fit: cover;">
+              <h3 class="wpc-card-title">Instructor Name</h3>
+              <p class="wpc-card-desc" style="color: #00A651; font-weight: 700;">Young Entrepreneur Mentor</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--======== Recognition Section ========-->
+      <section class="shop-section">
+        <div class="container position-relative">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 shop-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="blog-eyebrow justify-content-center">
+                <span></span> Recognition
+              </div>
+              <h2 class="blog-main-title">Awards & <br><em>Milestones</em></h2>
+            </div>
+          </div>
+
+          <div class="wpc-grid wow fadeInUp" data-wow-delay="0.2s" style="margin-top: 50px; grid-template-columns: repeat(4, 1fr);">
+            <div class="wpc-card" style="border-bottom: 4px solid #D36C45;">
+              <div class="wpc-icon" style="background: rgba(211, 108, 69, 0.1); color: #D36C45;">🏆</div>
+              <h3 class="wpc-card-title" style="font-size: 18px;">Best Kids Art Academy</h3>
+              <p class="wpc-card-desc" style="font-size: 14px;">Chennai Education Awards</p>
+            </div>
+            <div class="wpc-card" style="border-bottom: 4px solid #034395;">
+              <div class="wpc-icon" style="background: rgba(3, 67, 149, 0.1); color: #034395;">🥇</div>
+              <h3 class="wpc-card-title" style="font-size: 18px;">15+ Competition Wins</h3>
+              <p class="wpc-card-desc" style="font-size: 14px;">District & state-level, by students</p>
+            </div>
+            <div class="wpc-card" style="border-bottom: 4px solid #F8B44A;">
+              <div class="wpc-icon" style="background: rgba(248, 180, 74, 0.15); color: #F8B44A;">📈</div>
+              <h3 class="wpc-card-title" style="font-size: 18px;">565+ Students Trained</h3>
+              <p class="wpc-card-desc" style="font-size: 14px;">Since inception</p>
+            </div>
+            <div class="wpc-card" style="border-bottom: 4px solid #00A651;">
+              <div class="wpc-icon" style="background: rgba(0, 166, 81, 0.1); color: #00A651;">🌏</div>
+              <h3 class="wpc-card-title" style="font-size: 18px;">International Curriculum</h3>
+              <p class="wpc-card-desc" style="font-size: 14px;">12-level structured syllabus</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--======== CTA Section ========-->
+      <section class="cta-section-new">
+        <div class="shape-mockup shapePulse d-none d-lg-block" data-top="15%" data-left="5%" style="opacity: 0.3;">
+          <img src="assets/img/shape/circle-1.webp" alt="shape" width="60">
+        </div>
+        <div class="shape-mockup jump-reverse d-none d-xl-block" data-bottom="20%" data-right="8%" style="opacity: 0.4;">
+          <img src="assets/img/shape/star-2.webp" alt="shape" width="80">
+        </div>
+        
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="cta-card wow fadeInUp" data-wow-delay="0.2s">
+                <h2 class="cta-title">Come See Why Parents <br><span style="color: #F8B44A;">Trust Lil Sculpr</span></h2>
+                <p class="cta-text">
+                  Book a free trial class at our Anna Nagar studio, or join online from anywhere.
+                </p>
+                <a href="contact.html" class="cta-btn">
+                  Book a Free Trial Class <i class="fas fa-arrow-right"></i>
                 </a>
               </div>
             </div>
           </div>
-          <div
-            class="col-xl-5 col-lg-6 offset-xl-1 wow fadeInRight"
-            data-wow-delay="0.1s"
-          >
-            <div class="about-img text-center text-lg-end position-relative">
-              <div style="position: relative; display: inline-block">
-                <img
-                  src="assets/img/lil-sculpr/whatwestandfor.png"
-                  alt="Mission to inspire creativity"
-                  style="
-                    border-radius: 20px;
-                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-                    position: relative;
-                    z-index: 2;
-                  "
-                />
-                <!-- Decorative circles -->
-                <div
-                  style="
-                    position: absolute;
-                    width: 100px;
-                    height: 100px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #b84dd1 100%
-                    );
-                    border-radius: 50%;
-                    top: -20px;
-                    right: -20px;
-                    opacity: 0.2;
-                    z-index: 1;
-                  "
-                ></div>
-                <div
-                  style="
-                    position: absolute;
-                    width: 60px;
-                    height: 60px;
-                    background: linear-gradient(
-                      135deg,
-                      #d171e8 0%,
-                      #e8a5f5 100%
-                    );
-                    border-radius: 50%;
-                    bottom: -10px;
-                    left: -10px;
-                    opacity: 0.3;
-                    z-index: 1;
-                  "
-                ></div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-      <div class="section-before style-2">
-        <img src="assets/img/shape/main-shape-before.webp" alt="shape" />
-      </div>
-      <div class="section-after style-2">
-        <img src="assets/img/shape/main-shape-after-2.webp" alt="shape" />
-      </div>
-      <div
-        class="shape-mockup rotate d-none d-hd-block"
-        data-top="17%"
-        data-left="6%"
-      >
-        <img src="assets/img/icon/sun-2.webp" alt="Sun icon decoration" />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-lg-block"
-        data-bottom="28%"
-        data-left="6%"
-      >
-        <img src="assets/img/icon/car-3.webp" alt="Car icon decoration" />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="17%"
-        data-right="6%"
-      >
-        <img src="assets/img/icon/rain.webp" alt="Rain icon decoration" />
-      </div>
-      <div
-        class="shape-mockup shapePulse d-none d-lg-block"
-        data-bottom="23%"
-        data-right="6%"
-      >
-        <img
-          src="assets/img/icon/light.webp"
-          alt="Light bulb icon decoration"
-        />
-      </div>
-    </section>
+      </section>
 
-    <!--======== Our Vision Section ========-->
-    <section class="space">
-      <div class="container">
-        <div
-          class="row justify-content-center text-center wow fadeInUp"
-          data-wow-delay="0.1s"
-        >
-          <div class="col-xl-10 col-lg-11">
-            <div class="title-area mb-50">
-              <h2
-                class="sec-title"
-                style="font-size: 2.8rem; margin-bottom: 15px"
-              >
-                Our Vision
-              </h2>
-              <div
-                style="
-                  width: 80px;
-                  height: 4px;
-                  background: linear-gradient(135deg, var(--theme-color) 0%, #b84dd1 100%);
-                  margin: 0 auto;
-                  border-radius: 2px;
-                "
-              ></div>
-            </div>
-
-            <div class="vision-content-wrapper" style="position: relative">
-              <!-- Large decorative quote -->
-              <div
-                style="
-                  position: absolute;
-                  top: -40px;
-                  left: 50%;
-                  transform: translateX(-50%);
-                  font-size: 120px;
-                  color: rgba(156, 41, 178, 0.08);
-                  font-family: Georgia, serif;
-                  line-height: 1;
-                  z-index: 0;
-                "
-              >
-                "
-              </div>
-
-              <!-- Main vision card -->
-              <div
-                class="vision-main-card"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    rgba(156, 41, 178, 0.03) 0%,
-                    rgba(184, 77, 209, 0.03) 100%
-                  );
-                  padding: 60px 50px;
-                  border-radius: 25px;
-                  border: 2px solid rgba(156, 41, 178, 0.15);
-                  position: relative;
-                  z-index: 1;
-                  backdrop-filter: blur(10px);
-                "
-              >
-                <p
-                  style="
-                    font-size: 1.4rem;
-                    line-height: 2;
-                    color: #2d3748;
-                    font-weight: 500;
-                    margin-bottom: 30px;
-                    font-style: italic;
-                  "
-                >
-                  We dream of creating a generation of confident and creative
-                  children. Our vision is to make clay modelling a part of every
-                  child's creative journey.
-                </p>
-
-                <div
-                  style="
-                    width: 60px;
-                    height: 3px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #b84dd1 100%
-                    );
-                    margin: 0 auto 30px;
-                  "
-                ></div>
-
-                <p
-                  style="
-                    font-size: 1.25rem;
-                    line-height: 1.9;
-                    color: #4a5568;
-                    margin-bottom: 0;
-                  "
-                >
-                  We want Lil Sculpr to be known as a trusted kids clay
-                  modelling academy where learning feels joyful and inspiring.
-                </p>
-              </div>
-
-              <!-- Decorative elements -->
-              <div
-                style="
-                  position: absolute;
-                  bottom: -20px;
-                  right: 30px;
-                  width: 80px;
-                  height: 80px;
-                  background: linear-gradient(135deg, var(--theme-color) 0%, #b84dd1 100%);
-                  opacity: 0.1;
-                  border-radius: 50%;
-                  z-index: 0;
-                "
-              ></div>
-              <div
-                style="
-                  position: absolute;
-                  top: 50%;
-                  left: -20px;
-                  width: 60px;
-                  height: 60px;
-                  background: linear-gradient(135deg, #b84dd1 0%, #d171e8 100%);
-                  opacity: 0.1;
-                  border-radius: 50%;
-                  z-index: 0;
-                "
-              ></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== What Makes Us Different Section ========-->
-    <!--======== What Makes Us Different Section ========-->
-    <section
-      class="space"
-      style="
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(135deg, #fffbfd 0%, #f4f0ff 100%);
-      "
-    >
-      <!-- Artistic Background Elements -->
-      <div
-        style="
-          position: absolute;
-          top: -50px;
-          left: -50px;
-          width: 300px;
-          height: 300px;
-          background: linear-gradient(
-            135deg,
-            rgba(156, 41, 178, 0.1) 0%,
-            rgba(255, 255, 255, 0) 100%
-          );
-          border-radius: 43% 57% 70% 30% / 30% 62% 38% 70%;
-          animation: morph 8s ease-in-out infinite;
-          z-index: 0;
-        "
-      ></div>
-      <div
-        style="
-          position: absolute;
-          bottom: 50px;
-          right: -50px;
-          width: 400px;
-          height: 400px;
-          background: linear-gradient(
-            135deg,
-            rgba(184, 77, 209, 0.08) 0%,
-            rgba(255, 255, 255, 0) 100%
-          );
-          border-radius: 66% 34% 38% 62% / 54% 39% 61% 46%;
-          animation: morph 10s ease-in-out infinite reverse;
-          z-index: 0;
-        "
-      ></div>
-
-      <!-- Rotating Dashed Circle -->
-      <div
-        style="
-          position: absolute;
-          top: 15%;
-          left: 45%;
-          width: 150px;
-          height: 150px;
-          border: 2px dashed rgba(156, 41, 178, 0.1);
-          border-radius: 50%;
-          animation: spin 20s linear infinite;
-          z-index: 0;
-        "
-      ></div>
-
-      <!-- Floating Particles -->
-      <div
-        style="
-          position: absolute;
-          top: 20%;
-          right: 10%;
-          width: 15px;
-          height: 15px;
-          background: #ffd700;
-          border-radius: 50%;
-          opacity: 0.3;
-          animation: float 6s ease-in-out infinite;
-        "
-      ></div>
-      <div
-        style="
-          position: absolute;
-          bottom: 30%;
-          left: 5%;
-          width: 20px;
-          height: 20px;
-          background: var(--theme-color);
-          border-radius: 50%;
-          opacity: 0.2;
-          animation: float 8s ease-in-out infinite reverse;
-        "
-      ></div>
-
-      <div class="container" style="position: relative; z-index: 2">
-        <div class="row align-items-center">
-          <!-- Left Content: Title & Intro -->
-          <div
-            class="col-lg-6 mb-5 mb-lg-0 wow fadeInLeft"
-            data-wow-delay="0.1s"
-          >
-            <div
-              class="title-area text-center text-lg-start pe-lg-5"
-              style="position: relative"
-            >
-              <!-- Decorative Quote Mark Behind Text -->
-              <span
-                style="
-                  position: absolute;
-                  top: -40px;
-                  left: -20px;
-                  font-size: 150px;
-                  line-height: 1;
-                  color: rgba(156, 41, 178, 0.05);
-                  font-family: serif;
-                  z-index: -1;
-                "
-                >&ldquo;</span
-              >
-
-              <span
-                class="sub-title"
-                style="
-                  color: var(--theme-color);
-                  letter-spacing: 2px;
-                  text-transform: uppercase;
-                  font-size: 0.9rem;
-                  font-weight: 700;
-                  margin-bottom: 15px;
-                  display: block;
-                "
-                >Why Choose Us</span
-              >
-              <h2
-                class="sec-title"
-                style="font-size: 3rem; line-height: 1.2; margin-bottom: 25px"
-              >
-                What Makes <br /><span style="color: var(--theme-color)"
-                  >Lil Sculpr</span
-                >
-                Different
-              </h2>
-              <div
-                class="d-none d-lg-block"
-                style="
-                  width: 80px;
-                  height: 5px;
-                  background: linear-gradient(90deg, var(--theme-color), #d171e8);
-                  border-radius: 3px;
-                  margin-bottom: 30px;
-                "
-              ></div>
-              <div
-                class="d-lg-none"
-                style="
-                  width: 80px;
-                  height: 5px;
-                  background: linear-gradient(90deg, var(--theme-color), #d171e8);
-                  border-radius: 3px;
-                  margin: 0 auto 30px;
-                "
-              ></div>
-
-              <p
-                class="fs-md mb-4"
-                style="font-size: 1.15rem; color: #4a5568; line-height: 1.8"
-              >
-                Lil Sculpr is not just another art class. We follow a
-                well-planned and structured syllabus designed specially for
-                kids. Each child learns at their own pace, without pressure.
-              </p>
-
-              <div
-                class="mt-4 p-4"
-                style="
-                  background: rgba(255, 255, 255, 0.8);
-                  border-radius: 20px;
-                  border: 1px solid rgba(156, 41, 178, 0.15);
-                  backdrop-filter: blur(10px);
-                  display: inline-block;
-                  box-shadow: 0 10px 30px rgba(156, 41, 178, 0.05);
-                "
-              >
-                <div style="display: flex; align-items: center">
-                  <div
-                    style="
-                      width: 40px;
-                      height: 40px;
-                      background: var(--theme-color);
-                      border-radius: 50%;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      margin-right: 15px;
-                      color: white;
-                    "
-                  >
-                    <i class="fas fa-star"></i>
-                  </div>
-                  <h3 class="h4 mb-0" style="color: #2d3748; font-weight: 700">
-                    Our Unique Approach
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Content: Feature List -->
-          <div class="col-lg-6 pl-lg-4">
-            <div
-              class="feature-list"
-              style="max-width: 520px; margin-left: auto"
-            >
-              <!-- Item 1 -->
-              <div
-                class="feature-strip wow fadeInUp"
-                data-wow-delay="0.2s"
-                style="
-                  background: rgba(255, 255, 255, 0.9);
-                  padding: 18px 25px;
-                  border-radius: 15px;
-                  margin-bottom: 15px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-                  border: 1px solid rgba(255, 255, 255, 0.5);
-                  border-left: 5px solid var(--theme-color);
-                  display: flex;
-                  align-items: center;
-                  transition: all 0.3s ease;
-                  cursor: pointer;
-                  backdrop-filter: blur(5px);
-                "
-                onmouseover="
-                  this.style.transform = 'translateY(-5px) translateX(5px)';
-                  this.style.boxShadow = '0 15px 30px rgba(156, 41, 178, 0.15)';
-                "
-                onmouseout="
-                  this.style.transform = 'translateY(0) translateX(0)';
-                  this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.03)';
-                "
-              >
-                <div
-                  class="icon-circle"
-                  style="
-                    width: 45px;
-                    height: 45px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #b84dd1 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 10px rgba(156, 41, 178, 0.3);
-                  "
-                >
-                  <i
-                    class="fas fa-layer-group"
-                    style="color: white; font-size: 18px"
-                  ></i>
-                </div>
-                <h4
-                  class="mb-0"
-                  style="
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    color: #2d3748;
-                    margin: 0;
-                  "
-                >
-                  Level-based Clay Modelling Syllabus
-                </h4>
-              </div>
-
-              <!-- Item 2 -->
-              <div
-                class="feature-strip wow fadeInUp"
-                data-wow-delay="0.3s"
-                style="
-                  background: rgba(255, 255, 255, 0.9);
-                  padding: 18px 25px;
-                  border-radius: 15px;
-                  margin-bottom: 15px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-                  border: 1px solid rgba(255, 255, 255, 0.5);
-                  border-left: 5px solid #d171e8;
-                  display: flex;
-                  align-items: center;
-                  transition: all 0.3s ease;
-                  cursor: pointer;
-                  backdrop-filter: blur(5px);
-                "
-                onmouseover="
-                  this.style.transform = 'translateY(-5px) translateX(5px)';
-                  this.style.boxShadow =
-                    '0 15px 30px rgba(209, 113, 232, 0.15)';
-                "
-                onmouseout="
-                  this.style.transform = 'translateY(0) translateX(0)';
-                  this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.03)';
-                "
-              >
-                <div
-                  class="icon-circle"
-                  style="
-                    width: 45px;
-                    height: 45px;
-                    background: linear-gradient(
-                      135deg,
-                      #b84dd1 0%,
-                      #d171e8 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 10px rgba(184, 77, 209, 0.3);
-                  "
-                >
-                  <i
-                    class="fas fa-user-check"
-                    style="color: white; font-size: 18px"
-                  ></i>
-                </div>
-                <h4
-                  class="mb-0"
-                  style="
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    color: #2d3748;
-                    margin: 0;
-                  "
-                >
-                  Personal Attention for Every Child
-                </h4>
-              </div>
-
-              <!-- Item 3 -->
-              <div
-                class="feature-strip wow fadeInUp"
-                data-wow-delay="0.4s"
-                style="
-                  background: rgba(255, 255, 255, 0.9);
-                  padding: 18px 25px;
-                  border-radius: 15px;
-                  margin-bottom: 15px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-                  border: 1px solid rgba(255, 255, 255, 0.5);
-                  border-left: 5px solid #786acf;
-                  display: flex;
-                  align-items: center;
-                  transition: all 0.3s ease;
-                  cursor: pointer;
-                  backdrop-filter: blur(5px);
-                "
-                onmouseover="
-                  this.style.transform = 'translateY(-5px) translateX(5px)';
-                  this.style.boxShadow =
-                    '0 15px 30px rgba(120, 106, 207, 0.15)';
-                "
-                onmouseout="
-                  this.style.transform = 'translateY(0) translateX(0)';
-                  this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.03)';
-                "
-              >
-                <div
-                  class="icon-circle"
-                  style="
-                    width: 45px;
-                    height: 45px;
-                    background: linear-gradient(
-                      135deg,
-                      #786acf 0%,
-                      #9c8fe0 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 10px rgba(120, 106, 207, 0.3);
-                  "
-                >
-                  <i
-                    class="fas fa-users"
-                    style="color: white; font-size: 18px"
-                  ></i>
-                </div>
-                <h4
-                  class="mb-0"
-                  style="
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    color: #2d3748;
-                    margin: 0;
-                  "
-                >
-                  One-on-one and Small Batch Classes
-                </h4>
-              </div>
-
-              <!-- Item 4 -->
-              <div
-                class="feature-strip wow fadeInUp"
-                data-wow-delay="0.5s"
-                style="
-                  background: rgba(255, 255, 255, 0.9);
-                  padding: 18px 25px;
-                  border-radius: 15px;
-                  margin-bottom: 15px;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-                  border: 1px solid rgba(255, 255, 255, 0.5);
-                  border-left: 5px solid #d171e8;
-                  display: flex;
-                  align-items: center;
-                  transition: all 0.3s ease;
-                  cursor: pointer;
-                  backdrop-filter: blur(5px);
-                "
-                onmouseover="
-                  this.style.transform = 'translateY(-5px) translateX(5px)';
-                  this.style.boxShadow =
-                    '0 15px 30px rgba(209, 113, 232, 0.15)';
-                "
-                onmouseout="
-                  this.style.transform = 'translateY(0) translateX(0)';
-                  this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.03)';
-                "
-              >
-                <div
-                  class="icon-circle"
-                  style="
-                    width: 45px;
-                    height: 45px;
-                    background: linear-gradient(
-                      135deg,
-                      #d171e8 0%,
-                      #e8a5f5 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 10px rgba(209, 113, 232, 0.3);
-                  "
-                >
-                  <i
-                    class="fas fa-chalkboard-teacher"
-                    style="color: white; font-size: 18px"
-                  ></i>
-                </div>
-                <h4
-                  class="mb-0"
-                  style="
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    color: #2d3748;
-                    margin: 0;
-                  "
-                >
-                  Simple Teaching Methods
-                </h4>
-              </div>
-
-              <!-- Item 5 -->
-              <div
-                class="feature-strip wow fadeInUp"
-                data-wow-delay="0.6s"
-                style="
-                  background: rgba(255, 255, 255, 0.9);
-                  padding: 18px 25px;
-                  border-radius: 15px;
-                  margin-bottom: 0;
-                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-                  border: 1px solid rgba(255, 255, 255, 0.5);
-                  border-left: 5px solid var(--theme-color);
-                  display: flex;
-                  align-items: center;
-                  transition: all 0.3s ease;
-                  cursor: pointer;
-                  backdrop-filter: blur(5px);
-                "
-                onmouseover="
-                  this.style.transform = 'translateY(-5px) translateX(5px)';
-                  this.style.boxShadow = '0 15px 30px rgba(156, 41, 178, 0.15)';
-                "
-                onmouseout="
-                  this.style.transform = 'translateY(0) translateX(0)';
-                  this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.03)';
-                "
-              >
-                <div
-                  class="icon-circle"
-                  style="
-                    width: 45px;
-                    height: 45px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #b84dd1 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 20px;
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 10px rgba(156, 41, 178, 0.3);
-                  "
-                >
-                  <i
-                    class="fas fa-smile-beam"
-                    style="color: white; font-size: 18px"
-                  ></i>
-                </div>
-                <h4
-                  class="mb-0"
-                  style="
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    color: #2d3748;
-                    margin: 0;
-                  "
-                >
-                  Child-friendly and Stress-free Learning
-                </h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <style>
-        @keyframes morph {
-          0% {
-            border-radius: 43% 57% 70% 30% / 30% 62% 38% 70%;
-          }
-          50% {
-            border-radius: 73% 27% 59% 41% / 57% 32% 68% 43%;
-          }
-          100% {
-            border-radius: 43% 57% 70% 30% / 30% 62% 38% 70%;
-          }
-        }
-        @keyframes spin {
-          100% {
-            transform: rotate(360deg);
-          }
-        }
-        @keyframes float {
-          0% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
-          100% {
-            transform: translateY(0);
-          }
-        }
-      </style>
-
-      <script>
-        // Simple robust hover script injected directly to ensure icon animations
-        document.querySelectorAll(".feature-strip").forEach((card) => {
-          const iconBox = card.querySelector(".icon-circle");
-          const icon = card.querySelector("i");
-          const originalBg = iconBox.style.background;
-          const originalColor = icon.style.color;
-
-          card.addEventListener("mouseenter", () => {
-            // iconBox.style.background = 'linear-gradient(135deg, var(--theme-color) 0%, #b84dd1 100%)';
-            // icon.style.transform = 'scale(1.1)';
-          });
-
-          card.addEventListener("mouseleave", () => {
-            // iconBox.style.background = originalBg;
-            // icon.style.transform = 'scale(1)';
-          });
-        });
-      </script>
-    </section>
-
-    <!--======== Teaching Method Section ========-->
-    <section
-      class="space"
-      style="background: #ffffff; position: relative; overflow: hidden"
-    >
-      <!-- Delicate Background Pattern -->
-      <div
-        style="
-          position: absolute;
-          right: -50px;
-          top: 10%;
-          width: 400px;
-          height: 400px;
-          background: radial-gradient(
-            circle,
-            rgba(156, 41, 178, 0.03) 0%,
-            rgba(255, 255, 255, 0) 70%
-          );
-          border-radius: 50%;
-          z-index: 0;
-        "
-      ></div>
-
-      <div class="container" style="position: relative; z-index: 2">
-        <div class="row align-items-center gy-40">
-          <!-- Image Side -->
-          <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-            <div class="position-relative pe-lg-4">
-              <!-- Abstract Blob Behind Image -->
-              <div
-                style="
-                  position: absolute;
-                  top: -20px;
-                  left: -20px;
-                  width: 100%;
-                  height: 100%;
-                  background: linear-gradient(
-                    135deg,
-                    rgba(156, 41, 178, 0.08) 0%,
-                    rgba(209, 113, 232, 0.08) 100%
-                  );
-                  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-                  animation: morph 8s ease-in-out infinite;
-                  z-index: -1;
-                "
-              ></div>
-
-              <div
-                class="img-box rounded-20 overflow-hidden"
-                style="
-                  border-radius: 20px;
-                  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-                  transform: rotate(-1deg);
-                  transition: transform 0.5s ease;
-                "
-                onmouseover="this.style.transform = 'rotate(0deg)'"
-                onmouseout="this.style.transform = 'rotate(-1deg)'"
-              >
-                <img
-                  src="assets/img/lil-sculpr/whysculpting2.JPG"
-                  alt="Joyful learning through clay sculpting"
-                  class="w-100"
-                  style="border-radius: 20px"
-                />
-              </div>
-
-              <!-- Floating Badge -->
-              <div
-                class="wow fadeInUp"
-                data-wow-delay="0.3s"
-                style="
-                  position: absolute;
-                  bottom: 40px;
-                  right: -10px;
-                  background: white;
-                  padding: 15px 25px;
-                  border-radius: 50px;
-                  box-shadow: 0 10px 30px rgba(156, 41, 178, 0.15);
-                  display: flex;
-                  align-items: center;
-                  border: 1px solid rgba(156, 41, 178, 0.1);
-                "
-              >
-                <div
-                  style="
-                    width: 35px;
-                    height: 35px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #d171e8 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    margin-right: 15px;
-                    flex-shrink: 0;
-                  "
-                >
-                  <i class="fas fa-heart text-white fs-6"></i>
-                </div>
-                <div>
-                  <span
-                    style="
-                      display: block;
-                      font-size: 0.85rem;
-                      color: #888;
-                      line-height: 1.2;
-                    "
-                    >Focus on</span
-                  >
-                  <span
-                    style="
-                      display: block;
-                      font-size: 1rem;
-                      font-weight: 700;
-                      color: #2d3748;
-                      line-height: 1.2;
-                    "
-                    >Joyful Learning</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Content Side -->
-          <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.2s">
-            <div class="ps-lg-5">
-              <div class="title-area text-center text-lg-start mb-4">
-                <span
-                  class="sub-title"
-                  style="
-                    color: var(--theme-color);
-                    letter-spacing: 2px;
-                    text-transform: uppercase;
-                    font-size: 0.9rem;
-                    font-weight: 700;
-                    margin-bottom: 15px;
-                    display: block;
-                  "
-                  >How We Teach</span
-                >
-                <h2
-                  class="sec-title"
-                  style="
-                    font-size: 2.8rem;
-                    line-height: 1.2;
-                    margin-bottom: 20px;
-                  "
-                >
-                  Our Teaching Method
-                </h2>
-                <div
-                  class="d-none d-lg-block"
-                  style="
-                    width: 70px;
-                    height: 4px;
-                    background: linear-gradient(90deg, var(--theme-color), #d171e8);
-                    border-radius: 3px;
-                    margin-bottom: 25px;
-                  "
-                ></div>
-                <div
-                  class="d-lg-none"
-                  style="
-                    width: 70px;
-                    height: 4px;
-                    background: linear-gradient(90deg, var(--theme-color), #d171e8);
-                    border-radius: 3px;
-                    margin: 0 auto 25px;
-                  "
-                ></div>
-
-                <p class="fs-md mb-4" style="color: #4a5568; line-height: 1.8">
-                  We believe children learn best when they enjoy the process.
-                  Our teaching method focuses on practice, creativity, and
-                  guidance.
-                </p>
-              </div>
-
-              <div class="teaching-points">
-                <h5 class="mb-4" style="color: #2d3748; font-weight: 700">
-                  Kids learn:
-                </h5>
-                <div class="row g-3">
-                  <!-- Point 1 -->
-                  <div class="col-md-6">
-                    <div
-                      class="learning-card p-3 rounded-3"
-                      style="
-                        background: white;
-                        border: 1px solid rgba(156, 41, 178, 0.1);
-                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-                        transition: all 0.3s ease;
-                        height: 100%;
-                      "
-                      onmouseover="
-                        this.style.borderColor = 'var(--theme-color)';
-                        this.style.transform = 'translateY(-5px)';
-                        this.style.boxShadow =
-                          '0 10px 25px rgba(156, 41, 178, 0.1)';
-                      "
-                      onmouseout="
-                        this.style.borderColor = 'rgba(156, 41, 178, 0.1)';
-                        this.style.transform = 'translateY(0)';
-                        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.03)';
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <i
-                          class="fas fa-shapes text-theme me-3"
-                          style="font-size: 1.2rem"
-                        ></i>
-                        <span
-                          style="
-                            font-size: 0.95rem;
-                            font-weight: 600;
-                            color: #4a5568;
-                          "
-                          >Basic shapes before complex models</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Point 2 -->
-                  <div class="col-md-6">
-                    <div
-                      class="learning-card p-3 rounded-3"
-                      style="
-                        background: white;
-                        border: 1px solid rgba(156, 41, 178, 0.1);
-                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-                        transition: all 0.3s ease;
-                        height: 100%;
-                      "
-                      onmouseover="
-                        this.style.borderColor = '#B84DD1';
-                        this.style.transform = 'translateY(-5px)';
-                        this.style.boxShadow =
-                          '0 10px 25px rgba(184, 77, 209, 0.1)';
-                      "
-                      onmouseout="
-                        this.style.borderColor = 'rgba(156, 41, 178, 0.1)';
-                        this.style.transform = 'translateY(0)';
-                        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.03)';
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <i
-                          class="fas fa-eye text-theme me-3"
-                          style="font-size: 1.2rem"
-                        ></i>
-                        <span
-                          style="
-                            font-size: 0.95rem;
-                            font-weight: 600;
-                            color: #4a5568;
-                          "
-                          >Observation and detailing skills</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Point 3 -->
-                  <div class="col-md-6">
-                    <div
-                      class="learning-card p-3 rounded-3"
-                      style="
-                        background: white;
-                        border: 1px solid rgba(156, 41, 178, 0.1);
-                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-                        transition: all 0.3s ease;
-                        height: 100%;
-                      "
-                      onmouseover="
-                        this.style.borderColor = '#786ACF';
-                        this.style.transform = 'translateY(-5px)';
-                        this.style.boxShadow =
-                          '0 10px 25px rgba(120, 106, 207, 0.1)';
-                      "
-                      onmouseout="
-                        this.style.borderColor = 'rgba(156, 41, 178, 0.1)';
-                        this.style.transform = 'translateY(0)';
-                        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.03)';
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <i
-                          class="fas fa-layer-group text-theme me-3"
-                          style="font-size: 1.2rem"
-                        ></i>
-                        <span
-                          style="
-                            font-size: 0.95rem;
-                            font-weight: 600;
-                            color: #4a5568;
-                          "
-                          >Step-by-step sculpting techniques</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Point 4 -->
-                  <div class="col-md-6">
-                    <div
-                      class="learning-card p-3 rounded-3"
-                      style="
-                        background: white;
-                        border: 1px solid rgba(156, 41, 178, 0.1);
-                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-                        transition: all 0.3s ease;
-                        height: 100%;
-                      "
-                      onmouseover="
-                        this.style.borderColor = '#D171E8';
-                        this.style.transform = 'translateY(-5px)';
-                        this.style.boxShadow =
-                          '0 10px 25px rgba(209, 113, 232, 0.1)';
-                      "
-                      onmouseout="
-                        this.style.borderColor = 'rgba(156, 41, 178, 0.1)';
-                        this.style.transform = 'translateY(0)';
-                        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.03)';
-                      "
-                    >
-                      <div class="d-flex align-items-center">
-                        <i
-                          class="fas fa-lightbulb text-theme me-3"
-                          style="font-size: 1.2rem"
-                        ></i>
-                        <span
-                          style="
-                            font-size: 0.95rem;
-                            font-weight: 600;
-                            color: #4a5568;
-                          "
-                          >Creative thinking through clay</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-4 pt-2">
-                <p
-                  class="fs-md fst-italic position-relative ps-4 mb-0"
-                  style="color: #666; border-left: 3px solid #d171e8"
-                >
-                  " We guide them patiently and encourage them at every stage. "
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== Online & Offline Classes Section ========-->
-    <!--======== Online & Offline Classes Section ========-->
-    <section
-      class="space"
-      style="
-        background: linear-gradient(180deg, #ffffff 0%, #fafaff 100%);
-        position: relative;
-        overflow: hidden;
-      "
-    >
-      <!-- Decorative Background Circle -->
-      <div
-        style="
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          width: 80%;
-          height: 80%;
-          background: radial-gradient(
-            circle,
-            rgba(156, 41, 178, 0.03) 0%,
-            rgba(255, 255, 255, 0) 70%
-          );
-          border-radius: 50%;
-          z-index: 0;
-          pointer-events: none;
-        "
-      ></div>
-
-      <div class="container" style="position: relative; z-index: 2">
-        <div
-          class="row justify-content-center text-center wow fadeInUp"
-          data-wow-delay="0.1s"
-        >
-          <div class="col-xl-9 col-lg-10">
-            <div class="title-area mb-5">
-              <span
-                class="sub-title"
-                style="
-                  color: var(--theme-color);
-                  letter-spacing: 2px;
-                  text-transform: uppercase;
-                  font-size: 0.9rem;
-                  font-weight: 700;
-                  margin-bottom: 15px;
-                  display: block;
-                "
-                >Flexible Learning Options</span
-              >
-              <h2
-                class="sec-title"
-                style="font-size: 2.8rem; line-height: 1.2; margin-bottom: 25px"
-              >
-                Online and Offline
-                <span style="color: var(--theme-color)">Clay Modelling</span>
-                Classes
-              </h2>
-              <div
-                style="
-                  width: 80px;
-                  height: 4px;
-                  background: linear-gradient(90deg, var(--theme-color), #d171e8);
-                  border-radius: 3px;
-                  margin: 0 auto 30px;
-                "
-              ></div>
-              <p
-                class="fs-md mt-20 mb-30 mx-auto"
-                style="max-width: 700px; font-size: 1.15rem; color: #4a5568"
-              >
-                Lil Sculpr offers both online and offline clay modelling classes
-                for kids. Children can attend classes from home or visit our
-                academy for in-person learning.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="row gy-4 justify-content-center">
-          <!-- Card 1 -->
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-            <div
-              class="class-card h-100 p-4 text-center"
-              style="
-                background: white;
-                border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                border: 1px solid rgba(0, 0, 0, 0.03);
-                transition: all 0.4s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-10px)';
-                this.style.boxShadow = '0 20px 40px rgba(156, 41, 178, 0.15)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-              "
-            >
-              <div
-                class="icon-wrapper mb-4 mx-auto"
-                style="
-                  width: 80px;
-                  height: 80px;
-                  background: linear-gradient(135deg, #efe5f5 0%, #fff 100%);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  box-shadow: inset 0 0 15px rgba(156, 41, 178, 0.1);
-                "
-              >
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: linear-gradient(
-                      135deg,
-                      var(--theme-color) 0%,
-                      #d171e8 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                  "
-                >
-                  <i class="fas fa-video fa-lg"></i>
-                </div>
-              </div>
-              <h4
-                class="feature-title mb-0"
-                style="font-size: 1.25rem; font-weight: 700; color: #2d3748"
-              >
-                Live Online Sessions
-              </h4>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-            <div
-              class="class-card h-100 p-4 text-center"
-              style="
-                background: white;
-                border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                border: 1px solid rgba(0, 0, 0, 0.03);
-                transition: all 0.4s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-10px)';
-                this.style.boxShadow = '0 20px 40px rgba(156, 41, 178, 0.15)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-              "
-            >
-              <div
-                class="icon-wrapper mb-4 mx-auto"
-                style="
-                  width: 80px;
-                  height: 80px;
-                  background: linear-gradient(135deg, #efe5f5 0%, #fff 100%);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  box-shadow: inset 0 0 15px rgba(156, 41, 178, 0.1);
-                "
-              >
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: linear-gradient(
-                      135deg,
-                      #b84dd1 0%,
-                      #e086f0 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                  "
-                >
-                  <i class="fas fa-school fa-lg"></i>
-                </div>
-              </div>
-              <h4
-                class="feature-title mb-0"
-                style="font-size: 1.25rem; font-weight: 700; color: #2d3748"
-              >
-                Offline Classes in Chennai
-              </h4>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div
-              class="class-card h-100 p-4 text-center"
-              style="
-                background: white;
-                border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                border: 1px solid rgba(0, 0, 0, 0.03);
-                transition: all 0.4s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-10px)';
-                this.style.boxShadow = '0 20px 40px rgba(156, 41, 178, 0.15)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-              "
-            >
-              <div
-                class="icon-wrapper mb-4 mx-auto"
-                style="
-                  width: 80px;
-                  height: 80px;
-                  background: linear-gradient(135deg, #efe5f5 0%, #fff 100%);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  box-shadow: inset 0 0 15px rgba(156, 41, 178, 0.1);
-                "
-              >
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: linear-gradient(
-                      135deg,
-                      #786acf 0%,
-                      #9c8fe0 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                  "
-                >
-                  <i class="fas fa-palette fa-lg"></i>
-                </div>
-              </div>
-              <h4
-                class="feature-title mb-0"
-                style="font-size: 1.25rem; font-weight: 700; color: #2d3748"
-              >
-                Easy-to-use Materials
-              </h4>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-            <div
-              class="class-card h-100 p-4 text-center"
-              style="
-                background: white;
-                border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                border: 1px solid rgba(0, 0, 0, 0.03);
-                transition: all 0.4s ease;
-              "
-              onmouseover="
-                this.style.transform = 'translateY(-10px)';
-                this.style.boxShadow = '0 20px 40px rgba(156, 41, 178, 0.15)';
-              "
-              onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-              "
-            >
-              <div
-                class="icon-wrapper mb-4 mx-auto"
-                style="
-                  width: 80px;
-                  height: 80px;
-                  background: linear-gradient(135deg, #efe5f5 0%, #fff 100%);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  box-shadow: inset 0 0 15px rgba(156, 41, 178, 0.1);
-                "
-              >
-                <div
-                  style="
-                    width: 50px;
-                    height: 50px;
-                    background: linear-gradient(
-                      135deg,
-                      #d171e8 0%,
-                      #fc92e8 100%
-                    );
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                  "
-                >
-                  <i class="fas fa-clock fa-lg"></i>
-                </div>
-              </div>
-              <h4
-                class="feature-title mb-0"
-                style="font-size: 1.25rem; font-weight: 700; color: #2d3748"
-              >
-                Flexible Learning Options
-              </h4>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== Who Can Join Section (Dark Contrast) ========-->
-    <section
-      class="space"
-      style="
-        background: linear-gradient(135deg, #2a0845 0%, #6b1b9a 100%);
-        position: relative;
-        overflow: hidden;
-        padding: 100px 0;
-      "
-    >
-      <!-- Glowing Background Orbs -->
-      <div
-        style="
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-          pointer-events: none;
-        "
-      >
-        <div
-          style="
-            position: absolute;
-            top: -10%;
-            left: 20%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(
-              circle,
-              rgba(156, 29, 178, 0.4) 0%,
-              rgba(0, 0, 0, 0) 70%
-            );
-            border-radius: 50%;
-            filter: blur(30px);
-          "
-        ></div>
-        <div
-          style="
-            position: absolute;
-            bottom: -10%;
-            right: 10%;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(
-              circle,
-              rgba(255, 215, 0, 0.15) 0%,
-              rgba(0, 0, 0, 0) 70%
-            );
-            border-radius: 50%;
-            filter: blur(30px);
-          "
-        ></div>
-      </div>
-
-      <div class="container" style="position: relative; z-index: 2">
-        <div
-          class="row justify-content-center text-center wow fadeInUp"
-          data-wow-delay="0.1s"
-        >
-          <div class="col-xl-9 col-lg-10">
-            <div class="title-area mb-5">
-              <span
-                class="sub-title"
-                style="
-                  color: #ffd700;
-                  letter-spacing: 2px;
-                  text-transform: uppercase;
-                  font-size: 0.9rem;
-                  font-weight: 700;
-                  margin-bottom: 15px;
-                  display: block;
-                "
-                >Open to All</span
-              >
-              <h2
-                class="sec-title text-white"
-                style="font-size: 3rem; line-height: 1.2; margin-bottom: 25px"
-              >
-                Who Can Join <span style="color: #ffd700">Lil Sculpr?</span>
-              </h2>
-              <div
-                style="
-                  width: 80px;
-                  height: 4px;
-                  background: #ffd700;
-                  border-radius: 3px;
-                  margin: 0 auto 30px;
-                "
-              ></div>
-              <p
-                class="fs-md mt-20 mb-5 mx-auto"
-                style="
-                  max-width: 700px;
-                  font-size: 1.15rem;
-                  color: rgba(255, 255, 255, 0.9);
-                "
-              >
-                Our clay modelling classes are suitable for:
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-          <!-- Group 1 -->
-          <div class="col-lg-5 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-            <div
-              class="join-glass-card p-4 d-flex align-items-center"
-              style="
-                background: rgba(255, 255, 255, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 20px;
-                backdrop-filter: blur(10px);
-                transition: transform 0.3s ease;
-                height: 100%;
-              "
-              onmouseover="
-                this.style.background = 'rgba(255, 255, 255, 0.15)';
-                this.style.transform = 'translateY(-5px)';
-              "
-              onmouseout="
-                this.style.background = 'rgba(255, 255, 255, 0.1)';
-                this.style.transform = 'translateY(0)';
-              "
-            >
-              <div
-                class="icon-circle me-4"
-                style="
-                  width: 60px;
-                  height: 60px;
-                  background: rgba(255, 255, 255, 0.2);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                "
-              >
-                <i
-                  class="fas fa-paint-brush"
-                  style="color: #ffd700; font-size: 24px"
-                ></i>
-              </div>
-              <div>
-                <h4
-                  class="text-white mb-1"
-                  style="font-size: 1.25rem; font-weight: 600"
-                >
-                  For the Art Lovers
-                </h4>
-                <p class="mb-0" style="color: rgba(255, 255, 255, 0.8)">
-                  Kids who love art and creativity
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Group 2 -->
-          <div class="col-lg-5 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-            <div
-              class="join-glass-card p-4 d-flex align-items-center"
-              style="
-                background: rgba(255, 255, 255, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 20px;
-                backdrop-filter: blur(10px);
-                transition: transform 0.3s ease;
-                height: 100%;
-              "
-              onmouseover="
-                this.style.background = 'rgba(255, 255, 255, 0.15)';
-                this.style.transform = 'translateY(-5px)';
-              "
-              onmouseout="
-                this.style.background = 'rgba(255, 255, 255, 0.1)';
-                this.style.transform = 'translateY(0)';
-              "
-            >
-              <div
-                class="icon-circle me-4"
-                style="
-                  width: 60px;
-                  height: 60px;
-                  background: rgba(255, 255, 255, 0.2);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                "
-              >
-                <i
-                  class="fas fa-seedling"
-                  style="color: #ffd700; font-size: 24px"
-                ></i>
-              </div>
-              <div>
-                <h4
-                  class="text-white mb-1"
-                  style="font-size: 1.25rem; font-weight: 600"
-                >
-                  For First-Timers
-                </h4>
-                <p class="mb-0" style="color: rgba(255, 255, 255, 0.8)">
-                  Beginners with no experience
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Group 3 -->
-          <div class="col-lg-5 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div
-              class="join-glass-card p-4 d-flex align-items-center"
-              style="
-                background: rgba(255, 255, 255, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 20px;
-                backdrop-filter: blur(10px);
-                transition: transform 0.3s ease;
-                height: 100%;
-              "
-              onmouseover="
-                this.style.background = 'rgba(255, 255, 255, 0.15)';
-                this.style.transform = 'translateY(-5px)';
-              "
-              onmouseout="
-                this.style.background = 'rgba(255, 255, 255, 0.1)';
-                this.style.transform = 'translateY(0)';
-              "
-            >
-              <div
-                class="icon-circle me-4"
-                style="
-                  width: 60px;
-                  height: 60px;
-                  background: rgba(255, 255, 255, 0.2);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                "
-              >
-                <i
-                  class="fas fa-layer-group"
-                  style="color: #ffd700; font-size: 24px"
-                ></i>
-              </div>
-              <div>
-                <h4
-                  class="text-white mb-1"
-                  style="font-size: 1.25rem; font-weight: 600"
-                >
-                  For Skill Builders
-                </h4>
-                <p class="mb-0" style="color: rgba(255, 255, 255, 0.8)">
-                  Children looking to improve sculpting skills
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Group 4 -->
-          <div class="col-lg-5 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-            <div
-              class="join-glass-card p-4 d-flex align-items-center"
-              style="
-                background: rgba(255, 255, 255, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 20px;
-                backdrop-filter: blur(10px);
-                transition: transform 0.3s ease;
-                height: 100%;
-              "
-              onmouseover="
-                this.style.background = 'rgba(255, 255, 255, 0.15)';
-                this.style.transform = 'translateY(-5px)';
-              "
-              onmouseout="
-                this.style.background = 'rgba(255, 255, 255, 0.1)';
-                this.style.transform = 'translateY(0)';
-              "
-            >
-              <div
-                class="icon-circle me-4"
-                style="
-                  width: 60px;
-                  height: 60px;
-                  background: rgba(255, 255, 255, 0.2);
-                  border-radius: 50%;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                "
-              >
-                <i
-                  class="fas fa-hand-holding-heart"
-                  style="color: #ffd700; font-size: 24px"
-                ></i>
-              </div>
-              <div>
-                <h4
-                  class="text-white mb-1"
-                  style="font-size: 1.25rem; font-weight: 600"
-                >
-                  For Hands-on Kids
-                </h4>
-                <p class="mb-0" style="color: rgba(255, 255, 255, 0.8)">
-                  Kids who enjoy hands-on learning
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-center mt-5">
-          <div class="col-auto wow fadeInUp" data-wow-delay="0.5s">
-            <div
-              class="px-5 py-3 rounded-pill"
-              style="
-                border: 1px solid rgba(255, 215, 0, 0.5);
-                background: rgba(0, 0, 0, 0.2);
-              "
-            >
-              <p
-                class="fs-md mb-0 text-center"
-                style="color: #ffd700; font-weight: 500"
-              >
-                <i class="fas fa-star me-2"></i> No prior art knowledge is
-                needed!
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== Call to Action Section ========-->
-    <section class="space">
-      <div class="container">
-        <div
-          class="row justify-content-center text-center wow fadeInUp"
-          data-wow-delay="0.1s"
-        >
-          <div class="col-xl-8 col-lg-9">
-            <div class="title-area mb-40">
-              <span class="sub-title">Ready to Start?</span>
-              <h2 class="sec-title">Join Lil Sculpr and Let Creativity Grow</h2>
-              <p class="fs-md mt-20 mb-40">
-                If you are looking for a safe, creative, and structured clay
-                modelling academy for your child, Lil Sculpr is the right
-                choice.
-              </p>
-            </div>
-            <div class="btn-group-center">
-              <a href="contact.html" class="vs-btn wave-btn me-3 mb-3"
-                > Enroll Your Child Today</a
-              >
-              <a href="contact.html" class="vs-btn style-1 me-3 mb-3"
-                > Contact Us for More Details</a
-              >
-              <a href="contact.html" class="vs-btn wave-btn style-1 mb-3"
-                > Book a Free Trial Class</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!--======== / About Section ========-->
-
-    <!--======== Counter Section ========-->
-    <!-- <section class="counter-section space-double" data-bg-src="assets/img/bg/counter.jpg" data-overlay="title" data-opacity="8">
-        <div class="container">
-            <div class="row gy-30 justify-content-between">
-                
-                <div class="col-xl-auto col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="counter-box">
-                        <div class="counter-icon">
-                            <img src="assets/img/icon/counter-1.webp" alt="icon">
-                        </div>
-                        <div class="counter-info">
-                            <h2 class="counter-number">06</h2>
-                            <p class="counter-text">Qualified Teachers</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-xl-auto col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="counter-box">
-                        <div class="counter-icon">
-                            <img src="assets/img/icon/counter-2.webp" alt="icon">
-                        </div>
-                        <div class="counter-info">
-                            <h2 class="counter-number">
-                                <span class="counter">15</span>
-                            </h2>
-                            <p class="counter-text">Years of Experience</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-xl-auto col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="counter-box">
-                        <div class="counter-icon">
-                            <img src="assets/img/icon/counter-3.webp" alt="icon">
-                        </div>
-                        <div class="counter-info">
-                            <h2 class="counter-number">
-                                <span class="counter">565</span>
-                            </h2>
-                            <p class="counter-text">Students Enrolled</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-xl-auto col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="counter-box">
-                        <div class="counter-icon">
-                            <img src="assets/img/icon/counter-4.webp" alt="icon">
-                        </div>
-                        <div class="counter-info">
-                            <h2 class="counter-number">
-                                <span class="counter">15</span>
-                            </h2>
-                            <p class="counter-text">Groups of Students</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-before style-2"><img src="assets/img/shape/counter-before-1.webp" alt="shape"></div>
-        <div class="section-after style-2"><img src="assets/img/shape/counter-after-1.webp" alt="shape"></div>
-
-        <div class="shape-mockup z-index-3 shapePulse d-none d-hd-block" data-bottom="23%" data-left="7%"><img src="assets/img/icon/egg.webp" alt="shapes"></div>
-        <div class="shape-mockup z-index-3 d-none d-hd-block" data-bottom="-9%" data-right="7%"><img src="assets/img/shape/line-3.webp" alt="shapes"></div>
-    </section> -->
-    <!--======== / Counter Section ========-->
-
-    <!--======== Process Section ========-->
-    <!-- <section class="process-section space-top space-bottom-shape2-plus">
-    <div class="container">
-        <div class="row mb-20 text-center justify-content-center wow fadeInUp" data-wow-delay="0.1s">
-            <div class="col-xl-6 col-lg-7 col-md-8 col-sm-9">
-                <div class="title-area">
-                    <span class="sub-title">Our Creative Journey</span>
-                    <h2 class="sec-title">How We Shape Little Artists at Lil Sculpr</h2>
-                </div>
-            </div>
-        </div>
-        <div class="process-area">
-            <div class="row gy-60 justify-content-between">
-             
-                <div class="col-auto process-box wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="process-box-body">
-                        <span class="process-number">01</span>
-                        <div class="process-content">
-                            <div class="process-icon">
-                                <img src="assets/img/icon/process2-1.webp" alt="icon">
-                            </div>
-                            <h5 class="process-name"><a href="classes.html">Explore our Demo Class</a></h5>
-                        </div>
-                    </div>
-                </div>
-              
-                <div class="col-auto process-box wow fadeInUp" data-wow-delay="0.2s">
-                    <div class="process-box-body">
-                        <span class="process-number">02</span>
-                        <div class="process-content">
-                            <div class="process-icon">
-                                <img src="assets/img/icon/process2-2.webp" alt="icon">
-                            </div>
-                            <h5 class="process-name"><a href="contact.html">Enroll Your Little Creator</a></h5>
-                        </div>
-                    </div>
-                </div>
-           
-                <div class="col-auto process-box wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="process-box-body">
-                        <span class="process-number">03</span>
-                        <div class="process-content">
-                            <div class="process-icon">
-                                <img src="assets/img/icon/process2-3.webp" alt="icon">
-                            </div>
-                            <h5 class="process-name"><a href="classes.html">Learn, Shape & Create</a></h5>
-                        </div>
-                    </div>
-                </div>
-           
-                <div class="col-auto process-box wow fadeInUp" data-wow-delay="0.4s">
-                    <div class="process-box-body">
-                        <span class="process-number">04</span>
-                        <div class="process-content">
-                            <div class="process-icon">
-                                <img src="assets/img/icon/process2-4.webp" alt="icon">
-                            </div>
-                            <h5 class="process-name"><a href="gallery.html">Get Certified</a></h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="process-line"><img src="assets/img/shape/dashed-line-1.webp" alt="shape"></div>
-        </div>
-    </div>
-</section> -->
-
-    <!--======== / Process Section ========-->
-
-    <!--==============================
-	Footer Area
-	==============================-->
-    <footer
-      class="footer-wrapper footer-layout3"
-      data-bg-src="assets/img/bg/footer-4.webp"
-    >
-      <div class="widget-area">
-        <div class="container">
-          <div class="row justify-content-between">
-            <!-- About Widget-->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <div class="vs-widget-about">
-                  <div class="about-logo">
-                    <a href="index.html">
-                      <img
-                        src="./assets/img/logo.webp"
-                        alt="Lil Sculpr Logo"
-                        width="180"
-                        height="60"
-                        loading="lazy"
-                      />
-                    </a>
-                  </div>
-                  <p class="about-text">
-                    Lil Sculpr offers fun and structured clay modelling classes
-                    for kids in Chennai. Learn clay art from basics to advanced
-                    with expert guidance.
-                  </p>
-                  <div class="multi-social">
-                    <a
-                      href="https://www.facebook.com/profile.php?id=61583300934216"
-                      ><i class="fab fa-facebook-f"></i
-                    ></a>
-                    <a href="https://www.pinterest.com/lilsculpr/"
-                      ><i class="fab fa-pinterest-p"></i
-                    ></a>
-                    <a href="https://www.instagram.com/lilsculpr/"
-                      ><i class="fab fa-instagram"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Footer Widget-->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget widget_nav_menu">
-                <h4 class="widget_title">Details Info</h4>
-                <ul class="menu">
-                  <li><a href="classes.html">Classes</a></li>
-                  <li><a href="contact.html">Appointment</a></li>
-                  <li><a href="about.html">About Us</a></li>
-                  <li><a href="blogs.html">Our Team</a></li>
-                  <li><a href="gallery.html">Gallery</a></li>
-                  <li>
-                    <a href="return-refund-policy.html"
-                      >Return & Refund Policy</a
-                    >
-                  </li>
-                  <li>
-                    <a href="terms-and-conditions.html">Terms & Conditions</a>
-                  </li>
-                  <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                </ul>
-              </div>
-            </div>
-            <!-- Footer Widget -->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <h4 class="widget_title">Our Blogs</h4>
-                <div class="recent-post-wrap">
-                  <!-- Blog 1 -->
-                  <div class="recent-post">
-                    <div class="media-img">
-                      <a href="./best-clay-modelling-academies-in-india.html">
-                        <img
-                          src="assets/img/claymodeling/blog2.webp"
-                          alt="Best clay modelling academies in India"
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                        />
-                      </a>
-                    </div>
-                    <div class="media-body">
-                      <div class="recent-post-meta">
-                        <a href="blog.html"
-                          ><i class="fal fa-calendar-alt"></i> 06th November,
-                          2025</a
-                        >
-                      </div>
-                      <h4 class="post-title">
-                        <a href="./best-clay-modelling-academies-in-india.html"
-                          >Best Clay Modelling Academies in India</a
-                        >
-                      </h4>
-                    </div>
-                  </div>
-
-                  <!-- Blog 2 -->
-                  <div class="recent-post">
-                    <div class="media-img">
-                      <a
-                        href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                      >
-                        <img
-                          src="assets/img/claymodeling/blog3.webp"
-                          alt="Why Lil Sculpr is the best clay modelling academy for kids"
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                        />
-                      </a>
-                    </div>
-                    <div class="media-body">
-                      <div class="recent-post-meta">
-                        <a href="blog.html"
-                          ><i class="fal fa-calendar-alt"></i> 08th November,
-                          2025</a
-                        >
-                      </div>
-                      <h4 class="post-title">
-                        <a
-                          href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                          >Why Lil Sculpr is the Best Clay Modelling Academy for
-                          Kids</a
-                        >
-                      </h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer Widget -->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <h3 class="widget_title">Contact Us</h3>
-                <div class="vs-widget-contact">
-                  <p class="footer-info">
-                    <i class="fas fa-map-marker-alt"></i>468 A, C sector, 2nd
-                    Street, AE Block, Anna Nagar West Extension,
-                    Chennai-600101
-                  </p>
-                  <p class="footer-info">
-                    <i class="fas fa-envelope"></i
-                    ><a href="mailto:lilsculpr@gmail.com"
-                      >lilsculpr@gmail.com</a
-                    >
-                  </p>
-                  <p class="footer-info">
-                    <i class="fas fa-phone-alt"></i
-                    ><a href="tel:+25631562156236">+91 96 00 44 31 85</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-copyright">
-        <div class="container">
-          <p class="copyright">
-             Lil Sculpr. All Rights Reserved. |
-            <a href="https://www.swiflare.com/"
-              >Designed & Developed by Swiflare Ai Innovations</a
-            >
-          </p>
-        </div>
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="7%"
-        data-left="5%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-1.webp"
-          alt="shapes"
-          width="40"
-          height="56"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX-reverse d-none d-hd-block"
-        data-top="62%"
-        data-left="10%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-2.webp"
-          alt="shapes"
-          width="120"
-          height="96"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup rotate d-none d-hd-block"
-        data-top="69%"
-        data-left="32%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-3.webp"
-          alt="shapes"
-          width="60"
-          height="65"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="3%"
-        data-left="46%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-4.webp"
-          alt="shapes"
-          width="74"
-          height="93"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX-reverse d-none d-hd-block"
-        data-top="18%"
-        data-right="3%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-5.webp"
-          alt="shapes"
-          width="131"
-          height="85"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="62%"
-        data-right="6%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-6.webp"
-          alt="shapes"
-          width="78"
-          height="98"
-          loading="lazy"
-        />
-      </div>
-    </footer>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="assets/js/footer.js"></script>
 
     <!--********************************
 			Code End  Here 
 	******************************** -->
 
     <!-- Scroll To Top -->
-    <a href="#" class="scrollToTop scroll-btn"
-      ><i class="fas fa-chevron-up"></i
+    <a href="#" class="scrollToTop scroll-btn" aria-label="Scroll to top"
+      ><i class="fas fa-chevron-up" aria-hidden="true"></i
     ></a>
-    <a href="https://wa.me/919600443185" class="whatsapp-float" target="_blank">
-      <i class="fab fa-whatsapp"></i>
+
+    <a
+      href="https://wa.me/919600443185"
+      class="whatsapp-float"
+      target="_blank"
+      aria-label="Contact us on WhatsApp"
+    >
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
       <div class="whatsapp-tooltip">Tap to Book Free Assessment</div>
     </a>
-
-</div>
+    </div>
 
     <!-- Spinner Popup -->
-    <div class="spinner-popup d-none active" id="spinner-popup">
+    <div class="spinner-popup active d-none" id="spinner-popup">
       <div class="popup-header">
         <h2 class="popup-title">Spin & Win Amazing Prizes!</h2>
-        <button class="close-popup" id="close-popup">
-          <i class="fas fa-times"></i>
+        <button
+          class="close-popup"
+          id="close-popup"
+          aria-label="Close spinner popup"
+        >
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -3235,8 +580,8 @@
       </div>
 
       <div class="controls">
-        <button id="spin-btn">
-          <i class="fas fa-play-circle"></i> Spin the Wheel
+        <button id="spin-btn" aria-label="Spin the wheel">
+          <i class="fas fa-play-circle" aria-hidden="true"></i> Spin the Wheel
         </button>
       </div>
     </div>
@@ -3252,9 +597,11 @@
         </button>
       </div>
     </div>
+
     <!--==============================
         All Js File
     ============================== -->
+    <!-- Jquery -->
     <!-- Jquery -->
     <script src="assets/js/jquery-3.5.0.min.js"></script>
     <!-- Slick Slider -->
@@ -3277,10 +624,63 @@
     <!-- WOW JS (Animation JS) -->
     <script src="assets/js/wow.min.js"></script>
     <!-- Form Js -->
-    <script src="assets/js/ajax-mail.js"></script>
+    <!-- EmailJS -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="assets/js/courseForm.js"></script>
     <!-- Main Js File -->
     <script src="./assets/js/load-popup.js"></script>
     <script src="./assets/js/spinner.js"></script>
+
+    <!-- Tracking Scripts (Throttled for Performance) -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          // GTM
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != "dataLayer" ? "&l=" + l : "";
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, "script", "dataLayer", "GTM-KK89945D");
+
+          // Facebook Pixel
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod
+                ? n.callMethod.apply(n, arguments)
+                : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(
+            window,
+            document,
+            "script",
+            "https://connect.facebook.net/en_US/fbevents.js",
+          );
+          fbq("init", "886450287373984");
+          fbq("track", "PageView");
+        }, 3000);
+      });
+    </script>
     <script src="assets/js/main.min.js"></script>
+
+    <!-- Dynamic Blogs Loader -->
+    <script src="./assets/js/blogs-loader.js"></script>
   </body>
 </html>

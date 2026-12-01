@@ -149,290 +149,6 @@
     />
 
     <!-- CRITICAL CSS (Zero-CLS & Stability) -->
-    <style>
-      :root {
-        --theme-color: #9c29b2;
-        --title-font: "Baloo 2", cursive;
-        --para-font: "Catamaran", sans-serif;
-      }
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: var(--title-font);
-        overflow-x: hidden;
-      }
-      .header-top-area {
-        height: 40px;
-        background-color: #9c29b2;
-      }
-      .alert-ticker-wrapper {
-        height: 48px;
-        overflow: hidden;
-        background-color: #ff6b00;
-        display: flex;
-        align-items: center;
-      }
-      .vs-header {
-        position: relative;
-        z-index: 40;
-      }
-
-      /* Zero-CLS Hero Carousel */
-      .vs-hero-wrapper {
-        min-height: 800px;
-        background: #fef5ff;
-        overflow: hidden;
-        position: relative;
-        width: 100%;
-        display: block;
-      }
-      .vs-carousel:not(.slick-initialized) {
-        display: flex;
-        overflow: hidden;
-      }
-      .vs-carousel:not(.slick-initialized) > .vs-hero-inner:not(:first-child) {
-        display: none;
-      }
-      .vs-carousel:not(.slick-initialized) > .vs-hero-inner:first-child {
-        width: 100%;
-        display: flex !important;
-      }
-
-      .vs-hero-inner {
-        min-height: 800px;
-        display: flex;
-        align-items: center;
-        position: relative;
-        width: 100%;
-      }
-      .vs-hero-bg {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        height: 100%;
-        width: 100%;
-      }
-      .hero-slide {
-        min-height: 800px;
-      }
-      .hero-content {
-        max-width: 660px;
-        width: 100%;
-        margin: 70px auto;
-        padding: 100px 35px;
-        position: relative;
-        z-index: 2;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      .hero-title {
-        font-family: var(--title-font);
-      }
-      p,
-      span {
-        font-family: var(--para-font);
-      }
-      /* Stabilize icons while font loads */
-      .fal,
-      .fab,
-      .fas,
-      .far {
-        font-display: swap;
-        width: 1em;
-        display: inline-block;
-        text-align: center;
-      }
-
-      /* Hero Section Fixes */
-      .vs-hero-bg {
-        position: absolute !important;
-        top: 0;
-        left: 0;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        opacity: 0.85; /* Increased opacity to minimize purple overlay intensity */
-        z-index: 1;
-      }
-      .hero-content {
-        position: relative;
-        z-index: 2;
-      }
-      .vs-hero-inner {
-        position: relative;
-        min-height: 800px;
-        background-color: var(
-          --theme-color,
-          #9c29b2
-        ); /* Purple overlay effect */
-      }
-      @media (max-width: 991px) {
-        .vs-hero-inner {
-          min-height: 600px;
-        }
-      }
-      @media (max-width: 767px) {
-        .vs-hero-inner {
-          min-height: 500px;
-        }
-      }
-
-      /* Bootstrap Grid Essentials (Above the fold) */
-      .container {
-        width: 100%;
-        padding-right: 15px;
-        padding-left: 15px;
-        margin-right: auto;
-        margin-left: auto;
-        max-width: 1230px;
-      }
-      .row {
-        display: flex;
-        flex-wrap: wrap;
-        margin-right: -15px;
-        margin-left: -15px;
-      }
-      .col-auto {
-        flex: 0 0 auto;
-        width: auto;
-      }
-      .col-lg-6 {
-        flex: 0 0 auto;
-        width: 50%;
-      }
-      .align-items-center {
-        align-items: center;
-      }
-      .justify-content-between {
-        justify-content: space-between;
-      }
-      .gx-20 {
-        --bs-gutter-x: 20px;
-      }
-      .d-none {
-        display: none;
-      }
-      @media (min-width: 992px) {
-        .d-lg-block {
-          display: block !important;
-        }
-        .d-lg-inline-block {
-          display: inline-block !important;
-        }
-      }
-
-      @media (max-width: 991px) {
-        .header-top-area {
-          display: none;
-        }
-        .alert-ticker-wrapper {
-          height: 44px;
-        }
-        .vs-hero-wrapper,
-        .vs-hero-inner,
-        .vs-hero-inner:first-child,
-        .hero-slide {
-          min-height: 600px;
-        }
-        .col-lg-6 {
-          width: 100%;
-        }
-      }
-      @media (max-width: 767px) {
-        .vs-hero-wrapper,
-        .vs-hero-inner,
-        .vs-hero-inner:first-child,
-        .hero-slide {
-          min-height: 500px;
-        }
-      }
-
-      /* Layout Fixes */
-      .section-before {
-        height: 25px;
-        overflow: hidden;
-      }
-      .section-after {
-        height: 62px;
-        overflow: hidden;
-      }
-      .hero-title {
-        font-size: 45px;
-        line-height: 1.2;
-      }
-      @media (max-width: 767px) {
-        .hero-title {
-          font-size: 30px;
-        }
-      }
-
-      /* Preloader Stability (Critical) */
-      .preloader {
-        position: fixed;
-        inset: 0;
-        z-index: 10000;
-        background-color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.3s ease;
-      }
-      .preloader.fade-out {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .preloader-inner {
-        text-align: center;
-      }
-      .loader-logo {
-        width: 150px;
-        height: auto;
-        margin-bottom: 20px;
-        animation: pulse 1.5s ease-in-out infinite;
-      }
-      @keyframes pulse {
-        0% {
-          transform: scale(0.95);
-          opacity: 0.8;
-        }
-        50% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(0.95);
-          opacity: 0.8;
-        }
-      }
-
-      /* Force Slick Container Height (Zero-CLS) */
-      .vs-hero-wrapper .slick-list {
-        min-height: 800px !important;
-      }
-      .vs-hero-wrapper .slick-track {
-        min-height: 800px !important;
-      }
-      @media (max-width: 991px) {
-        .vs-hero-wrapper .slick-list {
-          min-height: 600px !important;
-        }
-        .vs-hero-wrapper .slick-track {
-          min-height: 600px !important;
-        }
-      }
-      @media (max-width: 767px) {
-        .vs-hero-wrapper .slick-list {
-          min-height: 500px !important;
-        }
-        .vs-hero-wrapper .slick-track {
-          min-height: 500px !important;
-        }
-      }
-    </style>
 
     <!-- MAIN CSS (Deferred for Performance) -->
     <link
@@ -467,6 +183,12 @@
       media="print"
       onload="this.media = 'all'"
     />
+
+    <!-- CUSTOM CSS (Overrides) -->
+    <link rel="stylesheet" href="assets/css/custom.css" />
+
+    <!-- Workshop Card Panel -->
+    <link rel="stylesheet" href="assets/css/workshop-card.css" />
 
     <noscript>
       <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
@@ -517,7 +239,8 @@
         ]
       }
     </script>
-  </head>
+    <script src="assets/js/config.js"></script>
+</head>
 
   <body>
     <!-- Preloader -->
@@ -551,696 +274,327 @@
         src="https://www.facebook.com/tr?id=886450287373984&ev=PageView&noscript=1"
     /></noscript>
 
-    <div class="popup-search-box d-none d-lg-block">
-      <button
-        class="searchClose border-theme text-theme"
-        aria-label="Close search"
-      >
-        <i class="fal fa-times" aria-hidden="true"></i>
-      </button>
-      <form action="#">
-        <input
-          type="text"
-          class="border-theme"
-          placeholder="What are you looking for"
-          aria-label="Search query"
-        />
-        <button type="submit" aria-label="Submit search">
-          <i class="fal fa-search" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-
-    <!--vs-mobile-menu start-->
-    <div class="vs-menu-wrapper">
-      <div class="vs-menu-area">
-        <button class="vs-menu-toggle" aria-label="Close mobile menu">
-          <i class="fal fa-times" aria-hidden="true"></i>
-        </button>
-        <div class="mobile-logo">
-          <a href="index.html"
-            ><img
-              src="assets/img/logo.webp"
-              alt="Lil Sculpr Clay Modelling Academy Chennai Logo"
-              width="188"
-              height="102"
-          /></a>
-        </div>
-        <div class="vs-mobile-menu">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="classes.html">Classes</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="awards.html">Awards</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!--vs-mobile-menu end-->
-
-    <!--======== Header ========-->
-    <header class="vs-header">
-      <!--header-top-wrapper start-->
-      <div class="header-top-area d-none d-lg-block">
-        <div class="container">
-          <div class="row align-items-center justify-content-between">
-            <div class="col-auto">
-              <div class="header-links">
-                <ul>
-                  <li>
-                    <i class="fal fa-clock"></i>3:00 pm - 8:00 pm - Tue - Sun
-                  </li>
-                  <li>
-                    <i class="fal fa-phone"></i
-                    ><a href="tel:+25625921589">+91 96 00 44 31 85</a>
-                  </li>
-                  <li>
-                    <i class="fal fa-map-marker-alt"></i>468 A, C sector, 2nd
-                    Street, AE Block, Anna Nagar West Extension, Chennai -
-                    600101
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-auto">
-              <div class="header-social">
-                <ul>
-                  <li>
-                    <a
-                      href="https://www.facebook.com/profile.php?id=61583300934216"
-                      ><i class="fab fa-facebook-f"></i
-                    ></a>
-                  </li>
-                  <li>
-                    <a href="https://www.pinterest.com/lilsculpr/"
-                      ><i class="fab fa-pinterest-p"></i
-                    ></a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/lilsculpr/"
-                      ><i class="fab fa-instagram"></i
-                    ></a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Infinite News-Style Alert Start -->
-      <!-- <div class="alert-ticker-wrapper">
-        <div class="alert-ticker">
-   <span> Bring Your Child & Get a Free Assessment! | 1st Batch Starts Nov 28 | Admissions Open Now! | Limited Seats Available!</span>
-   <span> Bring Your Child & Get a Free Assessment! | 1st Batch Starts Nov 28 | Admissions Open Now! | Limited Seats Available!</span>
-        </div>
-    </div> -->
-      <!-- Infinite News-Style Alert End -->
-
-      <!--header-top-wrapper end-->
-      <!--vs-main-menu-wrapper start-->
-      <div class="sticky-wrapper">
-        <div class="sticky-active">
-          <div class="header-menu-area">
-            <div class="container position-relative">
-              <div class="row gx-20 align-items-center justify-content-between">
-                <div class="col-auto">
-                  <div class="header-logo">
-                    <a href="index.html">
-                      <img
-                        src="assets/img/logo.webp"
-                        alt="Lil Sculpr Clay Modelling Academy Chennai Logo"
-                        width="188"
-                        height="102"
-                      />
-                    </a>
-                  </div>
-                </div>
-                <div class="col-auto">
-                  <nav class="main-menu menu-style1 d-none d-lg-inline-block">
-                    <ul>
-                      <!-- <li class="menu-item-has-children">
-                                            <a href="index.html">Home</a>
-                                            <ul class="sub-menu">
-                                                <li><a href="index.html">Home One</a></li>
-                                                <li><a href="index-3.html">Home Two</a></li>
-                                                <li><a href="index-4.html">Home Three</a></li>
-                                                <li><a href="index-5.html">Home Four</a></li>
-                                                <li><a href="index-6.html">Home Five</a></li>
-                                            </ul>
-                                        </li> -->
-                      <li><a href="index.html">Home</a></li>
-                      <li><a href="about.html">About</a></li>
-                      <li>
-                        <a href="./classes.html">Classes</a>
-                        <!-- <ul class="sub-menu">
-                                                <li><a href="classes.html">Classes</a></li>
-                                                <li><a href="class-details.html">Class Details</a></li>
-                                            </ul> -->
-                      </li>
-
-                      <li><a href="gallery.html">Gallery</a></li>
-                      <!-- <li class="menu-item-has-children">
-                                            <a href="#">Pages</a>
-                                            <ul class="sub-menu">
-                                                <li class="menu-item-has-children">
-                                                    <a href="shop.html">Shop</a>
-                                                    <ul class="sub-menu">
-                                                        <li><a href="shop.html">Shop</a></li>
-                                                        <li><a href="shop-with-sidebar.html">Shop Sidebar</a></li>
-                                                        <li><a href="shop-details.html">Shop Details</a></li>
-                                                        <li><a href="cart.html">Shopping Cart</a></li>
-                                                        <li><a href="checkout.html">Checkout</a></li>
-                                                        <li><a href="wishlist.html">Wishlist</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li><a href="event.html">Event</a></li>
-                                                <li><a href="event-details.html">Event Details</a></li>
-                                                <li><a href="gallery.html">Gallery</a></li>
-                                                <li><a href="team-details.html">Team Details</a></li>
-                                                <li><a href="service.html">Services</a></li>
-                                                <li><a href="service-details.html">Services Details</a></li>
-                                                <li><a href="error.html">Error Page</a></li>
-                                            </ul>
-                                        </li> -->
-                      <li>
-                        <a href="./blog.html">Blog</a>
-                        <!-- <ul class="sub-menu">
-                                                <li><a href="blog.html">Blog</a></li>
-                                                <li><a href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html">Blog Details</a></li>
-                                            </ul> -->
-                      </li>
-
-                      <li>
-                        <a href="./workshops.html">Workshop</a>
-                      </li>
-                      <li>
-                        <a href="./parents-portal.html">Parents Portal</a>
-                      </li>
-                      <li><a href="awards.html">Awards</a></li>
-                    </ul>
-                  </nav>
-                  <button
-                    type="button"
-                    class="vs-menu-toggle d-block d-lg-none"
-                    aria-label="Open mobile menu"
-                  >
-                    <i class="fal fa-bars" aria-hidden="true"></i> Menu
-                  </button>
-                </div>
-                <div class="col-auto d-none d-xl-block">
-                  <div class="header-button">
-                    <a href="contact.html" class="vs-btn wave-btn"
-                      >Contact Us</a
-                    >
-                    <!-- <button type="button" class="searchBoxToggler icon-btn" aria-label="Search"><i class="far fa-search"></i></button> -->
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!--vs-main-menu-wrapper end-->
-    </header>
+    <!-- Reusable Header Component (includes search, mobile menu, and main header) -->
+    <script src="assets/js/header.js"></script>
     <!--======== / Header ========-->
+
     <main>
       <!--======== Hero Section ========-->
       <!--======== Hero Section ========-->
-      <section class="vs-hero-wrapper position-relative">
-        <!-- <div class="section-before">
-          <img
-            src="assets/img/shape/header-after.webp"
-            alt="shape"
-            width="1920"
-            height="25"
-          />
-        </div> -->
-        <!-- <div class="section-after d-none d-md-block">
-          <img
-            src="assets/img/shape/hero-after.webp"
-            alt="shape"
-            width="1920"
-            height="62"
-          />
-        </div> -->
-        <div
-          class="hero-slider1 vs-carousel"
-          data-slide-show="1"
-          data-md-slide-show="1"
-          data-fade="true"
-        >
-          <!-- Single Slide -->
-          <div class="vs-hero-inner">
-            <img
-              class="vs-hero-bg"
-              src="assets/img/lil-sculpr/DSC01311.webp"
-              alt="Kids Clay Modelling Classes in Chennai - Hands-on Workshop"
-              width="1920"
-              height="800"
-              style="object-fit: cover"
-            />
-            <div
-              class="hero-content"
-              data-bg-src="assets/img/shape/hcontent-bg.webp"
-            >
-              <img
-                class="con-before"
-                data-ani="slideinleft"
-                data-ani-delay="0.2s"
-                src="assets/img/shape/hero-con-before.webp"
-                alt="shape"
-                width="102"
-                height="392"
-              />
-              <img
-                class="con-after"
-                data-ani="slideinright"
-                data-ani-delay="0.2s"
-                src="assets/img/shape/hero-con-after.webp"
-                alt="shape"
-                width="107"
-                height="231"
-              />
-              <img
-                class="car slidetopleft"
-                data-ani="slidetopleft"
-                data-ani-delay="0.4s"
-                src="assets/img/claymodeling/car.webp"
-                alt="Creative Clay Car Model by Student"
-                width="165"
-                height="128"
-                style="animation-delay: 0.4s"
-              />
+      
+      <section class="custom-hero-section">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6 pe-lg-5">
+              <div class="hero-text-content" data-speed="0.08">
+                <div class="d-flex align-items-center mb-3" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                  <span style="display: inline-block; width: 8px; height: 8px; background-color: #00A651; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(0, 166, 81, 0.5);"></span>
+                  INDIA'S 1ST KIDS CLAY MODELLING ACADEMY • ANNA NAGAR, CHENNAI
+                </div>
+                <h1 class="hero-title text-title mb-4" style="font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.2; color: #4A3C31;">
+                  Kids Clay Modelling Classes in <span class="gradient-text-highlight">Chennai</span> for Creative Children
+                </h1>
+                <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6;">
+                  A structured 12-level clay modelling journey, small batches, safe materials, and a Young Entrepreneur Program — for ages 5 to 15, online and offline.
+                </p>
+                
+                <div class="d-flex align-items-center flex-wrap mb-5" style="gap: 20px;">
+                  <a href="contact.html" class="vs-btn wave-btn hero-btn-primary">Book a Free Trial Class</a>
+                  <a href="courses.html" class="vs-btn hero-btn-secondary">Explore Courses</a>
+                </div>
 
-              <h1
-                class="hero-title text-title mb-30"
-                data-ani="slideinup"
-                data-ani-delay="0.2s"
-              >
-                Kids<span class="focus text-theme">Clay Modelling</span>Classes
-                in Chennai for Creative Children
-              </h1>
-              <p data-ani="slideinup" data-ani-delay="0.2s">
-                Lil Sculpr is a creative clay modelling academy where kids learn
-                to shape, sculpt, and express their imagination using clay. Our
-                classes help children grow creatively while having fun.
-              </p>
-              <a
-                href="contact.html"
-                class="vs-btn wave-btn"
-                data-ani="slideinup"
-                data-ani-delay="0.4s"
-                >Enroll Your Child Today</a
-              >
+                <div class="row text-center text-lg-start" style="gap: 15px 0;">
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="hero-stat-number">565+</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px;">Students Enrolled</div>
+                  </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="hero-stat-number">15</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px;">Years of Experience</div>
+                  </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="hero-stat-number">12</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px;">Learning Levels</div>
+                  </div>
+                  <div class="col-6 col-sm-3 mb-3">
+                    <div class="hero-stat-number">15</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px;">Awards Won</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-6 mt-5 mt-lg-0 d-flex justify-content-center justify-content-lg-end">
+              <div class="hero-image-wrapper" style="position: relative; width: 100%; max-width: 550px;">
+                <!-- Animated blob shape clipping -->
+                <div class="hero-blob-parallax" data-speed="0.15">
+                  <div class="hero-blob-img">
+                    <img src="assets/img/lil-sculpr/DSC01311.webp" alt="Kids Clay Modelling" />
+                  </div>
+                </div>
+                <!-- Floating badge -->
+                <div class="hero-badge-parallax" data-speed="0.3" style="position: absolute; bottom: 20px; left: -20px; z-index: 3;">
+                  <div class="hero-floating-badge" style="position: relative; bottom: auto; left: auto;">
+                    565+ kids <br/> learning with us
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Single Slide -->
-          <div class="vs-hero-inner">
-            <img
-              class="vs-hero-bg"
-              src="assets/img/lil-sculpr/DSC01329.webp"
-              alt="Fun Clay Sculpting Classes for Kids in Chennai"
-              width="1920"
-              height="800"
-              loading="lazy"
-              style="object-fit: cover"
-            />
-            <div
-              class="hero-content"
-              data-bg-src="assets/img/shape/hcontent-bg.webp"
-            >
-              <img
-                class="con-before"
-                data-ani="slideinleft"
-                data-ani-delay="0.2s"
-                src="assets/img/shape/hero-con-before.webp"
-                alt="shape"
-                width="102"
-                height="392"
-              />
-              <img
-                class="con-after"
-                data-ani="slideinright"
-                data-ani-delay="0.2s"
-                src="assets/img/shape/hero-con-after.webp"
-                alt="shape"
-                width="107"
-                height="231"
-              />
-              <img
-                class="car slidetopleft"
-                data-ani="slidetopleft"
-                data-ani-delay="0.4s"
-                src="assets/img/claymodeling/car.webp"
-                alt="Creative Clay Car Model by Student"
-                width="165"
-                height="128"
-                style="animation-delay: 0.4s"
-              />
+      <!--======== / Hero Section ========-->
+      <!--======== / Hero Section ========-->
 
-              <h2
-                class="hero-title text-title mb-30"
-                data-ani="slideinup"
-                data-ani-delay="0.2s"
-              >
-                Kids<span class="focus text-theme">Clay Modelling</span>Classes
-                in Chennai for Creative Children
+      <!--======== Why Parents Choose Us Section ========-->
+      
+
+      <section class="custom-wpc-section">
+        <div class="container position-relative">
+          
+          <!-- Header -->
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 wpc-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3 justify-content-center" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                <span style="display: inline-block; width: 8px; height: 8px; background-color: #00A651; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(0, 166, 81, 0.5);"></span>
+                WHY PARENTS CHOOSE US
+              </div>
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(34px, 5vw, 48px); font-weight: 800; line-height: 1.2; color: #4A3C31;">
+                Why Parents Love <span class="gradient-text-highlight">Lil' Sculpr</span>
               </h2>
-              <p data-ani="slideinup" data-ani-delay="0.2s">
-                Lil Sculpr is a creative clay modelling academy where kids learn
-                to shape, sculpt, and express their imagination using clay. Our
-                classes help children grow creatively while having fun.
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; max-width: 650px; margin: 0 auto;">
+                Children don't just learn clay modelling here. They build focus, creativity, and confidence in a fun, safe, and supportive environment!
               </p>
-              <a
-                href="contact.html"
-                class="vs-btn wave-btn"
-                data-ani="slideinup"
-                data-ani-delay="0.4s"
-                >Book a Free Trial Class</a
-              >
             </div>
           </div>
+
+          <!-- Grid -->
+          <div class="wpc-grid">
+            
+            <!-- Card 1 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.1s">
+              <div class="wpc-icon"><i class="fas fa-trophy"></i></div>
+              <h3 class="wpc-card-title">India's 1st Kids Academy</h3>
+              <p class="wpc-card-desc">A unique institution dedicated entirely to nurturing children's creativity through clay.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.2s">
+              <div class="wpc-icon"><i class="fas fa-book-open"></i></div>
+              <h3 class="wpc-card-title">12-Level Curriculum</h3>
+              <p class="wpc-card-desc">A fun step-by-step journey from making basic shapes to advanced sculptures!</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.3s">
+              <div class="wpc-icon"><i class="fas fa-users"></i></div>
+              <h3 class="wpc-card-title">Small Batches</h3>
+              <p class="wpc-card-desc">Every child gets the personal attention and guidance they need from our friendly instructors.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.4s">
+              <div class="wpc-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3 class="wpc-card-title">100% Safe Materials</h3>
+              <p class="wpc-card-desc">We only use high-quality, completely non-toxic clay and child-safe tools.</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.5s">
+              <div class="wpc-icon"><i class="fas fa-certificate"></i></div>
+              <h3 class="wpc-card-title">Reward Certificates</h3>
+              <p class="wpc-card-desc">We celebrate every milestone! Kids get certificates after completing each level.</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.6s">
+              <div class="wpc-icon"><i class="fas fa-medal"></i></div>
+              <h3 class="wpc-card-title">Fun Competitions</h3>
+              <p class="wpc-card-desc">Exciting opportunities to showcase their art in local and national competitions.</p>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.7s">
+              <div class="wpc-icon"><i class="fas fa-heart"></i></div>
+              <h3 class="wpc-card-title">Happy Environment</h3>
+              <p class="wpc-card-desc">A warm, colorful space where kids feel free to imagine, create, and make friends.</p>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="wpc-card wow fadeInUp" data-wow-delay="0.8s">
+              <div class="wpc-icon"><i class="fas fa-lightbulb"></i></div>
+              <h3 class="wpc-card-title">Young Entrepreneurs</h3>
+              <p class="wpc-card-desc">Older kids learn how to brand, price, and even sell their amazing clay creations!</p>
+            </div>
+
+          </div>
+
+          <!-- CTA -->
+          <div class="row justify-content-center">
+            <div class="col-lg-10 wow fadeInUp" data-wow-delay="0.9s">
+              <div class="wpc-cta">
+                <h4>Ready to unleash your child's creativity? 🎨</h4>
+                <p>Join 565+ happy kids already learning and playing at Lil' Sculpr!</p>
+                <a href="contact.html" class="hero-btn-primary d-inline-block text-decoration-none">Book a Free Trial Class</a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
-      <!--======== / Hero Section ========-->
-      <!--======== / Hero Section ========-->
+      <!--======== / Why Parents Choose Us Section ========-->
 
-      <!--======== Why Section ========-->
-      <section class="why-section space-shape-plus">
+      <!--======== Curriculum Section ========-->
+      
+
+      <section class="custom-curriculum-section">
         <div class="container">
-          <div class="row gx-70 gy-30 align-items-center">
-            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-              <div class="row why-images">
-                <div class="col-6">
-                  <div class="long-img">
-                    <a
-                      href="assets/img/lil-sculpr/whysculpting1.webp"
-                      class="popup-image"
-                      ><img
-                        src="assets/img/lil-sculpr/whysculpting1.webp"
-                        alt="Child Learning Clay Art - Best Kids Academy"
-                        width="377"
-                        height="713"
-                        loading="lazy"
-                    /></a>
-                  </div>
-                </div>
-                <div class="col-6">
-                  <div class="short-img mb-30">
-                    <a
-                      href="assets/img/lil-sculpr/whysculpting2.png"
-                      class="popup-image"
-                      ><img
-                        src="assets/img/lil-sculpr/whysculpting2.png"
-                        alt="Kids Clay Art Learning Programs with Certificates"
-                        width="341"
-                        height="338"
-                        loading="lazy"
-                    /></a>
-                  </div>
-                  <div class="short-img">
-                    <a
-                      href="assets/img/lil-sculpr/whysculpting3.png"
-                      class="popup-image"
-                      ><img
-                        src="assets/img/lil-sculpr/whysculpting3.png"
-                        alt="Creative Clay Courses for Children Ages 5 to 15"
-                        width="341"
-                        height="338"
-                        loading="lazy"
-                    /></a>
-                  </div>
-                </div>
+          <div class="row align-items-center">
+            
+            <!-- Content Side -->
+            <div class="col-lg-6 pe-lg-5 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #D36C45; text-transform: uppercase;">
+                <span style="display: inline-block; width: 10px; height: 10px; background: linear-gradient(135deg, #D36C45, #E58D67); border-radius: 50%; margin-right: 12px; box-shadow: 0 0 10px rgba(211, 108, 69, 0.4);"></span>
+                What Makes Us Different
               </div>
-            </div>
-            <div
-              class="col-lg-6 text-center text-lg-start wow fadeInRight"
-              data-wow-delay="0.1s"
-            >
-              <div class="title-area">
-                <span class="sub-title">Why Clay Modelling</span>
-                <h2 class="sec-title big-title">
-                  Why Clay Modelling is Important for Kids
-                </h2>
+              
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Our <span class="gradient-text-highlight">Three Pillars</span> of Growth
+              </h2>
+              
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; font-weight: 500;">
+                A structured 12-level curriculum, real entrepreneurship skills, and developmental benefits — each one a program in its own right.
+              </p>
+
+              <h3 class="mt-4 mb-2" style="font-size: 24px; font-weight: 800; color: #4A3C31; font-family: var(--title-font);">
+                The 12-Level Learning Journey
+              </h3>
+              <p class="mb-0" style="font-size: 16px; color: #666; line-height: 1.5;">
+                An international-standard, step-by-step syllabus for ages 5–15. From a child's very first clay ball to full scene-based sculptures.
+              </p>
+
+              <div class="curriculum-pills-container">
+                <div class="curr-pill"><div class="curr-pill-num">1</div> Basic Shapes</div>
+                <div class="curr-pill"><div class="curr-pill-num">2</div> Vegetables</div>
+                <div class="curr-pill"><div class="curr-pill-num">3</div> Fruits</div>
+                <div class="curr-pill"><div class="curr-pill-num">4</div> Household Objects</div>
+                <div class="curr-pill"><div class="curr-pill-num">5</div> Aquatic Animals</div>
+                <div class="curr-pill"><div class="curr-pill-num">6</div> Pet Animals</div>
+                <div class="curr-pill"><div class="curr-pill-num">7</div> Wild Animals</div>
+                <div class="curr-pill"><div class="curr-pill-num">8</div> Plants & Flowers</div>
+                <div class="curr-pill"><div class="curr-pill-num">9</div> Cartoon Characters</div>
+                <div class="curr-pill"><div class="curr-pill-num">10</div> Human Figurines</div>
+                <div class="curr-pill"><div class="curr-pill-num">11</div> God Sculptures</div>
+                <div class="curr-pill"><div class="curr-pill-num">12</div> Scene Projects</div>
               </div>
 
-              <div class="tab-content choose-content">
-                <div
-                  class="tab-pane fade show active"
-                  id="choose-one"
-                  role="tabpanel"
-                  aria-labelledby="choose-one-tab"
-                >
-                  <p>
-                    Clay modelling is more than just play. It helps children
-                    improve focus, patience, and hand strength. When kids work
-                    with clay, they learn problem-solving, creativity, and
-                    confidence.
-                  </p>
-                  <ul>
-                    <h4>Our clay art classes help kids:</h4>
-                    <li>Improve fine motor skills</li>
-                    <li>Boost imagination and creativity</li>
-                    <li>Reduce screen time</li>
-                    <li>Build confidence through hands-on learning</li>
-                    <li>Enjoy learning in a calm and happy space</li>
-                  </ul>
+              <a href="courses.html" class="vs-btn wave-btn hero-btn-primary mt-2">See the Full Curriculum</a>
+            </div>
+
+            <!-- Image Side (Dual Composition) -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="curr-images-wrapper">
+                <div class="curr-bg-shape"></div>
+                
+                <div class="curr-img-main">
+                  <img src="assets/img/claymodeling/1.webp" alt="Kids Clay Modelling Journey" />
+                </div>
+                
+                <div class="curr-img-second">
+                  <img src="assets/img/claymodeling/2.webp" alt="Clay Sculpting for Kids" />
+                </div>
+                
+                <div class="curr-floating-badge">
+                  <span style="font-size: 28px; line-height: 1;">🏅</span>
+                  <div>
+                    <div style="font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 3px;">Guaranteed</div>
+                    <div style="font-size: 15px; color: #4A3C31; font-weight: 700; line-height: 1.2;">Certificate Awarded<br>Every Level</div>
+                  </div>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
-        <div
-          class="shape-mockup z-index-3 d-none d-xl-block"
-          data-top="-4%"
-          data-left="4%"
-        >
-          <img
-            src="assets/img/shape/service-line.webp"
-            alt="shapes"
-            width="825"
-            height="58"
-            loading="lazy"
-          />
-        </div>
       </section>
-      <!--======== / Why Section ========-->
+      <!--======== / Curriculum Section ========-->
 
-      <!--======== About Section ========-->
-      <section class="about-section bg-smoke space">
+      <!--======== Young Entrepreneur Program Section ========-->
+      
+
+      <section class="yep-section">
         <div class="container">
-          <div
-            class="row flex-column-reverse flex-lg-row align-items-center gy-30"
-          >
-            <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
-              <div class="text-center text-lg-start">
-                <span class="sub-title">About Lil Sculpr</span>
-                <h2 class="sec-title big-title">
-                  Lil Sculpr  A Trusted Clay Modelling Academy for Kids
-                </h2>
-                <p class="fs-md mb-1">
-                  Lil Sculpr is a dedicated clay modelling academy for children.
-                  We follow a step-by-step learning method that starts from
-                  basic shapes and goes up to advanced clay sculptures.
-                </p>
-                <p class="fs-md mb-30">
-                  Each child learns at their own pace with personal attention.
-                  Our goal is to make clay art easy, joyful, and meaningful for
-                  every child.
-                </p>
+          <div class="row align-items-center">
 
-                <!-- <div class="feature-list mb-30">
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle text-accent"></i>
-                            <span>15+ Years of Specialized Experience</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle text-accent"></i>
-                            <span>Age Group: 5 to 80 Years (Online & Offline)</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle text-accent"></i>
-                            <span>India's First Kids Clay Modelling Academy</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle text-accent"></i>
-                            <span>International Level Curriculum</span>
-                        </div>
-                    </div> -->
+            <!-- Image Side (left) -->
+            <div class="col-lg-6 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="yep-images-wrapper">
+                <div class="yep-bg-shape"></div>
 
-                <a href="about.html" class="vs-btn wave-btn style-1"
-                  >Learn Our Story</a
-                >
-              </div>
-            </div>
-            <div class="col-lg-7">
-              <div class="shape-slider-area">
-                <button
-                  data-slick-prev="#sliderOne"
-                  class="simple-arrow arrow-left"
-                  aria-label="Previous slide"
-                >
-                  <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                </button>
+                <div class="yep-img-main">
+                  <img src="assets/img/claymodeling/Layer.webp" alt="Young Entrepreneur Program at Lil Sculpr" />
+                </div>
 
-                <button
-                  data-slick-next="#sliderOne"
-                  class="simple-arrow arrow-right"
-                  aria-label="Next slide"
-                >
-                  <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                </button>
+                <div class="yep-img-second">
+                  <img src="assets/img/claymodeling/2.webp" alt="Kids selling clay products" />
+                </div>
 
-                <div
-                  class="shape-slider vs-carousel"
-                  id="sliderOne"
-                  data-slide-show="1"
-                  data-md-slide-show="1"
-                >
-                  <div class="slide-item">
-                    <img
-                      class="line-1"
-                      data-ani="slideinup"
-                      data-ani-delay=".2s"
-                      src="assets/img/shape/line-1.webp"
-                      alt="shape"
-                      width="225"
-                      height="55"
-                      loading="lazy"
-                    />
-                    <img
-                      class="line-2"
-                      data-ani="slideinup"
-                      data-ani-delay=".5s"
-                      src="assets/img/shape/line-2.webp"
-                      alt="shape"
-                      width="383"
-                      height="94"
-                      loading="lazy"
-                    />
-                    <img
-                      src="assets/img/claymodeling/1.webp"
-                      alt="Step-by-Step Clay Modelling Basic Shapes"
-                      width="813"
-                      height="542"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div class="slide-item">
-                    <img
-                      class="line-1"
-                      data-ani="slideinup"
-                      data-ani-delay=".2s"
-                      src="assets/img/shape/line-1.webp"
-                      alt="shape"
-                      width="225"
-                      height="55"
-                      loading="lazy"
-                    />
-                    <img
-                      class="line-2"
-                      data-ani="slideinup"
-                      data-ani-delay=".5s"
-                      src="assets/img/shape/line-2.webp"
-                      alt="shape"
-                      width="383"
-                      height="94"
-                      loading="lazy"
-                    />
-                    <img
-                      src="assets/img/claymodeling/2.webp"
-                      alt="Advanced Clay Sculpting for Kids - Texture Work"
-                      width="813"
-                      height="542"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div class="slide-item">
-                    <img
-                      class="line-1"
-                      data-ani="slideinup"
-                      data-ani-delay=".2s"
-                      src="assets/img/shape/line-1.webp"
-                      alt="shape"
-                      width="225"
-                      height="55"
-                      loading="lazy"
-                    />
-                    <img
-                      class="line-2"
-                      data-ani="slideinup"
-                      data-ani-delay=".5s"
-                      src="assets/img/shape/line-2.webp"
-                      alt="shape"
-                      width="383"
-                      height="94"
-                      loading="lazy"
-                    />
-                    <img
-                      src="assets/img/claymodeling/Layer.webp"
-                      alt="Master Clay Sculpting - Creative Expression"
-                      width="813"
-                      height="542"
-                      loading="lazy"
-                    />
+                <div class="yep-floating-badge">
+                  <span style="font-size: 28px; line-height: 1;">🚀</span>
+                  <div>
+                    <div style="font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 3px;">Unique in India</div>
+                    <div style="font-size: 15px; color: #4A3C31; font-weight: 700; line-height: 1.2;">Young Entrepreneur<br>Program</div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <!-- Content Side (right) -->
+            <div class="col-lg-6 ps-lg-5 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="d-flex align-items-center mb-3" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #034395; text-transform: uppercase;">
+                <span style="display: inline-block; width: 10px; height: 10px; background: linear-gradient(135deg, #034395, #0561C8); border-radius: 50%; margin-right: 12px; box-shadow: 0 0 10px rgba(3, 67, 149, 0.4);"></span>
+                Young Entrepreneur Program
+              </div>
+
+              <h2 class="hero-title text-title mb-3" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                More Than Classes. <br>We Build <span class="gradient-text-highlight">Future Creators.</span>
+              </h2>
+
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; font-weight: 500;">
+                At Lil Sculpr, children don't just make sculptures. They become creators and young entrepreneurs.
+              </p>
+
+              <div class="yep-skill-pills">
+                <div class="yep-pill"><div class="yep-pill-icon">🎨</div> Create Products</div>
+                <div class="yep-pill"><div class="yep-pill-icon">📸</div> Product Photography</div>
+                <div class="yep-pill"><div class="yep-pill-icon">📱</div> Sell on Instagram</div>
+                <div class="yep-pill"><div class="yep-pill-icon">💰</div> Understand Money Value</div>
+                <div class="yep-pill"><div class="yep-pill-icon">🏆</div> Competitions</div>
+                <div class="yep-pill"><div class="yep-pill-icon">🛍️</div> Exhibition Sales</div>
+                <div class="yep-pill"><div class="yep-pill-icon">📦</div> Packaging</div>
+                <div class="yep-pill"><div class="yep-pill-icon">🏷️</div> Pricing</div>
+                <div class="yep-pill"><div class="yep-pill-icon">⭐</div> Brand Building</div>
+              </div>
+
+              <div class="yep-callout">
+                <div class="yep-callout-icon">💡</div>
+                <div>
+                  <div style="font-size: 19px; font-weight: 800; font-family: var(--title-font); margin-bottom: 5px;">Every child is creative.</div>
+                  <div style="font-size: 15px; opacity: 0.9; line-height: 1.5;">Sometimes, they just need the right place to discover it.</div>
+                </div>
+              </div>
+
+              <a href="courses.html" class="vs-btn wave-btn hero-btn-primary d-inline-block mt-4">Explore the Program</a>
+            </div>
+
           </div>
         </div>
-        <div
-          class="shape-mockup shapePulse d-none d-lg-block rotate"
-          data-bottom="22%"
-          data-right="5%"
-        >
-          <img
-            src="assets/img/icon/star.webp"
-            alt="shapes"
-            width="60"
-            height="62"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup d-none d-hd-block"
-          data-top="17%"
-          data-left="6%"
-        >
-          <img
-            src="assets/img/icon/cap-plane.webp"
-            alt="shapes"
-            width="142"
-            height="106"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup rotate d-none d-sm-block z-index-2"
-          data-bottom="-7%"
-          data-left="6%"
-        >
-          <img
-            src="assets/img/icon/busket-ball.webp"
-            alt="shapes"
-            width="94"
-            height="93"
-            loading="lazy"
-          />
-        </div>
       </section>
-      <!--======== / About Section ========-->
+      <!--======== / Young Entrepreneur Program Section ========-->
 
-      <!--======== Service Section ========-->
-      <section class="service-section space">
+      <!--======== Service Section (removed) ========-->
+      <section class="service-section space" style="display:none;">
         <div class="container">
           <div
             class="row text-center justify-content-center wow fadeInUp"
@@ -1384,1272 +738,460 @@
       </section>
       <!--======== / Service Section ========-->
 
-      <!--======== counter Section ========-->
-      <div class="counter-section bg-smoke-blue space">
+      <!--======== Clay Therapy Section ========-->
+      
+
+      <section class="clay-therapy-section">
         <div class="container">
-          <div class="row gy-20 justify-content-between">
-            <!-- Single Item -->
-            <div
-              class="col-lg-auto col-sm-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="counter-item text-center">
-                <div class="connter_icon">
-                  <i class="fa-light fa-chalkboard-user"></i>
-                </div>
-                <span class="counter-number">6</span>
-                <p class="counter-text h4">Qualified Teachers</p>
-              </div>
-            </div>
-            <!-- Single Item -->
-            <div
-              class="col-lg-auto col-sm-6 wow fadeInUp"
-              data-wow-delay="0.1s" 
-            >
-              <div class="counter-item text-center">
-                <div class="connter_icon">
-                  <i class="fa-light fa-award"></i>
-                </div>
-                <span class="counter-number">15</span>
-                <p class="counter-text h4">Years Of Experience</p>
-              </div>
-            </div>
-            <!-- Single Item -->
-            <div
-              class="col-lg-auto col-sm-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="counter-item text-center">
-                <div class="connter_icon">
-                  <i class="fa-light fa-user-group-crown"></i>
-                </div>
-                <span class="counter-number">565</span>
-                <p class="counter-text h4">Students Enrolled</p>
-              </div>
-            </div>
-            <!-- Single Item -->
-            <div
-              class="col-lg-auto col-sm-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="counter-item text-center">
-                <div class="connter_icon">
-                  <i class="fal fa-trophy-alt"></i>
-                </div>
-                <span class="counter-number">15</span>
-                <p class="counter-text h4">Total Award</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section-after style-2">
-          <img
-            src="assets/img/shape/main-shape-after.webp"
-            alt="shape"
-            width="1920"
-            height="41"
-            loading="lazy"
-          />
-        </div>
-      </div>
-      <!--======== / counter Section ========-->
+          <div class="row align-items-center">
 
-      <!--======== Classes Section ========-->
-      <section class="classes-section space">
-        <div class="container">
-          <div
-            class="row text-center justify-content-center wow fadeInUp"
-            data-wow-delay="0.1s"
-          >
-            <div class="col-xl-9 col-lg-10">
-              <div class="title-area">
-                <span class="sub-title">OUR CLAY MODELLING CLASSES</span>
-                <h2 class="sec-title">
-                  Structured Clay Modelling Courses for Kids
-                </h2>
-                <p>
-                  Our clay modelling courses are designed specially for kids of
-                  different age groups. The syllabus is divided into levels so
-                  children can learn step by step.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="row vs-carousel" data-slide-show="3" data-arrows="true">
-            <!-- Class 1 - Kids Clay Modelling Course -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course1.webp"
-                      alt="Kids Clay Modelling Course"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?2,499</span>
+            <!-- Image Side (left) -->
+            <div class="col-lg-5 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="therapy-img-wrapper">
+                <div class="therapy-img-main">
+                  <img src="assets/img/claymodeling/1.webp" alt="Clay Therapy Benefits for Kids" />
                 </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Kids Clay Modelling Course</a>
-                  </h2>
-                  <p class="class-text">
-                    A fun, structured journey for kids from simple clay shapes
-                    to advanced caricature sculpting. This program has 12
-                    creative levels  each one unlocking new techniques, tools,
-                    and imagination!
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Instructor Team</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>5-15 Years</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>10 Kids</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./kids-clay-modelling-course-levels-1-to-12.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
+                <div class="therapy-disclaimer">
+                  🌿 Lil Sculpr activities support developmental learning and are <strong>not a substitute</strong> for medical or occupational therapy.
                 </div>
               </div>
             </div>
 
-            <!-- Class 2 - Realistic Miniature Food Sculpting -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.15s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course5.webp"
-                      alt="Realistic Miniature Food Sculpting Class"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,499</span>
+            <!-- Content Side (right) -->
+            <div class="col-lg-7 ps-lg-5 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="d-flex align-items-center mb-3" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #D36C45; text-transform: uppercase;">
+                <span style="display: inline-block; width: 10px; height: 10px; background: linear-gradient(135deg, #D36C45, #E58D67); border-radius: 50%; margin-right: 12px; box-shadow: 0 0 10px rgba(211, 108, 69, 0.4);"></span>
+                Clay Therapy &amp; Development
+              </div>
+
+              <h2 class="hero-title text-title mb-3" style="font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Clay Modelling <span class="gradient-text-highlight">Naturally Helps</span><br>Children Improve
+              </h2>
+
+              <p class="mb-4" style="font-size: 17px; color: #5A5A5A; line-height: 1.6; font-weight: 500;">
+                Every squeeze, roll, and pinch of clay is secretly a developmental exercise. Here's what children are building while they create:
+              </p>
+
+              <div class="benefit-grid">
+                <div class="benefit-card">
+                  <div class="benefit-icon">✋</div>
+                  <p class="benefit-title">Fine Motor Skills</p>
                 </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Realistic Miniature Food Sculpting Class</a>
-                  </h2>
-                  <p class="class-text">
-                    Learn to sculpt hyper-realistic miniature food items using
-                    polymer clay  from tiny pastries and desserts to full
-                    Indian thali sets! Focuses on fine detailing and realistic
-                    textures.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Miniature Artist</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>15 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>8 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./miniature-food-sculpting-class.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
+                <div class="benefit-card">
+                  <div class="benefit-icon">✏️</div>
+                  <p class="benefit-title">Better Pencil Grip</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">💪</div>
+                  <p class="benefit-title">Finger &amp; Wrist Strength</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">🎯</div>
+                  <p class="benefit-title">Focus &amp; Concentration</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">👁️</div>
+                  <p class="benefit-title">Hand-Eye Coordination</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">🌈</div>
+                  <p class="benefit-title">Sensory Development</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">🙌</div>
+                  <p class="benefit-title">Bilateral Coordination</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">😊</div>
+                  <p class="benefit-title">Emotional Expression</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">🪷</div>
+                  <p class="benefit-title">Patience &amp; Calmness</p>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-icon">💡</div>
+                  <p class="benefit-title">Creativity &amp; Problem Solving</p>
                 </div>
               </div>
             </div>
 
-            <!-- Class 3 - Advanced Sculpture Course -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course6.webp"
-                      alt="Advanced Sculpture Course"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?5,499</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Advanced Sculpture Course</a>
-                  </h2>
-                  <p class="class-text">
-                    Take your sculpting skills to the next level! Learn
-                    realistic anatomy, expressions, and fine detailing while
-                    creating human and animal figurines using polymer or clay.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Master Sculptor</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>16 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>6 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./advanced-sculpture-course.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 4 - Terracotta Wheel Throwing -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.25s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course2.webp"
-                      alt="Terracotta Wheel Throwing Class"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?3,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Terracotta Wheel Throwing Class</a>
-                  </h2>
-                  <p class="class-text">
-                    Learn the art of pottery using the terracotta wheel. Kids
-                    and adults can explore clay spinning, shaping, and firing
-                    techniques  creating their very own clay pots and bowls.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Pottery Expert</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>8 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>8 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./terracotta-wheel-throwing-class.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 5 - Ceramic Sculpting Course -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course3.webp"
-                      alt="Ceramic Sculpting Course"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Ceramic Sculpting Course</a>
-                  </h2>
-                  <p class="class-text">
-                    Dive deeper into advanced clay and ceramic work. Learn
-                    hand-building, glaze application, and kiln firing to make
-                    professional-grade ceramic art pieces.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Ceramic Artist</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>10 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>6 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./ceramic-sculpting-course.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 6 - Mural Making Workshop -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.35s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course9.webp"
-                      alt="Mural Making Workshop"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?3,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Mural Making Workshop</a>
-                  </h2>
-                  <p class="class-text">
-                    Design and sculpt your own clay murals for walls, name
-                    boards, or decorative plates. Learn relief sculpting,
-                    layering, and color finishing.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Mural Artist</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>16 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>10 Students</span>
-                    </li>
-                  </ul>
-                  <a href="./mural-making-workshop.html" class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 7 - Polymer Clay Jewellery Class -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course4.webp"
-                      alt="Polymer Clay Jewellery Class"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,499</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Polymer Clay Jewellery Class</a>
-                  </h2>
-                  <p class="class-text">
-                    Create your own beautiful handmade jewellery using colorful
-                    polymer clay! Learn to design, shape, bake, and finish
-                    earrings, pendants, and charms.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Jewellery Expert</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>15 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>8 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./polymer-clay-jewellery-class.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 8 - Resin Art & Clay Fusion Class -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.45s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course7.webp"
-                      alt="Resin Art & Clay Fusion Class"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Resin Art & Clay Fusion Class</a>
-                  </h2>
-                  <p class="class-text">
-                    Blend the beauty of resin and clay! Learn to craft unique
-                    jewellery, trays, coasters, and art dcor pieces using resin
-                    pouring combined with sculpted clay elements.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Resin Expert</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>15 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>8 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./resin-art-and-clay-fusion.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 9 - Home Dcor Clay Crafts -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course8.webp"
-                      alt="Home Dcor Clay Crafts"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,499</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Home Dcor Clay Crafts</a>
-                  </h2>
-                  <p class="class-text">
-                    Create stunning clay dcor like wall hangings, name boards,
-                    table sculptures, and planters. Learn texture making,
-                    painting, and sealing techniques.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Art Instructor</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>15 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>8 Students</span>
-                    </li>
-                  </ul>
-                  <a href="./home-decor-clay-crafts.html" class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 10 - Mixed Media Sculpting -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.55s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course10.webp"
-                      alt="Mixed Media Sculpting"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?5,499</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Mixed Media Sculpting</a>
-                  </h2>
-                  <p class="class-text">
-                    Experiment with creativity by mixing clay with materials
-                    like wood, glass, and metal. Build unique textured pieces
-                    that bring modern and rustic art together.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Fusion Artist</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>16 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>6 Students</span>
-                    </li>
-                  </ul>
-                  <a href="./mixed-media-sculpting.html" class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 11 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course11.webp"
-                      alt="Clay Business Masterclass"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?5,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Clay Business Masterclass</a>
-                  </h2>
-                  <p class="class-text">
-                    Turn your clay passion into a business! Learn how to price,
-                    photograph, and sell your handmade art online through
-                    Instagram, Etsy, and craft fairs.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Business Coach</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>18 Years & Above</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>10 Students</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./clay-business-masterclass.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 12 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.65s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course12.webp"
-                      alt="ParentChild Clay Day"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?1,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">ParentChild Clay Day</a>
-                  </h2>
-                  <p class="class-text">
-                    Spend a fun-filled weekend sculpting with your little one!
-                    Parents and kids team up to create cute clay models
-                    together. A great way to bond through art.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Instructor Team</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>Kids 4-12 Years</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>10 Pairs</span>
-                    </li>
-                  </ul>
-                  <a href="./parent-child-clay-day.html" class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 13 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course13.webp"
-                      alt="Clay Birthday Workshops"
-                      width="370"
-                      height="250"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">Custom</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Clay Birthday Workshops</a>
-                  </h2>
-                  <p class="class-text">
-                    Make birthdays more creative! Celebrate with a themed clay
-                    sculpting activity where every child creates and takes home
-                    their own artwork.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Event Team</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>4-14 Years</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>Min. 10 Kids</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="./clay-birthday-workshops.html"
-                    class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 14 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.75s">
-              <div class="class-card">
-                <div class="class-img">
-                  <a href="#"
-                    ><img
-                      src="assets/img/claymodeling/course14.webp"
-                      alt="Seasonal Clay Camps"
-                      width="587"
-                      height="376"
-                      loading="lazy"
-                  /></a>
-                  <span class="class-fee">?4,999</span>
-                </div>
-                <div class="class-content">
-                  <h2 class="class-title h4">
-                    <a href="#">Seasonal Clay Camps</a>
-                  </h2>
-                  <p class="class-text">
-                    Join our exciting 5-day or 10-day holiday camps filled with
-                    new clay projects every day! Kids explore sculpting,
-                    painting, and creative storytelling.
-                  </p>
-                  <ul class="class-info">
-                    <li>
-                      <p>Teacher:</p>
-                      <span>Lil Sculpr Instructor Team</span>
-                    </li>
-                    <li>
-                      <p>Age:</p>
-                      <span>5-14 Years</span>
-                    </li>
-                    <li>
-                      <p>Batch Size:</p>
-                      <span>12 Kids</span>
-                    </li>
-                  </ul>
-                  <a href="./seasonal-clay-camps.html" class="vs-btn style-1"
-                    >Read More</a
-                  >
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div
-          class="row justify-content-center mb-40 wow fadeInUp"
-          data-wow-delay="0.2s"
-        >
-          <div class="col-lg-10">
-            <div
-              class="p-3 p-md-4 bg-smoke text-center"
-              style="border-radius: 40px"
-            >
-              <div class="mb-20">
-                <h4 class="h5 mb-2 text-theme">What Your Child Will Learn</h4>
-                <p class="mb-0" style="font-size: 14px">
-                  Classes are suitable for beginners as well as advanced
-                  learners.
-                </p>
-              </div>
-              <div
-                class="row g-2 justify-content-center"
-                style="font-size: 13px"
-              >
-                <div class="col-6 col-lg-3">
-                  <div class="p-2 border rounded-pill" style="background-color: transparent;">
-                    <i class="fas fa-check-circle text-theme me-1"></i>Basic
-                    shapes & forms
+        <!-- Stats Banner -->
+        <div class="clay-stats-banner">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-12">
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-between align-items-center">
+                  <div class="stat-item">
+                    <div class="stat-number">6<span>+</span></div>
+                    <div class="stat-label">Qualified Teachers</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">15<span>+</span></div>
+                    <div class="stat-label">Years of Experience</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">565<span>+</span></div>
+                    <div class="stat-label">Students Enrolled</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">15<span>+</span></div>
+                    <div class="stat-label">Total Awards Won</div>
                   </div>
                 </div>
-                <div class="col-6 col-lg-3">
-                  <div class="p-2 border rounded-pill" style="background-color: transparent;">
-                    <i class="fas fa-check-circle text-theme me-1"></i>Miniature
-                    food sculpting
-                  </div>
-                </div>
-                <div class="col-6 col-lg-3">
-                  <div class="p-2 rounded-pill" style="background-color: transparent !important; border: none;">
-                    <i class="fas fa-check-circle text-theme me-1"></i>Animal &
-                    character
-                  </div>
-                </div>
-                <div class="col-6 col-lg-3">
-                  <div class="p-2 rounded-pill" style="background-color: transparent !important; border: none;">
-                    <i class="fas fa-check-circle text-theme me-1"></i>Advanced
-                    sculptures
-                  </div>
-                </div>
-              </div>
-            </div>
-
-        <!-- Shapes -->
-        <div
-          class="shape-mockup rotate d-none d-hd-block"
-          data-bottom="17%"
-          data-left="7%"
-        >
-          <img
-            src="assets/img/icon/curve-line.webp"
-            alt="shapes"
-            width="92"
-            height="87"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup rotate z-index-negative"
-          data-top="32%"
-          data-right="9%"
-        >
-          <img
-            src="assets/img/icon/star-3.webp"
-            alt="shapes"
-            width="66"
-            height="61"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup shapePulse d-none d-hd-block"
-          data-bottom="16%"
-          data-right="9%"
-        >
-          <img
-            src="assets/img/icon/triangle.webp"
-            alt="shapes"
-            width="112"
-            height="109"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      <!--======== / Classes Section ========-->
-
-      <section class="online-offline-section space bg-smoke">
-        <div class="container py-5">
-          <div class="row align-items-center gx-80">
-            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-              <div class="title-area">
-                <span class="sub-title">ONLINE & OFFLINE LEARNING</span>
-                <h2 class="sec-title">
-                  Online and Offline Clay Modelling Classes Available
-                </h2>
-                <p>
-                  We offer both online and offline clay modelling classes for
-                  kids. Children can learn from home through live online
-                  sessions or attend in-person classes at our academy.
-                </p>
-              </div>
-              <div class="list-style1 mb-40">
-                <ul class="list-unstyled">
-                  <li class="mb-2">
-                    <i class="fas fa-check-circle text-theme me-2"></i>
-                    One-on-one attention
-                  </li>
-                  <li class="mb-2">
-                    <i class="fas fa-check-circle text-theme me-2"></i> Small
-                    batch learning
-                  </li>
-                  <li class="mb-2">
-                    <i class="fas fa-check-circle text-theme me-2"></i> Simple
-                    tools and easily available clay
-                  </li>
-                  <li class="mb-2">
-                    <i class="fas fa-check-circle text-theme me-2"></i> Friendly
-                    and supportive teaching
-                  </li>
-                </ul>
-              </div>
-              <a href="contact.html" class="vs-btn wave-btn"
-                > Choose Online or Offline Classes</a
-              >
-            </div>
-            <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.1s">
-              <div class="img-box1">
-                <img
-                  src="assets/img/lil-sculpr/onlinecourse.webp"
-                  alt="Online & Offline Classes"
-                  width="1000"
-                  height="667"
-                  loading="lazy"
-                  class="w-100"
-                  style="border-radius: 30px"
-                />
               </div>
             </div>
           </div>
         </div>
       </section>
+      <!--======== / Clay Therapy Section ========-->
 
-      <!--======== Process Section ========-->
-      <section class="process-section bg-smoke-blue space">
-        <div class="container">
-          <div
-            class="row text-center justify-content-center wow fadeInUp"
-            data-wow-delay="0.1s"
-          >
-            <div class="col-xl-9 col-lg-10">
-              <div class="title-area">
-                <span class="sub-title">WHY CHOOSE US</span>
-                <h2 class="sec-title">
-                  Why Parents Choose Lil Sculpr for Kids Clay Modelling Classes
-                </h2>
-                <p>
-                  Lil Sculpr offers the best kids clay modelling classes in
-                  Chennai with a structured syllabus, expert guidance, and a fun
-                  learning environment.
-                </p>
+      <!--======== Other Courses Section ========-->
+      
+
+      <section class="other-courses-section">
+        <div class="container position-relative">
+
+          <!-- Header -->
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 oc-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3 justify-content-center" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                <span style="display: inline-block; width: 8px; height: 8px; background: linear-gradient(135deg, #D36C45, #E58D67); border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(211, 108, 69, 0.5);"></span>
+                Other Courses
+              </div>
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Choose Your Child's <span class="gradient-text-highlight">Path</span>
+              </h2>
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; max-width: 650px; margin: 0 auto; font-weight: 500;">
+                From first-timers to future ceramic artists — a program for every age and interest.
+              </p>
+            </div>
+          </div>
+
+          <!-- Course Cards Grid -->
+          <div class="oc-grid">
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.1s">
+              <div class="oc-icon"><i class="fas fa-child"></i></div>
+              <div class="oc-card-price">₹2,499</div>
+              <h3 class="oc-card-title">Kids Clay Modelling Course</h3>
+              <p class="oc-card-desc">12 creative levels from simple shapes to advanced sculpting. Ages 5–15.</p>
+              <a href="kids-clay-modelling-course-levels-1-to-12.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.15s">
+              <div class="oc-icon"><i class="fas fa-utensils"></i></div>
+              <div class="oc-card-price">₹4,499</div>
+              <h3 class="oc-card-title">Realistic Miniature Food Sculpting</h3>
+              <p class="oc-card-desc">Hyper-realistic miniature food using polymer clay. Ages 15+.</p>
+              <a href="miniature-food-sculpting-class.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.2s">
+              <div class="oc-icon"><i class="fas fa-gem"></i></div>
+              <div class="oc-card-price">₹5,499</div>
+              <h3 class="oc-card-title">Advanced Sculpture Course</h3>
+              <p class="oc-card-desc">Realistic anatomy, expressions, and fine detailing. Ages 16+.</p>
+              <a href="advanced-sculpture-course.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.25s">
+              <div class="oc-icon"><i class="fas fa-circle-notch"></i></div>
+              <div class="oc-card-price">₹3,999</div>
+              <h3 class="oc-card-title">Terracotta Wheel Throwing</h3>
+              <p class="oc-card-desc">Pottery on the wheel — shaping, spinning, and firing. Ages 8+.</p>
+              <a href="terracotta-wheel-throwing-class.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.3s">
+              <div class="oc-icon"><i class="fas fa-palette"></i></div>
+              <div class="oc-card-price">₹4,999</div>
+              <h3 class="oc-card-title">Ceramic Sculpting Course</h3>
+              <p class="oc-card-desc">Hand-building, glaze application, and kiln firing. Ages 10+.</p>
+              <a href="ceramic-sculpting-course.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.35s">
+              <div class="oc-icon"><i class="fas fa-ring"></i></div>
+              <div class="oc-card-price">₹4,499</div>
+              <h3 class="oc-card-title">Polymer Clay Jewellery Class</h3>
+              <p class="oc-card-desc">Design and bake earrings, pendants, and charms. Ages 15+.</p>
+              <a href="polymer-clay-jewellery-class.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.4s">
+              <div class="oc-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="oc-card-price">₹5,999</div>
+              <h3 class="oc-card-title">Clay Business Masterclass</h3>
+              <p class="oc-card-desc">Turn a clay passion into a business — pricing, photography, selling. Ages 18+.</p>
+              <a href="clay-business-masterclass.html" class="oc-card-link">Read More</a>
+            </div>
+
+            <div class="oc-card wow fadeInUp" data-wow-delay="0.45s">
+              <div class="oc-icon"><i class="fas fa-birthday-cake"></i></div>
+              <div class="oc-card-price">Custom</div>
+              <h3 class="oc-card-title">Clay Birthday Workshops</h3>
+              <p class="oc-card-desc">A themed sculpting party — every child takes home their own artwork.</p>
+              <a href="clay-birthday-workshops.html" class="oc-card-link">Read More</a>
+            </div>
+
+          </div>
+
+          <!-- CTA Box -->
+          <div class="row justify-content-center">
+            <div class="col-lg-10 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="oc-cta">
+                <h4>Not sure which course fits your child? 🎨</h4>
+                <p>We'll help you pick the perfect program based on age, interest, and experience level.</p>
+                <a href="contact.html" class="hero-btn-primary d-inline-block text-decoration-none">Get a Free Recommendation</a>
               </div>
             </div>
           </div>
-          <div class="row gx-150 gy-30 justify-content-center">
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-              <div class="process-card">
-                <span class="process-number">01</span>
-                <img
-                  class="process-direction"
-                  src="assets/img/icon/arrow-curve.webp"
-                  alt="direction"
-                  width="80"
-                  height="23"
-                  loading="lazy"
-                />
-                <div class="process-head">
-                  <div class="process-icon">
-                    <img
-                      src="assets/img/icon/process-1.webp"
-                      alt="icon"
-                      width="50"
-                      height="55"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h4 class="process-title">
-                    Step-by-Step Clay Modelling Learning
-                  </h4>
-                </div>
-                <p class="process-text">
-                  At Lil Sculpr, kids learn clay modelling step by step,
-                  starting from basic shapes and moving to advanced sculptures.
-                  Our level-based clay modelling classes help children learn at
-                  their own pace and build confidence at every stage.
-                </p>
-              </div>
-            </div>
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-              <div class="process-card">
-                <span class="process-number">02</span>
-                <img
-                  class="process-direction"
-                  src="assets/img/icon/arrow-curve.webp"
-                  alt="direction"
-                  width="80"
-                  height="23"
-                  loading="lazy"
-                />
-                <div class="process-head">
-                  <div class="process-icon">
-                    <img
-                      src="assets/img/icon/process-2.webp"
-                      alt="icon"
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h4 class="process-title">
-                    Interactive & Fun Clay Modelling Sessions
-                  </h4>
-                </div>
-                <p class="process-text">
-                  Our kids clay modelling classes are fun, interactive, and
-                  activity-based. Children learn through stories, themes, and
-                  hands-on projects, which helps improve creativity, focus,
-                  patience, and imagination.
-                </p>
-              </div>
-            </div>
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-              <div class="process-card">
-                <span class="process-number">03</span>
-                <div class="process-head">
-                  <div class="process-icon">
-                    <img
-                      src="assets/img/icon/process-3.webp"
-                      alt="icon"
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h4 class="process-title">
-                    Expert Guidance & Creative Exposure
-                  </h4>
-                </div>
-                <p class="process-text">
-                  Experienced mentors guide every child personally in our clay
-                  modelling classes. We help kids improve fine motor skills and
-                  artistic confidence while giving them exposure through
-                  workshops, displays, and creative projects.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shape-before">
-          <img
-            src="assets/img/shape/before-shape-2.webp"
-            alt="shape"
-            width="1920"
-            height="35"
-            loading="lazy"
-          />
-        </div>
-        <div class="shape-after">
-          <img
-            src="assets/img/shape/after-shape-2.webp"
-            alt="shape"
-            width="1920"
-            height="36"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup z-index-3 d-none d-lg-block"
-          data-top="-18%"
-          data-right="0%"
-        >
-          <img
-            src="assets/img/shape/cloud-1.webp"
-            alt="shapes"
-            width="329"
-            height="117"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup z-index-3 d-none d-lg-block"
-          data-bottom="-11%"
-          data-left="0%"
-        >
-          <img
-            src="assets/img/shape/cloud-2.webp"
-            alt="shapes"
-            width="214"
-            height="122"
-            loading="lazy"
-          />
-        </div>
 
-        <div
-          class="shape-mockup shapePulse d-none d-hd-block"
-          data-top="34%"
-          data-left="6%"
-        >
-          <img
-            src="assets/img/icon/butterfly-3.webp"
-            alt="shapes"
-            width="94"
-            height="71"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup shapePulse d-none d-hd-block"
-          data-top="50%"
-          data-right="6%"
-        >
-          <img
-            src="assets/img/icon/rocket.webp"
-            alt="shapes"
-            width="135"
-            height="102"
-            loading="lazy"
-          />
         </div>
       </section>
+      <!--======== / Other Courses Section ========-->
 
-      <!--======== / Process Section ========-->
 
-      <!--======== Appointment Section ========-->
-      <section class="appointment-section space-bottom space-top-shape-plus">
+      <!--======== Flexible Learning Section ========-->
+      
+
+      <section class="flexible-learning-section">
         <div class="container">
-          <div
-            class="row gx-60 gy-30 flex-column-reverse flex-lg-row align-items-center"
-          >
-            <div class="col-lg-7 wow fadeInLeft" data-wow-delay="0.1s">
-              <form id="contactForm" class="appointment-form ajax-contact">
-                <div class="row gx-20">
-                  <div class="form-group col-sm-6">
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="parent_name"
-                      id="gurdian-name"
-                      placeholder="Parent / Guardian Name"
-                      required
-                    />
-                  </div>
-                  <div class="form-group col-sm-6">
-                    <input
-                      type="number"
-                      class="form-control"
-                      name="number"
-                      id="number"
-                      placeholder="Phone Number"
-                      required
-                    />
-                  </div>
-                  <div class="form-group col-12">
-                    <input
-                      type="email"
-                      class="form-control"
-                      name="email"
-                      id="email"
-                      placeholder="Your Email"
-                      required
-                    />
-                  </div>
-                  <div class="form-group col-sm-6">
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="child_name"
-                      id="child-name"
-                      placeholder="Child Name"
-                      required
-                    />
-                  </div>
-                  <div class="form-group col-sm-6">
-                    <input
-                      type="number"
-                      class="form-control"
-                      name="child_age"
-                      id="child-age"
-                      placeholder="Childs Age"
-                      required
-                    />
-                  </div>
-                  <div class="form-group col-12">
-                    <select
-                      name="batch"
-                      id="classselect"
-                      class="form-select style2"
-                      required
-                    >
-                      <option value="" disabled selected hidden>
-                        Select Course
-                      </option>
-                      <option value="Free Trial Class">Free Trial Class</option>
-                      <option value="Kids Clay Modelling Course (Level 1-12)">
-                        Kids Clay Modelling Course (Level 1-12)
-                      </option>
-                      <option value="Terracotta Wheel Throwing Class">
-                        Terracotta Wheel Throwing Class
-                      </option>
-                      <option value="Ceramic Sculpting Course">
-                        Ceramic Sculpting Course
-                      </option>
-                      <option value="Polymer Clay Jewellery Class">
-                        Polymer Clay Jewellery Class
-                      </option>
-                      <option value="Miniature Food Sculpting Class">
-                        Miniature Food Sculpting Class
-                      </option>
-                      <option value="Advanced Sculpture Course">
-                        Advanced Sculpture Course
-                      </option>
-                      <option value="Resin Art & Clay Fusion Class">
-                        Resin Art & Clay Fusion Class
-                      </option>
-                      <option value="Home Dcor Clay Crafts">
-                        Home Dcor Clay Crafts
-                      </option>
-                      <option value="Mural Making Workshop">
-                        Mural Making Workshop
-                      </option>
-                      <option value="Mixed Media Sculpting">
-                        Mixed Media Sculpting
-                      </option>
-                      <option value="Clay Business Masterclass">
-                        Clay Business Masterclass
-                      </option>
-                      <option value="ParentChild Clay Day">
-                        ParentChild Clay Day
-                      </option>
-                      <option value="Clay Birthday Workshops">
-                        Clay Birthday Workshops
-                      </option>
-                      <option value="Seasonal Clay Camps">
-                        Seasonal Clay Camps
-                      </option>
-                    </select>
-                  </div>
-                  <div class="form-group col-12">
-                    <textarea
-                      class="form-control"
-                      name="message"
-                      id="message"
-                      placeholder="Tell us what youre looking for..."
-                      required
-                    ></textarea>
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" class="vs-btn wave-btn">
-                      Submit
-                    </button>
+          <div class="row align-items-center">
+
+            <!-- Content Side -->
+            <div class="col-lg-5 pe-lg-5 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #D36C45; text-transform: uppercase;">
+                <span style="display: inline-block; width: 10px; height: 10px; background: linear-gradient(135deg, #D36C45, #E58D67); border-radius: 50%; margin-right: 12px; box-shadow: 0 0 10px rgba(211, 108, 69, 0.4);"></span>
+                Flexible Learning
+              </div>
+
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Online &amp; Offline<br><span class="gradient-text-highlight">Classes Available</span>
+              </h2>
+
+              <p style="font-size: 18px; color: #5A5A5A; line-height: 1.6; font-weight: 500; margin-bottom: 30px;">
+                Learn from home through live online sessions, or attend in-person at our Anna Nagar studio in Chennai — both follow the same 12-level curriculum.
+              </p>
+
+              <div class="fl-curriculum-badge wow fadeInUp" data-wow-delay="0.25s">
+                <span style="font-size: 36px; line-height: 1;">📋</span>
+                <div>
+                  <div style="font-family: var(--title-font); font-size: 17px; font-weight: 900; color: #4A3C31; margin-bottom: 3px;">Same 12-Level Curriculum</div>
+                  <div style="font-family: var(--para-font); font-size: 14px; color: #666; font-weight: 500;">Whether online or offline — every child gets the full Lil Sculpr experience.</div>
+                </div>
+              </div>
+
+              <a href="contact.html" class="vs-btn wave-btn hero-btn-primary d-inline-block mt-4">Choose Your Mode</a>
+            </div>
+
+            <!-- Cards Side -->
+            <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="row g-4">
+
+                <!-- Offline Card -->
+                <div class="col-md-6">
+                  <div class="fl-mode-card fl-mode-card--offline">
+                    <div class="fl-mode-icon">🏠</div>
+                    <div>
+                      <div class="fl-mode-label">In-Person</div>
+                      <h3 class="fl-mode-title">Offline<br>Studio</h3>
+                    </div>
+                    <div class="fl-mode-subtitle">Anna Nagar West Ext, Chennai</div>
+                    <div class="fl-divider"></div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="fl-feature-item">Hands-on instructor guidance</div>
+                      <div class="fl-feature-item">Small batches of 10 kids</div>
+                      <div class="fl-feature-item">Real clay tools & materials</div>
+                      <div class="fl-feature-item">Structured classroom setting</div>
+                    </div>
+                    <a href="contact.html" class="fl-mode-cta">Book a Seat</a>
                   </div>
                 </div>
-                <p class="form-messages mb-0 mt-3"></p>
-              </form>
-            </div>
-            <div class="col-lg-5 wow fadeInRight" data-wow-delay="0.1s">
-              <div class="text-center text-lg-start">
-                <span class="sub-title">Enroll Now</span>
-                <h2 class="sec-title big-title">
-                  Join Lil Sculpr Clay Modelling Academy
-                </h2>
-                <p class="fs-md mb-30">
-                  Give your child a creative start with our internationally
-                  designed clay modelling program! Suitable for ages 5 to 15 
-                  from Level 1 to Level 12. Learn everything from basic shapes
-                  to advanced sculptures and realistic miniatures, guided by our
-                  15+ years of experience.
-                </p>
-                <a href="about.html" class="vs-btn wave-btn style-1"
-                  >Learn More</a
-                >
+
+                <!-- Online Card -->
+                <div class="col-md-6">
+                  <div class="fl-mode-card fl-mode-card--online">
+                    <div class="fl-mode-icon">💻</div>
+                    <div>
+                      <div class="fl-mode-label">Live from Home</div>
+                      <h3 class="fl-mode-title">Online<br>Live</h3>
+                    </div>
+                    <div class="fl-mode-subtitle">Join from anywhere in India</div>
+                    <div class="fl-divider"></div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="fl-feature-item">Live sessions from home</div>
+                      <div class="fl-feature-item">Materials list shared in advance</div>
+                      <div class="fl-feature-item">One-on-one attention</div>
+                      <div class="fl-feature-item">Flexible schedule options</div>
+                    </div>
+                    <a href="contact.html" class="fl-mode-cta">Join Online</a>
+                  </div>
+                </div>
+
               </div>
             </div>
+
           </div>
         </div>
-        <div
-          class="shape-mockup z-index-3 d-none d-hd-block"
-          data-bottom="-8%"
-          data-right="0%"
-        >
-          <img
-            src="assets/img/shape/rainbow-star.webp"
-            alt="shapes"
-            width="400"
-            height="502"
-            loading="lazy"
-          />
-        </div>
+      </section>
+      <!--======== / Flexible Learning Section ========-->
 
-        <div
-          class="shape-mockup moving d-none d-hd-block"
-          data-top="22%"
-          data-left="7%"
-        >
-          <img
-            src="assets/img/icon/note.webp"
-            alt="shapes"
-            width="96"
-            height="105"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup shapePulse d-none d-hd-block"
-          data-bottom="20%"
-          data-left="7%"
-        >
-          <img
-            src="assets/img/icon/bird.webp"
-            alt="shapes"
-            width="70"
-            height="48"
-            loading="lazy"
-          />
+
+
+      <!--======== Lil Sculpr Shop Section ========-->
+      
+
+      <section class="shop-section">
+        <div class="container position-relative">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8 shop-header-content wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3 justify-content-center" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                <span style="display: inline-block; width: 8px; height: 8px; background: linear-gradient(135deg, #034395, #0561C8); border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(3, 67, 149, 0.5);"></span>
+                New: Lil Sculpr Shop
+              </div>
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Bring the classroom <span class="gradient-text-highlight">home.</span>
+              </h2>
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; max-width: 650px; margin: 0 auto; font-weight: 500;">
+                Shop the exact clay, tools, and kits used in our Chennai studio — delivered pan-India. Beginner kits, polymer clay, sculpting tools, and themed project sets.
+              </p>
+            </div>
+          </div>
+
+          <div class="shop-grid">
+            <div class="shop-card wow fadeInUp" data-wow-delay="0.1s">
+              <div class="shop-icon"><i class="fas fa-box-open"></i></div>
+              <h3 class="shop-card-title">Beginner Kits</h3>
+              <a href="shop.html" class="shop-card-link">Shop Now</a>
+            </div>
+
+            <div class="shop-card wow fadeInUp" data-wow-delay="0.15s">
+              <div class="shop-icon"><i class="fas fa-tools"></i></div>
+              <h3 class="shop-card-title">Sculpting Tools</h3>
+              <a href="shop.html" class="shop-card-link">Shop Now</a>
+            </div>
+
+            <div class="shop-card wow fadeInUp" data-wow-delay="0.2s">
+              <div class="shop-icon"><i class="fas fa-cube"></i></div>
+              <h3 class="shop-card-title">Project Kits</h3>
+              <a href="shop.html" class="shop-card-link">Shop Now</a>
+            </div>
+
+            <div class="shop-card wow fadeInUp" data-wow-delay="0.25s">
+              <div class="shop-icon"><i class="fas fa-gift"></i></div>
+              <h3 class="shop-card-title">Gift Sets</h3>
+              <a href="shop.html" class="shop-card-link">Shop Now</a>
+            </div>
+          </div>
+
+          <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.3s">
+            <a href="shop.html" class="vs-btn wave-btn hero-btn-primary">Shop All Products</a>
+          </div>
         </div>
       </section>
+      <!--======== / Lil Sculpr Shop Section ========-->
 
-      <!--======== / Appointment Section ========-->
+      <!--======== Trial Booking Section ========-->
+      <section class="space overflow-hidden position-relative">
+        <!-- Decorative Background Shapes -->
+        <div class="shape-mockup shapePulse d-none d-lg-block" data-top="10%" data-left="5%">
+          <img src="assets/img/shape/circle-1.webp" alt="shape" width="50" style="opacity: 0.5;">
+        </div>
+        <div class="shape-mockup jump d-none d-lg-block" data-bottom="10%" data-right="5%">
+          <img src="assets/img/shape/star-1.webp" alt="shape" width="60" style="opacity: 0.5;">
+        </div>
+
+        
+
+        <div class="container">
+          <div class="row align-items-center gx-60 gy-40">
+            
+            <!-- Left Side - Content -->
+            <div class="col-lg-5 wow fadeInLeft" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #D36C45; text-transform: uppercase;">
+                <span style="display: inline-block; width: 10px; height: 10px; background: linear-gradient(135deg, #D36C45, #E58D67); border-radius: 50%; margin-right: 12px; box-shadow: 0 0 10px rgba(211, 108, 69, 0.4);"></span>
+                No Commitment Required
+              </div>
+              <h2 class="hero-title text-title mb-4" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Why Book a <span class="gradient-text-highlight">Trial?</span>
+              </h2>
+              <p class="mb-4" style="font-size: 18px; color: #5A5A5A; line-height: 1.6; font-weight: 500;">
+                See our teaching style, meet the instructors, and let your child try real clay modelling — totally free.
+              </p>
+              <ul class="trial-list">
+                <li><i class="fas fa-check-circle"></i> 100% free, no obligation</li>
+                <li><i class="fas fa-check-circle"></i> Online or in-studio slots</li>
+                <li><i class="fas fa-check-circle"></i> Confirmation call within 24 hrs</li>
+                <li><i class="fas fa-check-circle"></i> Materials provided for the trial</li>
+              </ul>
+            </div>
+
+            <!-- Right Side - Form -->
+            <div class="col-lg-7 wow fadeInRight" data-wow-delay="0.2s">
+              <div class="trial-form-container">
+                <h3 class="h4 mb-30 text-center" style="color: #034395; font-weight: 800;">Reserve Your Spot</h3>
+                
+                <form id="contactForm" class="ajax-contact">
+                  <div class="row gx-20 gy-3">
+                    <div class="col-md-6">
+                      <input type="text" class="trial-input" name="parent_name" id="gurdian-name" placeholder="Parent / Guardian Name" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="number" class="trial-input" name="number" id="number" placeholder="Phone Number" required />
+                    </div>
+                    <div class="col-12">
+                      <input type="email" class="trial-input" name="email" id="email" placeholder="Your Email Address" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="trial-input" name="child_name" id="child-name" placeholder="Child's Name" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="number" class="trial-input" name="child_age" id="child-age" placeholder="Child's Age" required />
+                    </div>
+                    <div class="col-12">
+                      <select name="batch" id="classselect" class="trial-input" required>
+                        <option value="" disabled selected hidden>Select Course</option>
+                        <option value="Free Trial Class">Free Trial Class</option>
+                        <option value="Kids Clay Modelling Course (Level 1-12)">Kids Clay Modelling Course (Level 1-12)</option>
+                        <option value="Terracotta Wheel Throwing Class">Terracotta Wheel Throwing Class</option>
+                        <option value="Ceramic Sculpting Course">Ceramic Sculpting Course</option>
+                        <option value="Polymer Clay Jewellery Class">Polymer Clay Jewellery Class</option>
+                        <option value="Miniature Food Sculpting Class">Miniature Food Sculpting Class</option>
+                        <option value="Advanced Sculpture Course">Advanced Sculpture Course</option>
+                        <option value="Resin Art & Clay Fusion Class">Resin Art & Clay Fusion Class</option>
+                        <option value="Home Dcor Clay Crafts">Home Dcor Clay Crafts</option>
+                        <option value="Mural Making Workshop">Mural Making Workshop</option>
+                        <option value="Mixed Media Sculpting">Mixed Media Sculpting</option>
+                        <option value="Clay Business Masterclass">Clay Business Masterclass</option>
+                        <option value="ParentChild Clay Day">ParentChild Clay Day</option>
+                        <option value="Clay Birthday Workshops">Clay Birthday Workshops</option>
+                        <option value="Seasonal Clay Camps">Seasonal Clay Camps</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <textarea class="trial-input" name="message" id="message" placeholder="Tell us what you're looking for..." required></textarea>
+                    </div>
+                    <div class="col-12 mt-10">
+                      <button type="submit" class="vs-btn wave-btn w-100 hero-btn-primary border-0" style="padding: 18px 30px; font-size: 16px; border-radius: 8px;">
+                        Book Free Trial Class
+                      </button>
+                    </div>
+                  </div>
+                  <p class="form-messages mb-0 mt-3 text-center" style="font-weight: 600; color: #D36C45;"></p>
+                </form>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      <!--======== / Trial Booking Section ========-->
 
       <!--======== Team Section ========-->
       <!-- <section class="team-section bg-smoke space-top space-extra-bottom">
@@ -2756,313 +1298,165 @@
     </section> -->
       <!--======== / Team Section ========-->
 
-      <!--======== CTA Section ========-->
-      <section class="cta-section bg-smoke-blue space">
-        <div class="container text-center">
-          <div class="title-area mb-35 wow fadeInUp" data-wow-delay="0.1s">
-            <span class="sub-title">Join Our New Session</span>
-            <h2 class="sec-title">
-              Call To Enroll Your Child <br />
-              <a class="text-inherit" href="tel:+25621582222"
-                >+91 96 00 44 31 85</a
-              >
-            </h2>
+
+      <!--======== FAQ Section ========-->
+      <section class="faq-section space">
+        <!-- Background Shapes -->
+        <div class="shape-mockup shapePulse d-none d-lg-block" data-top="15%" data-right="5%">
+          <img src="assets/img/shape/circle-1.webp" alt="shape" width="60" style="opacity: 0.4;">
+        </div>
+        <div class="shape-mockup moving d-none d-lg-block" data-bottom="10%" data-left="4%">
+          <img src="assets/img/shape/star-1.webp" alt="shape" width="70" style="opacity: 0.4;">
+        </div>
+
+        
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 text-center wow fadeInUp" data-wow-delay="0.1s">
+              <div class="d-flex align-items-center mb-3 justify-content-center" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;">
+                <span style="display: inline-block; width: 8px; height: 8px; background: linear-gradient(135deg, #034395, #0561C8); border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px rgba(3, 67, 149, 0.5);"></span>
+                Common Questions
+              </div>
+              <h2 class="hero-title text-title mb-5" style="font-size: clamp(32px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; color: #4A3C31;">
+                Frequently Asked <span class="gradient-text-highlight">Questions</span>
+              </h2>
+            </div>
           </div>
-          <a href="about.html" class="vs-btn wave-btn">Learn More</a>
-        </div>
-        <div class="section-after style-2">
-          <img
-            src="assets/img/shape/main-shape-after.webp"
-            alt="shape"
-            width="1920"
-            height="41"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup d-none d-hd-block"
-          data-top="0%"
-          data-left="0%"
-        >
-          <img
-            src="assets/img/icon/rainbow-cloud.webp"
-            alt="shapes"
-            width="488"
-            height="350"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup shapePulse d-none d-hd-block"
-          data-top="40%"
-          data-right="14%"
-        >
-          <img
-            src="assets/img/icon/butterfly-4.webp"
-            alt="shapes"
-            width="157"
-            height="114"
-            loading="lazy"
-          />
+          <div class="row justify-content-center">
+            <div class="col-lg-9 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="accordion faq-custom-accordion" id="faqAccordion">
+                
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                      What age group are the classes for?
+                    </button>
+                  </h2>
+                  <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      Our core program is designed for children ages 5–15, with advanced courses for teens 15+ and adults 18+.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                      Is the clay safe for young children?
+                    </button>
+                  </h2>
+                  <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      Yes — we use high-quality, non-toxic clay and child-safe tools designed specifically for young hands.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                      Can I attend online from outside Chennai?
+                    </button>
+                  </h2>
+                  <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      Absolutely. Our online classes are live and interactive, and materials lists are shared in advance so you can prepare at home anywhere in India.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                      Do you offer a free trial?
+                    </button>
+                  </h2>
+                  <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      Yes, every new student can book one free trial class, online or in-studio, before enrolling in a full course.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                      How does the Young Entrepreneur Program work?
+                    </button>
+                  </h2>
+                  <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      Selected students who've progressed through our core levels can join this add-on program to learn branding, pricing, and how to sell their own handmade creations.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      <!--======== / CTA Section ========-->
+      <!--======== / FAQ Section ========-->
 
       <!--======== Blog Section ========-->
-      <section class="blog-section space-top space-extra-bottom">
-        <div class="container">
+      
+
+      <section class="blog-section-new">
+        <div class="container" style="position: relative; z-index: 2;">
+          <!-- Header Row -->
+          <div class="blog-header-row wow fadeInUp" data-wow-delay="0.1s">
+            <div>
+              <div class="blog-eyebrow">
+                <span></span>
+                Our Creative Blog
+              </div>
+              <h2 class="blog-main-title">
+                Inspiring Little Hands<br><em>Through Clay</em>
+              </h2>
+            </div>
+            <a href="blogs.html" class="blog-view-all">View All Articles</a>
+          </div>
+          <!-- Dynamic Blog Carousel -->
           <div
-            class="row text-center justify-content-center wow fadeInUp"
-            data-wow-delay="0.1s"
-          >
-            <div class="col-xl-6 col-lg-7 col-md-8 col-sm-9">
-              <div class="title-area">
-                <span class="sub-title">Our Creative Blog</span>
-                <h2 class="sec-title">Inspiring Little Hands Through Clay</h2>
-              </div>
-            </div>
-          </div>
-          <div class="row vs-carousel" data-slide-show="3" data-arrows="true">
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-              <div class="vs-blog blog-card">
-                <div class="blog-img">
-                  <a href="./clay-modelling-activities-for-kids.html">
-                    <img
-                      src="assets/img/claymodeling/clay-modelling-activities-for-kids.webp"
-                      alt="Why Lil Sculpr is the best clay modelling academy for kids"
-                      width="400"
-                      height="300"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <a href="./clay-modelling-activities-for-kids.html"
-                      ><i class="fal fa-calendar-alt"></i>29 November, 2025</a
-                    >
-                    <!-- <a href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"><i class="fal fa-comments"></i>08 Comments</a> -->
-                  </div>
-                  <h4 class="blog-title">
-                    <a href="./clay-modelling-activities-for-kids.html"
-                      >Clay Modelling for Kids: Why It Matters and How It Helps
-                      Their Growth</a
-                    >
-                  </h4>
-                  <p>
-                    In a world full of screens and structured schedules, giving
-                    children an outlet that is creative, hands-on, and enjoyable
-                    can make all the difference.
-                  </p>
-                  <a
-                    href="./clay-modelling-activities-for-kids.html"
-                    class="link-btn"
-                    >Read More <i class="fas fa-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <!-- Blog 1 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-              <div class="vs-blog blog-card">
-                <div class="blog-img">
-                  <a href="./why-clay-modelling-is-important-for-kids.html">
-                    <img
-                      src="./assets/img/claymodeling/blog1.webp"
-                      alt="Why clay modelling is important for kids"
-                      width="1152"
-                      height="768"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <a href="./why-clay-modelling-is-important-for-kids.html"
-                      ><i class="fal fa-calendar-alt"></i>04 November, 2025</a
-                    >
-                    <!-- <a href="./why-clay-modelling-is-important-for-kids.html"><i class="fal fa-comments"></i>03 Comments</a> -->
-                  </div>
-                  <h4 class="blog-title">
-                    <a href="./why-clay-modelling-is-important-for-kids.html"
-                      >Why Clay Modelling is Important for Kids</a
-                    >
-                  </h4>
-                  <p>
-                    Clay modelling enhances creativity, motor skills, and
-                    imagination in children. It helps them express emotions,
-                    build focus, and explore the joy of creating with their
-                    hands.
-                  </p>
-                  <a
-                    href="./why-clay-modelling-is-important-for-kids.html"
-                    class="link-btn"
-                    >Read More <i class="fas fa-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <!-- Blog 2 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-              <div class="vs-blog blog-card">
-                <div class="blog-img">
-                  <a href="./best-clay-modelling-academies-in-india.html">
-                    <img
-                      src="assets/img/claymodeling/blog2.webp"
-                      alt="Best Kids Clay Art Academy Near Anna Nagar Chennai"
-                      width="1152"
-                      height="768"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <a href="./best-clay-modelling-academies-in-india.html"
-                      ><i class="fal fa-calendar-alt"></i>06 November, 2025</a
-                    >
-                    <!-- <a href="./best-clay-modelling-academies-in-india.html"><i class="fal fa-comments"></i>05 Comments</a> -->
-                  </div>
-                  <h4 class="blog-title">
-                    <a href="./best-clay-modelling-academies-in-india.html"
-                      >Best Clay Modelling Academies in India</a
-                    >
-                  </h4>
-                  <p>
-                    India is home to several creative art schools, but finding
-                    one that nurtures imagination and joy is key. Discover what
-                    makes a great clay modelling academy for your childs
-                    development.
-                  </p>
-                  <a
-                    href="./best-clay-modelling-academies-in-india.html"
-                    class="link-btn"
-                    >Read More <i class="fas fa-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <!-- Blog 3 -->
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-              <div class="vs-blog blog-card">
-                <div class="blog-img">
-                  <a
-                    href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                  >
-                    <img
-                      src="assets/img/claymodeling/blog3.webp"
-                      alt="Why Lil Sculpr is the Best Kids Clay Modelling Academy"
-                      width="1152"
-                      height="768"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <a
-                      href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                      ><i class="fal fa-calendar-alt"></i>08 November, 2025</a
-                    >
-                    <!-- <a href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"><i class="fal fa-comments"></i>08 Comments</a> -->
-                  </div>
-                  <h4 class="blog-title">
-                    <a
-                      href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                      >Why Lil Sculpr is the Best Clay Modelling Academy for
-                      Kids</a
-                    >
-                  </h4>
-                  <p>
-                    At Lil Sculpr, we combine fun learning with creativity. Our
-                    trained mentors, safe materials, and interactive sessions
-                    make every child feel proud of what they create!
-                  </p>
-                  <a
-                    href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                    class="link-btn"
-                    >Read More <i class="fas fa-arrow-right"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="shape-mockup shapePulse d-none d-md-block"
-          data-top="22%"
-          data-left="8%"
-        >
-          <img
-            src="assets/img/icon/apple.webp"
-            alt="shapes"
-            width="82"
-            height="82"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup moving d-none d-hd-block"
-          data-bottom="22%"
-          data-left="4%"
-        >
-          <img
-            src="assets/img/icon/ruler.webp"
-            alt="shapes"
-            width="97"
-            height="52"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup movingX d-none d-xl-block"
-          data-top="17%"
-          data-right="6%"
-        >
-          <img
-            src="assets/img/icon/cloud-3.webp"
-            alt="shapes"
-            width="119"
-            height="97"
-            loading="lazy"
-          />
-        </div>
-        <div
-          class="shape-mockup rotate d-none d-hd-block"
-          data-bottom="24%"
-          data-right="6%"
-        >
-          <img
-            src="assets/img/icon/math-2.webp"
-            alt="shapes"
-            width="57"
-            height="39"
-            loading="lazy"
-          />
+            class="row vs-carousel"
+            id="blogCarousel"
+            data-blogs-carousel
+            data-limit="6"
+            data-slide-show="3"
+            data-arrows="true"
+            style="align-items: stretch;"
+          ></div>
         </div>
       </section>
-      <section
-        class="cta-section space bg-theme"
-        data-bg-src="assets/img/shape/cta-bg.webp"
-      >
+      <!--======== / Blog Section ========-->
+
+      
+
+      <section class="cta-section-new">
+        <!-- Floating abstract shapes behind the card -->
+        <div class="shape-mockup shapePulse d-none d-lg-block" data-top="15%" data-left="5%" style="opacity: 0.3;">
+          <img src="assets/img/shape/circle-1.webp" alt="shape" width="60">
+        </div>
+        <div class="shape-mockup jump d-none d-lg-block" data-bottom="15%" data-right="5%" style="opacity: 0.3;">
+          <img src="assets/img/shape/star-1.webp" alt="shape" width="80">
+        </div>
+
         <div class="container">
-          <div class="row justify-content-center text-center">
-            <div class="col-xl-8 col-lg-10 wow fadeInUp" data-wow-delay="0.1s">
-              <div class="cta-content">
-                <h2
-                  class="sec-title big-title"
-                  style="color: var(--white-color)"
-                >
-                  Give Your Child a Creative Start Today
-                </h2>
-                <p style="color: var(--white-color)" class="mb-30">
-                  If you are looking for the best clay modelling classes for
-                  kids in Chennai, Lil Sculpr is the right place. Let your child
-                  explore creativity, imagination, and joy through clay art.
+          <div class="row justify-content-center">
+            <div class="col-lg-10 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="cta-card">
+                <h2 class="cta-title">Give Your Child a<br><span style="color: #F8B44A;">Creative Start</span> Today</h2>
+                <p class="cta-text">
+                  Book a free trial class at our Anna Nagar studio, or join online from anywhere. Let them discover the joy of creating with their own hands.
                 </p>
-                <a href="contact.html" class="vs-btn wave-btn btn-white"
-                  >Book a Free Trial Class</a
-                >
+                <a href="contact.html" class="cta-btn">
+                  Book a Free Trial Class <i class="fas fa-arrow-right"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -3072,265 +1466,8 @@
     <!--==============================
 	Footer Area
 	==============================-->
-    <footer
-      class="footer-wrapper footer-layout3"
-      data-bg-src="assets/img/bg/footer-4.webp"
-    >
-      <div class="widget-area">
-        <div class="container">
-          <div class="row justify-content-between">
-            <!-- About Widget-->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <div class="vs-widget-about">
-                  <div class="about-logo">
-                    <a href="index.html">
-                      <img
-                        src="./assets/img/logo.webp"
-                        alt="Lil Sculpr Logo"
-                        width="180"
-                        height="60"
-                        loading="lazy"
-                      />
-                    </a>
-                  </div>
-                  <p class="about-text">
-                    Lil Sculpr offers fun and structured clay modelling classes
-                    for kids in Chennai. Learn clay art from basics to advanced
-                    with expert guidance.
-                  </p>
-                  <div class="multi-social">
-                    <a
-                      href="https://www.facebook.com/profile.php?id=61583300934216"
-                      ><i class="fab fa-facebook-f"></i
-                    ></a>
-                    <a href="https://www.pinterest.com/lilsculpr/"
-                      ><i class="fab fa-pinterest-p"></i
-                    ></a>
-                    <a href="https://www.instagram.com/lilsculpr/"
-                      ><i class="fab fa-instagram"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Footer Widget-->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget widget_nav_menu">
-                <h4 class="widget_title">Details Info</h4>
-                <ul class="menu">
-                  <li><a href="classes.html">Classes</a></li>
-                  <li><a href="contact.html">Appointment</a></li>
-                  <li><a href="about.html">About Us</a></li>
-                  <li><a href="blogs.html">Our Team</a></li>
-                  <li><a href="gallery.html">Gallery</a></li>
-                  <li>
-                    <a href="return-refund-policy.html"
-                      >Return & Refund Policy</a
-                    >
-                  </li>
-                  <li>
-                    <a href="terms-and-conditions.html">Terms & Conditions</a>
-                  </li>
-                  <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                </ul>
-              </div>
-            </div>
-            <!-- Footer Widget -->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <h4 class="widget_title">Our Blogs</h4>
-                <div class="recent-post-wrap">
-                  <!-- Blog 1 -->
-                  <div class="recent-post">
-                    <div class="media-img">
-                      <a href="./best-clay-modelling-academies-in-india.html">
-                        <img
-                          src="assets/img/claymodeling/blog2.webp"
-                          alt="Best clay modelling academies in India"
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                        />
-                      </a>
-                    </div>
-                    <div class="media-body">
-                      <div class="recent-post-meta">
-                        <a href="blog.html"
-                          ><i class="fal fa-calendar-alt"></i> 06th November,
-                          2025</a
-                        >
-                      </div>
-                      <h4 class="post-title">
-                        <a href="./best-clay-modelling-academies-in-india.html"
-                          >Best Clay Modelling Academies in India</a
-                        >
-                      </h4>
-                    </div>
-                  </div>
-
-                  <!-- Blog 2 -->
-                  <div class="recent-post">
-                    <div class="media-img">
-                      <a
-                        href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                      >
-                        <img
-                          src="assets/img/claymodeling/blog3.webp"
-                          alt="Why Lil Sculpr is the best clay modelling academy for kids"
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                        />
-                      </a>
-                    </div>
-                    <div class="media-body">
-                      <div class="recent-post-meta">
-                        <a href="blog.html"
-                          ><i class="fal fa-calendar-alt"></i> 08th November,
-                          2025</a
-                        >
-                      </div>
-                      <h4 class="post-title">
-                        <a
-                          href="./why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html"
-                          >Why Lil Sculpr is the Best Clay Modelling Academy for
-                          Kids</a
-                        >
-                      </h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer Widget -->
-            <div
-              class="col-xl-auto col-md-6 wow fadeInUp"
-              data-wow-delay="0.1s"
-            >
-              <div class="widget footer-widget">
-                <h3 class="widget_title">Contact Us</h3>
-                <div class="vs-widget-contact">
-                  <p class="footer-info">
-                    <i class="fas fa-map-marker-alt"></i>468 A, C sector, 2nd
-                    Street, AE Block, Anna Nagar West Extension,
-                    Chennai-600101
-                  </p>
-                  <p class="footer-info">
-                    <i class="fas fa-envelope"></i
-                    ><a href="mailto:lilsculpr@gmail.com"
-                      >lilsculpr@gmail.com</a
-                    >
-                  </p>
-                  <p class="footer-info">
-                    <i class="fas fa-phone-alt"></i
-                    ><a href="tel:+25631562156236">+91 96 00 44 31 85</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-copyright">
-        <div class="container">
-          <p class="copyright">
-             Lil Sculpr. All Rights Reserved. |
-            <a href="https://www.swiflare.com/"
-              >Designed & Developed by Swiflare Ai Innovations</a
-            >
-          </p>
-        </div>
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="7%"
-        data-left="5%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-1.webp"
-          alt="shapes"
-          width="40"
-          height="56"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX-reverse d-none d-hd-block"
-        data-top="62%"
-        data-left="10%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-2.webp"
-          alt="shapes"
-          width="120"
-          height="96"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup rotate d-none d-hd-block"
-        data-top="69%"
-        data-left="32%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-3.webp"
-          alt="shapes"
-          width="60"
-          height="65"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="3%"
-        data-left="46%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-4.webp"
-          alt="shapes"
-          width="74"
-          height="93"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX-reverse d-none d-hd-block"
-        data-top="18%"
-        data-right="3%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-5.webp"
-          alt="shapes"
-          width="131"
-          height="85"
-          loading="lazy"
-        />
-      </div>
-      <div
-        class="shape-mockup movingX d-none d-hd-block"
-        data-top="62%"
-        data-right="6%"
-      >
-        <img
-          src="assets/img/icon/f-i-3-6.webp"
-          alt="shapes"
-          width="78"
-          height="98"
-          loading="lazy"
-        />
-      </div>
-    </footer>
+    <div id="footer-placeholder"></div>
+    <script src="assets/js/footer.js"></script>
 
     <!--********************************
 			Code End  Here 
@@ -3472,5 +1609,11 @@
       });
     </script>
     <script src="assets/js/main.min.js"></script>
+
+    <!-- Dynamic Blogs Loader -->
+    <script src="./assets/js/blogs-loader.js"></script>
+
+    <!-- Workshop Card Panel -->
+    <script src="assets/js/workshop-card.js" defer></script>
   </body>
 </html>

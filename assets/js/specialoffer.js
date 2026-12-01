@@ -7,8 +7,7 @@
     'use strict';
 
     // ─── Configuration ──────────────────────────────────────────────
-    // const API_BASE = 'https://backend.lilsculpr.com/api/special-course';
-    const API_BASE = 'http://localhost:5000/api/special-course'; // Local testing
+    const API_BASE = ((window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api') + '/special-course';
 
     const WORKSHOP_NAME = 'Strawberry Cottage Workshop';
     const WORKSHOP_PRICE = 399;
@@ -242,27 +241,30 @@
             const paymentResponse = await openRazorpay(orderResult, registrationId);
 
             // Step 4: Verify payment
-            showStatus('✅ Payment successful! Verifying...', 'info');
+            showStatus('✅ Payment received. Confirming with bank...', 'info');
 
             const verifyResult = await verifyPayment({
                 razorpay_payment_id: paymentResponse.razorpay_payment_id,
                 razorpay_order_id: paymentResponse.razorpay_order_id,
                 razorpay_signature: paymentResponse.razorpay_signature,
-                registrationId: registrationId,
-                paymentDetails: {
-                    method: 'razorpay'
-                }
+                registrationId: registrationId
             });
 
-            if (verifyResult.success) {
+            if (!verifyResult.success) {
+                throw { message: verifyResult.message || 'Payment verification failed' };
+            }
+
+            // Step 5: Poll until the Razorpay webhook confirms the payment
+            const final = await pollRegistrationStatus(registrationId);
+
+            if (final.status === 'registered' && final.payment_status === 'paid') {
                 showStatus('🎉 Registration confirmed! Check your email for details.', 'success');
                 form.reset();
                 if (paymentConfirm) paymentConfirm.checked = false;
-                
-                // Optional: Redirect to success page
-                // window.location.href = '/success.html?registrationId=' + registrationId;
+            } else if (final.status === 'timeout') {
+                showStatus('⏳ Payment received. Confirmation is taking longer than expected. Please check your email in a few minutes.', 'info');
             } else {
-                throw { message: verifyResult.message || 'Payment verification failed' };
+                throw { message: final.message || 'Payment could not be confirmed.' };
             }
 
         } catch (error) {
@@ -284,6 +286,24 @@
         } finally {
             setLoading(false);
         }
+    }
+
+    // ─── Poll the registration until the webhook confirms the payment ───
+    async function pollRegistrationStatus(registrationId, timeoutMs) {
+        const t = timeoutMs || 90000; // 90 seconds
+        const start = Date.now();
+        while (Date.now() - start < t) {
+            try {
+                const r = await axios.get(API_BASE + '/' + registrationId);
+                const d = r.data && r.data.data;
+                if (d) {
+                    if (d.status === 'registered' && d.payment_status === 'paid') return d;
+                    if (d.status === 'cancelled' || d.payment_status === 'failed') return d;
+                }
+            } catch (e) { /* transient */ }
+            await new Promise(function(res) { setTimeout(res, 2000); });
+        }
+        return { status: 'timeout' };
     }
 
     // ─── Input Validation Helpers ──────────────────────────────────

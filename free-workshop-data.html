@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -681,7 +689,8 @@
         .controls-right { justify-content: flex-end; }
       }
     </style>
-  </head>
+    <script src="assets/js/config.js"></script>
+</head>
 
   <body>
     <!-- ─── HEADER ─── -->
@@ -817,10 +826,10 @@
 
     <script>
       // ── Config (mirrors free-workshop-register.js) ────────────
-      const ALL_REGISTRATIONS_API = 'https://backend.lilsculpr.com/api/free-workshop/';
-      const SLOTS_API             = 'https://backend.lilsculpr.com/api/free-workshop/slots';
-      // const ALL_REGISTRATIONS_API = 'http://localhost:5000/api/free-workshop/';
-      // const SLOTS_API             = 'http://localhost:5000/api/free-workshop/slots';
+      const FW_API_BASE           = (window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api';
+      const ALL_REGISTRATIONS_API = FW_API_BASE + '/free-workshop/';
+      const SLOTS_API             = FW_API_BASE + '/free-workshop/slots';
+      // To point at another backend, edit assets/js/config.js
 
       const TOTAL_SLOTS = 50;
       let allData = [];

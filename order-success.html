@@ -1,0 +1,294 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <title>Order Confirmed | Lil Sculpr Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Lil Sculpr order confirmation and delivery details.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Catamaran:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <style>
+    .success-check {
+      width: 84px; height: 84px; margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e7e34, #2fb352);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 14px 34px rgba(30, 126, 52, .28);
+      animation: popIn .45s cubic-bezier(.2, .9, .3, 1.4) both;
+    }
+    @keyframes popIn { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .confirm-check {
+      width: 84px; height: 84px; margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #FAF5EC;
+      border: 3px solid #f0e4d5;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .confirm-check .shop-spinner { width: 40px; height: 40px; border-width: 3px; margin: 0; }
+    .conf-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #efe6d9; }
+    .conf-item:last-child { border-bottom: none; }
+  </style>
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+  <div class="preloader"><div class="preloader-inner"><img src="assets/img/logo.webp" alt="Lil Sculpr" width="188"></div></div>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK89945D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <script src="assets/js/header.js"></script>
+
+  <main>
+    <section class="shop-page-hero">
+      <div class="container text-center">
+        <span class="eyebrow" id="resultEyebrow"><i class="fal fa-receipt"></i> Order Status</span>
+        <h1 id="resultTitle">Checking your order…</h1>
+        <p id="resultText">Hang tight while we fetch the latest status.</p>
+      </div>
+    </section>
+
+    <section style="padding: 40px 0 90px;">
+      <div class="container" style="max-width:900px;">
+
+        <!-- Loading -->
+        <div id="successLoading" class="shop-card" style="text-align:center;padding:50px 20px;">
+          <div class="shop-spinner"></div>
+          <p style="font-family:var(--para-font);color:#8a7f74;margin-top:16px;">Loading your order…</p>
+        </div>
+
+        <!-- Missing order -->
+        <div id="successMissing" class="shop-card" style="display:none;">
+          <div class="shop-empty">
+            <div class="icon">🔎</div>
+            <h3>We couldn't find that order</h3>
+            <p>It may belong to a different account, or the link is incomplete.</p>
+            <a href="account.html" class="shop-btn shop-btn-primary">Go to My Account</a>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div id="successContent" style="display:none;">
+          <div class="shop-card mb-4" style="text-align:center;padding:40px 24px;">
+            <div id="stateIcon"></div>
+            <h2 id="stateTitle" style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:26px;margin-bottom:6px;"></h2>
+            <p id="stateText" style="font-family:var(--para-font);color:#7a6f66;font-size:15px;max-width:520px;margin:0 auto 20px;"></p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+              <a href="account.html" class="shop-btn shop-btn-primary"><i class="fal fa-box"></i> Track My Order</a>
+              <a href="shop.html" class="shop-btn shop-btn-ghost"><i class="fal fa-shopping-bag"></i> Continue Shopping</a>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="shop-card">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:17px;margin:0;">Items</h3>
+                  <span style="font-family:var(--para-font);font-size:12px;color:#9b9086;" id="orderDate"></span>
+                </div>
+                <div id="orderItems"></div>
+                <div class="summary-line" style="margin-top:10px;"><span>Subtotal</span><span id="confSubtotal">₹0</span></div>
+                <div class="summary-line"><span>Shipping</span><span id="confShipping">₹0</span></div>
+                <div class="summary-line total"><span>Total Paid</span><span id="confTotal">₹0</span></div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="shop-card mb-4">
+                <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:17px;margin:0 0 10px;">
+                  <i class="fal fa-map-marker-alt" style="color:#D36C45;"></i> Delivering To
+                </h3>
+                <p id="confAddress" style="font-family:var(--para-font);font-size:13px;color:#7a6f66;line-height:1.7;margin:0;"></p>
+              </div>
+
+              <div class="shop-card">
+                <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:17px;margin:0 0 10px;">
+                  <i class="fal fa-receipt" style="color:#D36C45;"></i> Order Details
+                </h3>
+                <div class="detail-line"><span>Order ID</span><strong id="confOrderId" style="color:#034395;">—</strong></div>
+                <div class="detail-line"><span>Payment</span><span id="confPayment">—</span></div>
+                <div class="detail-line"><span>Order status</span><span id="confOrderStatus">—</span></div>
+                <div class="detail-line" id="confPaidRow" style="display:none;"><span>Paid on</span><span id="confPaidAt">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <a href="https://wa.me/919600443185" class="whatsapp-float" target="_blank" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <div id="footer-placeholder"></div>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/jquery-3.5.0.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/main.min.js"></script>
+  <script src="assets/js/shop-shared.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('order');
+      var wasPending = params.get('pending') === '1';
+
+      function esc(s) { return Shop.escapeHtml(s); }
+      function show(el) { if (el) el.style.display = ''; }
+      function hide(el) { if (el) el.style.display = 'none'; }
+      function showOnly(el) {
+        ['successLoading', 'successMissing', 'successContent'].forEach(function (id) { hide(document.getElementById(id)); });
+        show(el);
+      }
+
+      function paymentLabel(s) {
+        return {
+          pending: 'Awaiting payment', payment_confirming: 'Confirming payment',
+          paid: 'Paid', failed: 'Payment failed', refunded: 'Refunded'
+        }[s] || s;
+      }
+      function orderLabel(s) {
+        return {
+          pending: 'Pending', confirmed: 'Confirmed', processing: 'Processing',
+          shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled'
+        }[s] || s;
+      }
+
+      function renderState(order) {
+        var icon = document.getElementById('stateIcon');
+        var title = document.getElementById('stateTitle');
+        var text = document.getElementById('stateText');
+        var eyebrow = document.getElementById('resultEyebrow');
+        var heroTitle = document.getElementById('resultTitle');
+        var heroText = document.getElementById('resultText');
+
+        if (order.paymentStatus === 'paid') {
+          icon.innerHTML = '<div class="success-check"><i class="fal fa-check"></i></div>';
+          title.textContent = 'Thank you! Your order is confirmed.';
+          text.textContent = 'We\'ve emailed your receipt and will notify you as soon as your kit is on its way.';
+          eyebrow.innerHTML = '<i class="fal fa-check-circle"></i> Order Confirmed';
+          heroTitle.textContent = 'You\'re All Set!';
+          heroText.textContent = 'Payment received and confirmed. Time to get sculpting.';
+        } else if (order.paymentStatus === 'failed' || order.orderStatus === 'cancelled') {
+          icon.innerHTML = '<div class="success-check" style="background:linear-gradient(135deg,#c0392b,#e05a4a);box-shadow:0 14px 34px rgba(192,57,43,.28);"><i class="fal fa-times"></i></div>';
+          title.textContent = 'This order wasn\'t completed';
+          text.textContent = 'No payment was confirmed. You can retry from your account — if money was deducted it will be refunded automatically.';
+          eyebrow.innerHTML = '<i class="fal fa-exclamation-circle"></i> Payment Not Completed';
+          heroTitle.textContent = 'Payment Incomplete';
+          heroText.textContent = 'You can retry the payment any time from My Account.';
+        } else if (order.paymentStatus === 'refunded') {
+          icon.innerHTML = '<div class="success-check" style="background:linear-gradient(135deg,#6c757d,#9aa0a6);box-shadow:0 14px 34px rgba(108,117,125,.28);"><i class="fal fa-undo"></i></div>';
+          title.textContent = 'This order was refunded';
+          text.textContent = 'The amount has been refunded to your original payment method.';
+          eyebrow.innerHTML = '<i class="fal fa-undo"></i> Refunded';
+          heroTitle.textContent = 'Order Refunded';
+          heroText.textContent = 'Bank processing times may vary.';
+        } else {
+          icon.innerHTML = '<div class="confirm-check"><div class="shop-spinner"></div></div>';
+          title.textContent = 'Confirming your payment…';
+          text.textContent = 'We\'ve received your payment and are waiting for the bank to confirm it. This page will update automatically — you can also safely leave and check back from My Account.';
+          eyebrow.innerHTML = '<i class="fal fa-clock"></i> Confirming Payment';
+          heroTitle.textContent = 'Almost There…';
+          heroText.textContent = 'Your order is being confirmed by the payment provider.';
+        }
+      }
+
+      function renderOrder(order) {
+        renderState(order);
+
+        document.getElementById('confOrderId').textContent = order.orderId;
+        document.getElementById('confPayment').textContent = paymentLabel(order.paymentStatus);
+        document.getElementById('confOrderStatus').textContent = orderLabel(order.orderStatus);
+
+        if (order.paidAt) {
+          show(document.getElementById('confPaidRow'));
+          document.getElementById('confPaidAt').textContent = new Date(order.paidAt).toLocaleString('en-IN');
+        }
+
+        document.getElementById('orderDate').textContent = new Date(order.createdAt)
+          .toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        document.getElementById('orderItems').innerHTML = (order.items || []).map(function (i) {
+          return '' +
+            '<div class="conf-item">' +
+              '<img src="' + Shop.productImageUrl(i.productImage) + '" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;background:#FAF5EC;">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="font-family:var(--title-font);font-weight:700;font-size:14px;color:#4A3C31;">' + esc(i.productName) + '</div>' +
+                '<div style="font-family:var(--para-font);font-size:12px;color:#9b9086;">Qty ' + i.quantity + ' × ' + Shop.formatINR(i.price) + '</div>' +
+              '</div>' +
+              '<div style="font-family:var(--title-font);font-weight:800;font-size:14px;color:#034395;">' + Shop.formatINR(i.total) + '</div>' +
+            '</div>';
+        }).join('');
+
+        document.getElementById('confSubtotal').textContent = Shop.formatINR(order.subtotal);
+        document.getElementById('confShipping').textContent = order.shippingFee ? Shop.formatINR(order.shippingFee) : 'FREE';
+        document.getElementById('confTotal').textContent = Shop.formatINR(order.totalAmount);
+
+        var a = order.shippingAddress || {};
+        document.getElementById('confAddress').innerHTML = [
+          a.fullName, a.phone, a.addressLine1, a.addressLine2,
+          (a.city || '') + (a.state ? ', ' + a.state : '') + (a.pincode ? ' - ' + a.pincode : '')
+        ].filter(Boolean).map(esc).join('<br>');
+
+        // Suspense/refund statuses can't change further.
+        if (order.paymentStatus === 'paid' || order.paymentStatus === 'failed' || order.paymentStatus === 'refunded') {
+          return;
+        }
+
+        // Poll until the webhook confirms.
+        Shop.pollOrderStatus(order.orderId, { timeoutMs: 90000, intervalMs: 2500 })
+          .then(function (result) {
+            if (result.status === 'paid' || result.status === 'failed' || result.status === 'refunded') {
+              setTimeout(function () { window.location.reload(); }, 900);
+            } else {
+              var text = document.getElementById('stateText');
+              if (text) text.textContent = 'Still confirming with the bank. You can leave this page — check "My Orders" any time for the latest status.';
+            }
+          })
+          .catch(function () { /* ignore */ });
+      }
+
+      function loadOrder() {
+        // Fetch full order details (includes items + address). Falls back to status polling.
+        Shop.api('/orders/' + encodeURIComponent(orderId)).then(function (d) {
+          showOnly(document.getElementById('successContent'));
+          renderOrder(d.order);
+        }).catch(function (err) {
+          if (err.status === 401) {
+            window.location.href = 'account.html?redirect=' + encodeURIComponent('order-success.html?order=' + orderId);
+            return;
+          }
+          showOnly(document.getElementById('successMissing'));
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!orderId) { showOnly(document.getElementById('successMissing')); return; }
+        if (!Shop.isLoggedIn()) {
+          window.location.href = 'account.html?redirect=' + encodeURIComponent('order-success.html?order=' + orderId + (wasPending ? '&pending=1' : ''));
+          return;
+        }
+        showOnly(document.getElementById('successLoading'));
+        loadOrder();
+        Shop.refreshCartBadge();
+      });
+    })();
+  </script>
+</body>
+</html>

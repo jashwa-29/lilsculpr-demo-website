@@ -1,0 +1,630 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D1YV5MFGNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D1YV5MFGNH");
+  </script>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <title>Secure Checkout | Lil Sculpr Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure checkout for Lil Sculpr clay, tools and craft kits. Pay safely online with Razorpay.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Catamaran:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+  <div class="preloader"><div class="preloader-inner"><img src="assets/img/logo.webp" alt="Lil Sculpr" width="188"></div></div>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK89945D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <script src="assets/js/header.js"></script>
+
+  <main>
+    <section class="shop-page-hero">
+      <div class="container text-center">
+        <span class="eyebrow"><i class="fal fa-lock"></i> Secure Checkout</span>
+        <h1>Almost Yours</h1>
+        <p>Confirm your delivery details and pay securely. We only confirm your order once the bank notifies us.</p>
+      </div>
+    </section>
+
+    <section style="padding: 55px 0 90px;">
+      <div class="container">
+        <!-- Login required -->
+        <div id="checkoutLoginPrompt" style="display:none;">
+          <div class="shop-empty shop-card" style="max-width:560px;margin:0 auto;">
+            <div class="icon">🔐</div>
+            <h3>Sign in to checkout</h3>
+            <p>Create a free account (or sign in) so we can deliver your order and let you track it any time.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+              <a href="account.html?redirect=checkout.html" class="shop-btn shop-btn-primary">Sign In / Register</a>
+              <a href="shop.html" class="shop-btn shop-btn-ghost">Continue Shopping</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="checkoutLoading" style="display:none;text-align:center;padding:60px 0;">
+          <div class="shop-spinner"></div>
+          <p style="font-family:var(--para-font);color:#8a7f74;margin-top:16px;">Preparing your checkout…</p>
+        </div>
+
+        <!-- Empty cart -->
+        <div id="checkoutEmpty" style="display:none;">
+          <div class="shop-empty shop-card" style="max-width:560px;margin:0 auto;">
+            <div class="icon">🛍️</div>
+            <h3>Your cart is empty</h3>
+            <p>Add a kit or two before heading to checkout.</p>
+            <a href="shop.html" class="shop-btn shop-btn-primary">Browse the Shop</a>
+          </div>
+        </div>
+
+        <!-- Checkout content -->
+        <div id="checkoutContent" style="display:none;">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="shop-card">
+                <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:19px;margin:0 0 4px;">
+                  <i class="fal fa-map-marker-alt" style="color:#D36C45;"></i> Delivery Address
+                </h3>
+                <p style="font-family:var(--para-font);font-size:13px;color:#8a7f74;margin:0 0 18px;">
+                  We deliver pan-India. Please double-check your pincode.
+                </p>
+
+                <div class="mb-3" id="savedAddressWrap" style="display:none;">
+                  <label class="shop-label" for="savedAddress">Use a saved address</label>
+                  <select class="shop-input" id="savedAddress">
+                    <option value="">— Enter a new address —</option>
+                  </select>
+                </div>
+
+                <form id="checkoutForm" novalidate>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="shop-label" for="fullName">Full Name</label>
+                      <input class="shop-input" type="text" id="fullName" autocomplete="name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="shop-label" for="phone">Phone</label>
+                      <input class="shop-input" type="tel" id="phone" autocomplete="tel" required>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="shop-label" for="addressLine1">Address Line 1</label>
+                    <input class="shop-input" type="text" id="addressLine1" autocomplete="address-line1" placeholder="House / flat no., street" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="shop-label" for="addressLine2">Address Line 2 <span style="font-weight:400;color:#a99e94;">(optional)</span></label>
+                    <input class="shop-input" type="text" id="addressLine2" autocomplete="address-line2" placeholder="Landmark, area">
+                  </div>
+                  <div class="row">
+                    <div class="col-md-4 mb-3">
+                      <label class="shop-label" for="city">City</label>
+                      <input class="shop-input" type="text" id="city" autocomplete="address-level2" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label class="shop-label" for="state">State</label>
+                      <input class="shop-input" type="text" id="state" list="indianStates" autocomplete="address-level1" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label class="shop-label" for="pincode">Pincode</label>
+                      <input class="shop-input" type="text" id="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required>
+                    </div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="shop-label" for="orderNotes">Order notes <span style="font-weight:400;color:#a99e94;">(optional)</span></label>
+                    <textarea class="shop-input" id="orderNotes" rows="2" placeholder="Anything we should know?"></textarea>
+                  </div>
+                  <datalist id="indianStates"></datalist>
+                  <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="saveAddress">
+                    <label class="form-check-label" for="saveAddress" style="font-family:var(--para-font);font-size:13px;color:#7a6f66;">
+                      Save this address to my account for next time
+                    </label>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="shop-card" style="position:sticky;top:100px;">
+                <h3 style="font-family:var(--title-font);font-weight:800;color:#4A3C31;font-size:18px;margin:0 0 14px;">
+                  Order Summary
+                </h3>
+                <div id="summaryItems" style="margin-bottom:14px;"></div>
+                <div class="summary-line"><span>Subtotal</span><span id="sumSubtotal">₹0</span></div>
+                <div class="summary-line"><span>Delivery</span><span id="sumShipping">₹0</span></div>
+                <div id="deliveryMeta" style="font-family:var(--para-font);font-size:12px;line-height:1.45;color:#8a7f74;margin:0 0 8px;"></div>
+                <div class="summary-line total"><span>Total</span><span id="sumTotal">₹0</span></div>
+
+                <button type="button" id="btnPay" class="shop-btn shop-btn-primary shop-btn-block" style="margin-top:18px;">
+                  <i class="fal fa-lock"></i> Pay Securely
+                </button>
+                <p style="font-family:var(--para-font);font-size:12px;color:#8a7f74;text-align:center;margin:12px 0 0;">
+                  Payments are processed by Razorpay. We never see your card details.
+                </p>
+                <a href="cart.html" class="shop-btn shop-btn-ghost shop-btn-block" style="margin-top:10px;">
+                  <i class="fal fa-arrow-left"></i> Back to Cart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment confirming overlay -->
+  <div class="shop-overlay" id="confirmOverlay">
+    <div class="shop-overlay-box">
+      <div class="shop-spinner"></div>
+      <h3>Confirming your payment…</h3>
+      <p id="confirmText">Please don't close this window. This usually takes a few seconds.</p>
+    </div>
+  </div>
+
+  <a href="https://wa.me/919600443185" class="whatsapp-float" target="_blank" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <div id="footer-placeholder"></div>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/jquery-3.5.0.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/main.min.js"></script>
+  <script src="assets/js/shop-shared.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+      // Live delivery engine: the backend decides the charge from the cart
+      // weight + the delivery state/city. These values are only a local
+      // estimate until the first quote arrives.
+      var deliveryConfig = {
+        freeShippingThreshold: 999,
+        defaultCharge: 50,
+        defaultWeightGrams: 500,
+        allowUnserviceableCheckout: true
+      };
+      var deliveryQuote = null;
+      var deliveryError = '';
+      var quoteSequence = 0;
+      var quoteTimer = null;
+
+      var customer = Shop.getCustomer() || {};
+      var cartData = { items: [], subtotal: 0 };
+      var pendingOrderId = null;
+      var paying = false;
+
+      var $login = document.getElementById('checkoutLoginPrompt');
+      var $loading = document.getElementById('checkoutLoading');
+      var $empty = document.getElementById('checkoutEmpty');
+      var $content = document.getElementById('checkoutContent');
+      var $overlay = document.getElementById('confirmOverlay');
+      var $payBtn = document.getElementById('btnPay');
+
+      function show(el) { if (el) el.style.display = ''; }
+      function hide(el) { if (el) el.style.display = 'none'; }
+      function showOnly(el) {
+        [$login, $loading, $empty, $content].forEach(hide);
+        show(el);
+      }
+
+      function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+      function formatWeight(grams) {
+        var n = Number(grams) || 0;
+        if (n >= 1000) return (Math.round(n / 100) / 10) + ' kg';
+        return Math.round(n) + ' g';
+      }
+
+      function estimateShipping(subtotal) {
+        if (!subtotal) return 0;
+        if (deliveryQuote) return Number(deliveryQuote.shippingFee) || 0;
+        if (deliveryConfig.freeShippingThreshold > 0 && subtotal >= deliveryConfig.freeShippingThreshold) return 0;
+        return Number(deliveryConfig.defaultCharge) || 0;
+      }
+
+      function renderSummary() {
+        var items = cartData.items || [];
+        var subtotal = cartData.subtotal || 0;
+        var shipping = estimateShipping(subtotal);
+
+        document.getElementById('summaryItems').innerHTML = items.map(function (item) {
+          var p = item.product || {};
+          return '' +
+            '<div class="d-flex align-items-center gap-2" style="padding:8px 0;border-bottom:1px dashed #efe6d9;">' +
+              '<img src="' + Shop.productImageUrl(p.imageUrl) + '" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#FAF5EC;">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="font-family:var(--title-font);font-weight:700;font-size:13px;color:#4A3C31;">' + Shop.escapeHtml(p.name) + '</div>' +
+                '<div style="font-family:var(--para-font);font-size:11px;color:#9b9086;">Qty ' + item.quantity + '</div>' +
+              '</div>' +
+              '<div style="font-family:var(--title-font);font-weight:800;font-size:13px;color:#034395;">' + Shop.formatINR(item.total) + '</div>' +
+            '</div>';
+        }).join('');
+
+        document.getElementById('sumSubtotal').textContent = Shop.formatINR(subtotal);
+        document.getElementById('sumShipping').textContent = shipping === 0
+          ? 'FREE'
+          : (deliveryQuote ? Shop.formatINR(shipping) : 'Est. ' + Shop.formatINR(shipping));
+        document.getElementById('sumTotal').textContent = Shop.formatINR(subtotal + shipping);
+
+        var bits = [];
+        if (deliveryQuote && deliveryQuote.totalWeightGrams > 0) {
+          bits.push('⚖️ ' + formatWeight(deliveryQuote.totalWeightGrams));
+        }
+        if (deliveryQuote && deliveryQuote.zone && deliveryQuote.zone.name) {
+          bits.push('📍 ' + deliveryQuote.zone.name);
+        }
+        if (deliveryQuote && deliveryQuote.freeShippingApplied) {
+          bits.push('🎉 Free delivery applied');
+        } else if (deliveryQuote && deliveryQuote.note) {
+          bits.push(deliveryQuote.note);
+        } else if (!deliveryQuote && deliveryError) {
+          bits.push(deliveryError);
+        } else if (!deliveryQuote) {
+          bits.push('Enter your state & city for the exact delivery charge');
+        }
+        if ((!deliveryQuote || !deliveryQuote.freeShippingApplied) &&
+            deliveryConfig.freeShippingThreshold > 0 &&
+            subtotal > 0 &&
+            subtotal < deliveryConfig.freeShippingThreshold) {
+          bits.push('Free delivery above ' + Shop.formatINR(deliveryConfig.freeShippingThreshold));
+        }
+        document.getElementById('deliveryMeta').innerHTML = bits
+          .map(function (bit) { return Shop.escapeHtml(bit); })
+          .join(' · ');
+      }
+
+      function refreshQuote() {
+        var address = collectAddress();
+        if (!address.state && !address.city) {
+          deliveryQuote = null;
+          deliveryError = '';
+          renderSummary();
+          updatePayButton();
+          return;
+        }
+
+        var seq = ++quoteSequence;
+        Shop.api('/delivery/quote', {
+          method: 'POST',
+          body: JSON.stringify({
+            country: 'India',
+            state: address.state,
+            city: address.city,
+            pincode: address.pincode
+          })
+        }).then(function (d) {
+          if (seq !== quoteSequence) return;
+          deliveryQuote = d.quote || null;
+          deliveryError = '';
+          renderSummary();
+          updatePayButton();
+          if (deliveryQuote && deliveryQuote.serviceable === false) {
+            Shop.toast(deliveryQuote.note || 'Delivery is not available to this address.', 'error');
+          }
+        }).catch(function () {
+          if (seq !== quoteSequence) return;
+          deliveryQuote = null;
+          deliveryError = 'Could not calculate delivery — it will be confirmed when you pay.';
+          renderSummary();
+          updatePayButton();
+        });
+      }
+
+      function scheduleQuote() {
+        if (quoteTimer) clearTimeout(quoteTimer);
+        quoteTimer = setTimeout(refreshQuote, 450);
+      }
+
+      function loadDeliveryConfig() {
+        return Shop.api('/delivery/config').then(function (d) {
+          if (d && d.settings) {
+            deliveryConfig = Object.assign(deliveryConfig, d.settings);
+          }
+          var list = document.getElementById('indianStates');
+          if (list && d && Array.isArray(d.states)) {
+            list.innerHTML = d.states.map(function (state) {
+              return '<option value="' + Shop.escapeHtml(state) + '"></option>';
+            }).join('');
+          }
+        }).catch(function () { /* non-fatal: keep local defaults */ });
+      }
+
+      function prefillCustomer() {
+        document.getElementById('fullName').value = ((customer.firstName || '') + ' ' + (customer.lastName || '')).trim();
+        document.getElementById('phone').value = customer.phone || '';
+      }
+
+      function prefillAddresses() {
+        var addresses = customer.addresses || [];
+        var wrap = document.getElementById('savedAddressWrap');
+        var select = document.getElementById('savedAddress');
+        if (!addresses.length) { wrap.style.display = 'none'; return; }
+
+        wrap.style.display = '';
+        select.innerHTML = '<option value="">— Enter a new address —</option>' +
+          addresses.map(function (a, i) {
+            return '<option value="' + i + '">' + Shop.escapeHtml(
+              (a.isDefault ? '★ Default — ' : '') + (a.label || 'Address') + ', ' + a.city + ' - ' + a.pincode
+            ) + '</option>';
+          }).join('');
+
+        var def = addresses.filter(function (a) { return a.isDefault; })[0] || addresses[0];
+        var defIndex = addresses.indexOf(def);
+        if (defIndex >= 0) {
+          select.value = String(defIndex);
+          applyAddress(def);
+        }
+
+        select.addEventListener('change', function () {
+          var idx = parseInt(this.value, 10);
+          if (!isNaN(idx) && addresses[idx]) applyAddress(addresses[idx]);
+        });
+      }
+
+      function applyAddress(a) {
+        document.getElementById('fullName').value = a.fullName || ((customer.firstName || '') + ' ' + (customer.lastName || '')).trim();
+        document.getElementById('phone').value = a.phone || customer.phone || '';
+        document.getElementById('addressLine1').value = a.addressLine1 || '';
+        document.getElementById('addressLine2').value = a.addressLine2 || '';
+        document.getElementById('city').value = a.city || '';
+        document.getElementById('state').value = a.state || '';
+        document.getElementById('pincode').value = a.pincode || '';
+        scheduleQuote();
+      }
+
+      function collectAddress() {
+        return {
+          fullName: val('fullName'),
+          phone: val('phone'),
+          addressLine1: val('addressLine1'),
+          addressLine2: val('addressLine2'),
+          city: val('city'),
+          state: val('state'),
+          pincode: val('pincode'),
+        };
+      }
+
+      function validate() {
+        var a = collectAddress();
+        if (!a.fullName) return 'Please enter your full name.';
+        if (!/^[0-9+\-\s]{8,15}$/.test(a.phone)) return 'Please enter a valid phone number.';
+        if (!a.addressLine1) return 'Please enter your address.';
+        if (!a.city) return 'Please enter your city.';
+        if (!a.state) return 'Please enter your state.';
+        if (!/^[0-9]{6}$/.test(a.pincode)) return 'Please enter a valid 6-digit pincode.';
+        return null;
+      }
+
+      function updatePayButton() {
+        if (paying) {
+          $payBtn.disabled = true;
+          $payBtn.innerHTML = '<span class="shop-spinner" style="width:18px;height:18px;border-width:3px;margin:0;"></span> Processing…';
+          return;
+        }
+        if (deliveryQuote && deliveryQuote.serviceable === false) {
+          $payBtn.disabled = true;
+          $payBtn.innerHTML = '<i class="fal fa-map-marker-slash"></i> Delivery unavailable';
+          return;
+        }
+        $payBtn.disabled = false;
+        $payBtn.innerHTML = '<i class="fal fa-lock"></i> Pay Securely';
+      }
+
+      function setPaying(state) {
+        paying = state;
+        updatePayButton();
+      }
+
+      function showOverlay(text) {
+        document.getElementById('confirmText').textContent = text || "Please don't close this window. This usually takes a few seconds.";
+        $overlay.classList.add('active');
+      }
+      function hideOverlay() { $overlay.classList.remove('active'); }
+
+      function createOrder() {
+        return Shop.api('/orders', {
+          method: 'POST',
+          body: JSON.stringify({
+            shippingAddress: collectAddress(),
+            notes: val('orderNotes'),
+          })
+        }).then(function (d) {
+          pendingOrderId = d.order.orderId;
+
+          // Trust the server's final totals (it recomputes weight + zone).
+          if (d.order && typeof d.order.subtotal === 'number') {
+            cartData.subtotal = d.order.subtotal;
+          }
+          if (d.quote) {
+            deliveryQuote = d.quote;
+          } else if (d.order && d.order.shippingDetails) {
+            deliveryQuote = {
+              serviceable: true,
+              subtotal: d.order.subtotal,
+              shippingFee: d.order.shippingFee,
+              totalWeightGrams: d.order.totalWeightGrams || 0,
+              freeShippingApplied: !!d.order.shippingDetails.freeShippingApplied,
+              freeShippingThreshold: d.order.shippingDetails.freeShippingThreshold || 0,
+              zone: d.order.shippingDetails.zoneName ? { name: d.order.shippingDetails.zoneName } : null,
+              note: d.order.shippingDetails.note || ''
+            };
+          }
+          renderSummary();
+          updatePayButton();
+
+          if (document.getElementById('saveAddress').checked) {
+            Shop.api('/auth/addresses', {
+              method: 'POST',
+              body: JSON.stringify({
+                label: 'Shipping',
+                fullName: val('fullName'),
+                phone: val('phone'),
+                addressLine1: val('addressLine1'),
+                addressLine2: val('addressLine2'),
+                city: val('city'),
+                state: val('state'),
+                pincode: val('pincode'),
+              })
+            }).then(function (res) {
+              if (res.customer) Shop.setSession(Shop.getToken(), res.customer);
+            }).catch(function () { /* non-fatal */ });
+          }
+
+          return d.order;
+        });
+      }
+
+      function startPayment() {
+        if (paying) return;
+        var error = validate();
+        if (error) { Shop.toast(error, 'error'); return; }
+        if (deliveryQuote && deliveryQuote.serviceable === false) {
+          Shop.toast(deliveryQuote.note || 'Delivery is not available to this address.', 'error');
+          return;
+        }
+
+        setPaying(true);
+
+        var orderPromise = pendingOrderId
+          ? Promise.resolve({ orderId: pendingOrderId })
+          : createOrder();
+
+        orderPromise
+          .then(function (order) {
+            var orderId = order.orderId || order;
+            return Shop.api('/orders/' + encodeURIComponent(orderId) + '/pay', { method: 'POST' })
+              .then(function (payData) { return { orderId: orderId, payData: payData }; });
+          })
+          .then(function (res) {
+            setPaying(false);
+            openRazorpay(res.orderId, res.payData);
+          })
+          .catch(function (err) {
+            setPaying(false);
+            Shop.toast(err.message || 'Could not start payment.', 'error');
+          });
+      }
+
+      function openRazorpay(orderId, payData) {
+        var options = {
+          key: payData.key_id,
+          amount: payData.order.amount,
+          currency: payData.order.currency || 'INR',
+          name: 'Lil Sculpr',
+          description: 'Order ' + orderId,
+          order_id: payData.order.id,
+          prefill: {
+            name: val('fullName'),
+            email: (customer.email || ''),
+            contact: val('phone'),
+          },
+          notes: { orderId: orderId },
+          theme: { color: '#D36C45' },
+          handler: function (response) {
+            verifyAndPoll(orderId, response);
+          },
+          modal: {
+            ondismiss: function () {
+              setPaying(false);
+              Shop.toast('Payment cancelled. Your order is saved — you can retry anytime.', 'info');
+            }
+          }
+        };
+
+        try {
+          var rzp = new window.Razorpay(options);
+          rzp.on('payment.failed', function (resp) {
+            Shop.toast((resp.error && resp.error.description) || 'Payment failed. Please try again.', 'error');
+          });
+          rzp.open();
+        } catch (e) {
+          Shop.toast('Could not open the payment window. Please refresh and try again.', 'error');
+        }
+      }
+
+      function verifyAndPoll(orderId, response) {
+        showOverlay('Verifying your payment…');
+        setPaying(true);
+
+        Shop.api('/orders/' + encodeURIComponent(orderId) + '/verify', {
+          method: 'POST',
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          })
+        })
+          .then(function () {
+            document.getElementById('confirmText').textContent =
+              "Payment received. Waiting for the bank to confirm — you can safely leave this page, we'll email you.";
+            return Shop.pollOrderStatus(orderId, { timeoutMs: 90000, intervalMs: 2000 });
+          })
+          .then(function (result) {
+            setPaying(false);
+            if (result.status === 'paid') {
+              window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId);
+            } else if (result.status === 'failed') {
+              hideOverlay();
+              Shop.toast('The payment could not be confirmed. If money was deducted, it will be refunded automatically.', 'error');
+            } else {
+              // Timed out — the order page keeps polling, so send them there.
+              window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId) + '&pending=1';
+            }
+          })
+          .catch(function (err) {
+            setPaying(false);
+            hideOverlay();
+            Shop.toast(err.message || 'Could not verify payment.', 'error');
+          });
+      }
+
+      $payBtn.addEventListener('click', startPayment);
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!Shop.isLoggedIn()) {
+          showOnly($login);
+          return;
+        }
+        showOnly($loading);
+        prefillCustomer();
+
+        loadDeliveryConfig()
+          .then(function () { return Shop.api('/cart'); })
+          .then(function (d) {
+            cartData = { items: d.items || [], subtotal: d.subtotal || 0 };
+            if (!cartData.items.length) { showOnly($empty); return; }
+            renderSummary();
+            prefillAddresses();
+
+            ['state', 'city', 'pincode'].forEach(function (id) {
+              var el = document.getElementById(id);
+              if (el) el.addEventListener('input', scheduleQuote);
+            });
+
+            showOnly($content);
+            scheduleQuote();
+          })
+          .catch(function (err) {
+            if (err.status === 401) { showOnly($login); return; }
+            hide($loading);
+            Shop.toast(err.message || 'Could not load your cart.', 'error');
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
