@@ -1168,8 +1168,8 @@
                   });
                   renderOrders();
                   openIds.forEach(function (id) {
-                    var d = document.getElementById('detail-' + id);
-                    if (d) { d.classList.add('open'); renderOrderDetail(id); }
+                    var detail = document.getElementById('detail-' + id);
+                    if (detail) { detail.classList.add('open'); renderOrderDetail(id); }
                   });
                   if (s.order.paymentStatus === 'paid' || s.order.paymentStatus === 'failed') {
                     clearInterval(pollTimers[orderId]);

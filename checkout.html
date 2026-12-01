@@ -582,7 +582,11 @@
               Shop.toast('The payment could not be confirmed. If money was deducted, it will be refunded automatically.', 'error');
             } else {
               // Timed out — the order page keeps polling, so send them there.
-              window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId) + '&pending=1';
+              document.getElementById('confirmText').textContent =
+                "Confirmation is taking longer than usual. Redirecting you to your order status page...";
+              setTimeout(function () {
+                window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId) + '&pending=1';
+              }, 1200);
             }
           })
           .catch(function (err) {

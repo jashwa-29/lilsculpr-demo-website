@@ -246,22 +246,37 @@
           (a.city || '') + (a.state ? ', ' + a.state : '') + (a.pincode ? ' - ' + a.pincode : '')
         ].filter(Boolean).map(esc).join('<br>');
 
-        // Suspense/refund statuses can't change further.
+        // Terminal statuses can't change further.
         if (order.paymentStatus === 'paid' || order.paymentStatus === 'failed' || order.paymentStatus === 'refunded') {
           return;
         }
 
-        // Poll until the webhook confirms.
-        Shop.pollOrderStatus(order.orderId, { timeoutMs: 90000, intervalMs: 2500 })
-          .then(function (result) {
-            if (result.status === 'paid' || result.status === 'failed' || result.status === 'refunded') {
-              setTimeout(function () { window.location.reload(); }, 900);
-            } else {
+        var pollActive = false;
+        var refreshTimer = null;
+
+        function refreshOnce() {
+          if (pollActive) return;
+          pollActive = true;
+          Shop.pollOrderStatus(order.orderId, { timeoutMs: 90000, intervalMs: 2500 })
+            .then(function (result) {
+              if (result.status === 'paid' || result.status === 'failed' || result.status === 'refunded') {
+                setTimeout(function () { window.location.reload(); }, 900);
+                return;
+              }
               var text = document.getElementById('stateText');
-              if (text) text.textContent = 'Still confirming with the bank. You can leave this page — check "My Orders" any time for the latest status.';
-            }
-          })
-          .catch(function () { /* ignore */ });
+              if (text) text.textContent = 'Still confirming with the bank. This page will keep checking automatically. You can also check "My Orders" anytime.';
+              // Keep checking intermittently; webhooks can be delayed.
+              clearTimeout(refreshTimer);
+              refreshTimer = setTimeout(refreshOnce, 15000);
+            })
+            .catch(function () {
+              clearTimeout(refreshTimer);
+              refreshTimer = setTimeout(refreshOnce, 15000);
+            })
+            .finally(function () { pollActive = false; });
+        }
+
+        refreshOnce();
       }
 
       function loadOrder() {
