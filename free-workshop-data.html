@@ -840,7 +840,9 @@
         showState('loading');
         animateRefresh();
         try {
-          const res = await axios.get(ALL_REGISTRATIONS_API);
+          const res = await axios.get(ALL_REGISTRATIONS_API, {
+            headers: { Authorization: 'Bearer ' + (localStorage.getItem('ls_admin_token') || '') }
+          });
 
           allData = res.data.data || [];
           updateStats(allData.length);
@@ -849,7 +851,9 @@
         } catch (err) {
           console.error('Could not fetch registrations:', err);
           let msg = 'Could not connect to the server.';
-          if (err.response && err.response.data && err.response.data.message) {
+          if (err.response && err.response.status === 401) {
+            msg = 'Please log in to the admin panel (/admin) in this browser, then refresh this page.';
+          } else if (err.response && err.response.data && err.response.data.message) {
             msg = err.response.data.message;
           }
           showState('error', 'Failed to Load Data', msg);

@@ -22,8 +22,47 @@
       position: relative;
       overflow: hidden;
       width: 360px;
+      max-width: calc(100vw - 16px);
+      /* Keep the whole popup (and its close button) clear of the site header:
+         it is vertically centred, so cap its height to the viewport minus a
+         header-sized gap at top and bottom. */
+      max-height: calc(100vh - 2 * var(--ws-popup-gap, 110px));
+      max-height: calc(100dvh - 2 * var(--ws-popup-gap, 110px));
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
       transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       margin-left: 0;
+  }
+
+  .popup-header {
+      flex-shrink: 0;
+  }
+
+  .popup-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -8px;
+      padding: 4px 8px;
+  }
+
+  @media (max-width: 767px) {
+      .popup-container { --ws-popup-gap: 80px; }
+      .popup {
+          width: 320px;
+          padding: 18px;
+      }
+      .popup-header { margin-bottom: 14px !important; }
+      .popup-title { font-size: 1.1rem !important; }
+      .close-btn {
+          width: 36px !important;
+          height: 36px !important;
+          flex-shrink: 0;
+      }
+      .workshop-card { padding: 16px !important; }
   }
   
   .popup::before {

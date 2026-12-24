@@ -61,6 +61,7 @@ const headerHTML = `
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="courses.html">Courses</a></li>
+            <li><a href="clay-classes-for-children-with-adhd-autism-chennai.html">ADHD &amp; Autism Classes</a></li>
             <li><a href="shop.html">Shop</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>

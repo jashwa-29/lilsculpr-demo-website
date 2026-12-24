@@ -677,7 +677,11 @@
         const $wrap = $('#categoryFilters');
         $wrap.find('.shop-filter-btn:not([data-filter="all"])').remove();
 
-        (categories || []).forEach(function(cat) {
+        // Gallery and shop share one category list in the backend, so only show
+        // categories that actually contain active products.
+        (categories || []).filter(function(cat) {
+          return cat.productCount > 0;
+        }).forEach(function(cat) {
           const label = cat.icon && cat.icon !== '📁' ? (cat.icon + ' ' + cat.name) : cat.name;
           $wrap.append(
             '<button class="shop-filter-btn" data-filter="' + cat._id + '">' + label + '</button>'

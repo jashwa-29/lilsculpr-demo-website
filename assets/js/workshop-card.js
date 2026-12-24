@@ -1,5 +1,5 @@
 /**
- * WorkshopCard � Dynamic Slide-In Panel
+ * WorkshopCard - Dynamic Slide-In Panel
  * ======================================
  * Reusable component that fetches active workshops from the backend
  * and renders them as beautiful cards in a slide-in side panel.
@@ -41,7 +41,7 @@
     tabLabel:      'Workshops',
     tabIcon:       '🎨',
     footerLink:    '/work-shops.html',
-    footerText:    'View all workshops ?',
+    footerText:    'View all workshops →',
     autoOpen:      true,
     openDelay:     1500,
     filterStatus:  'active',
@@ -113,10 +113,26 @@
 
     document.getElementById('wc-close-btn').addEventListener('click', closePanel);
 
+    trackHeaderHeight();
+
     // Keyboard: Escape to close
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) closePanel();
     });
+  }
+
+  // Keep the panel below the fixed site header, whose height changes with
+  // screen size and when it shrinks on scroll.
+  function trackHeaderHeight() {
+    const header = document.getElementById('mainHeader');
+    if (!header) return;
+    const update = function () {
+      const h = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+      document.documentElement.style.setProperty('--wc-header-h', h + 'px');
+    };
+    update();
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(header);
+    window.addEventListener('resize', update);
   }
 
   /* =====================================================
@@ -222,9 +238,9 @@
     // --- image or emoji placeholder ---
     let imgHTML = '';
     if (ws.image) {
-      imgHTML = `<img src="${ws.image}" alt="${escHtml(ws.name)}" class="wc-card-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;wc-card-img-placeholder&quot;>${escHtml(ws.emoji || '??')}</div>'">`;
+      imgHTML = `<img src="${ws.image}" alt="${escHtml(ws.name)}" class="wc-card-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;wc-card-img-placeholder&quot;>${escHtml(ws.emoji || '🎨')}</div>'">`;
     } else {
-      imgHTML = `<div class="wc-card-img-placeholder">${ws.emoji || '??'}</div>`;
+      imgHTML = `<div class="wc-card-img-placeholder">${ws.emoji || '🎨'}</div>`;
     }
 
     // --- date formatting ---
@@ -234,12 +250,12 @@
 
     // --- time ---
     const timeStr = (ws.timeStart && ws.timeEnd)
-      ? ws.timeStart + '  ' + ws.timeEnd
+      ? ws.timeStart + ' – ' + ws.timeEnd
       : (ws.timeStart || '');
 
     // --- age range ---
     const ageStr = (ws.ageMin && ws.ageMax)
-      ? ws.ageMin + '' + ws.ageMax + ' yrs'
+      ? ws.ageMin + '–' + ws.ageMax + ' yrs'
       : '';
 
     // --- badge ---
@@ -360,7 +376,7 @@
         }
       }
     } catch (e) {
-      // Silently fail � slot display stays as "Checking..."
+      // Silently fail - slot display stays as "Checking..."
     }
   }
 

@@ -61,7 +61,7 @@
       <div>
         <div class="card">
           <h3 id="childName" style="font-family: 'Nunito', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 5px;">Child Name</h3>
-          <p id="childDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Age 6 Â· Offline Class</p>
+          <p id="childDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Age 6 · Offline Class</p>
           
           <div style="border-top: 1px solid var(--border); padding-top: 15px; margin-bottom: 15px;">
             <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 5px;">Current Batch</div>
@@ -166,14 +166,23 @@
 </div>
 
 <script>
-  // â”€â”€â”€ CONFIG â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── CONFIG ──────────────────────────────────────────────────────────────
   // Use the production backend URL
   const API_BASE = ((window.LS_CONFIG && window.LS_CONFIG.API_BASE) || 'https://backend.lilsculpr.com/api') + '/portal';
   // To point at another backend, edit assets/js/config.js
   
   let globalStudentId = localStorage.getItem('lilsculpr_portal_sid');
+  let portalToken = localStorage.getItem('lilsculpr_portal_token');
 
-  // â”€â”€â”€ UTILITY FUNCTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // fetch() with the parent's login token attached
+  function portalFetch(url, options = {}) {
+    return fetch(url, {
+      ...options,
+      headers: { ...options.headers, Authorization: `Bearer ${portalToken}` }
+    });
+  }
+
+  // ─── UTILITY FUNCTIONS ──────────────────────────────────────────────────
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -183,7 +192,7 @@
   }
 
   function formatDate(dateStr) {
-    if (!dateStr) return 'â€”';
+    if (!dateStr) return '—';
     try {
       return new Date(dateStr).toLocaleDateString('en-IN', {
         weekday: 'short',
@@ -197,7 +206,7 @@
   }
 
   function formatDateTime(dateStr) {
-    if (!dateStr) return 'â€”';
+    if (!dateStr) return '—';
     try {
       return new Date(dateStr).toLocaleString('en-IN', {
         weekday: 'short',
@@ -212,7 +221,7 @@
     }
   }
 
-  // â”€â”€â”€ TAB SWITCHING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── TAB SWITCHING ──────────────────────────────────────────────────────
   function switchTab(tabId, clickedElement) {
     // Remove active class from all tabs and content
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -238,7 +247,7 @@
     }
   }
 
-  // â”€â”€â”€ LOGIN / LOGOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── LOGIN / LOGOUT ─────────────────────────────────────────────────────
   async function handleLogin(e) {
     e.preventDefault();
     const btn = document.getElementById('loginBtn');
@@ -259,14 +268,16 @@
       if (data.success) {
         localStorage.setItem('lilsculpr_portal_sid', data.studentId);
         globalStudentId = data.studentId;
+        localStorage.setItem('lilsculpr_portal_token', data.token);
+        portalToken = data.token;
         loadDashboard();
-        showToast('âœ… Login successful!');
+        showToast('✅ Login successful!');
       } else {
-        showToast('âŒ ' + (data.error || 'Login failed'));
+        showToast('❌ ' + (data.error || 'Login failed'));
       }
     } catch (err) {
       console.error('Login error:', err);
-      showToast('âŒ Server error. Please try again.');
+      showToast('❌ Server error. Please try again.');
     }
     btn.textContent = 'Login to Portal';
     btn.disabled = false;
@@ -274,14 +285,16 @@
 
   function logout() {
     localStorage.removeItem('lilsculpr_portal_sid');
+    localStorage.removeItem('lilsculpr_portal_token');
     globalStudentId = null;
+    portalToken = null;
     document.getElementById('loginView').classList.add('active');
     document.getElementById('dashboardView').classList.remove('active');
     document.getElementById('userHeader').style.display = 'none';
-    showToast('ðŸ‘‹ Logged out successfully');
+    showToast('👋 Logged out successfully');
   }
 
-  // â”€â”€â”€ DASHBOARD LOADING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── DASHBOARD LOADING ──────────────────────────────────────────────────
   async function loadDashboard() {
     if (!globalStudentId) {
       logout();
@@ -289,7 +302,7 @@
     }
 
     try {
-      const res = await fetch(`${API_BASE}/dashboard/${globalStudentId}`);
+      const res = await portalFetch(`${API_BASE}/dashboard/${globalStudentId}`);
       const data = await res.json();
       
       if (data.success) {
@@ -299,34 +312,34 @@
         
         renderDashboard(data);
       } else {
-        showToast('âŒ Session expired. Please login again.');
+        showToast('❌ Session expired. Please login again.');
         logout();
       }
     } catch (err) {
       console.error('Dashboard load error:', err);
-      showToast('âŒ Error loading dashboard');
+      showToast('❌ Error loading dashboard');
       logout();
     }
   }
 
-  // â”€â”€â”€ RENDER DASHBOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── RENDER DASHBOARD ──────────────────────────────────────────────────
   function renderDashboard(data) {
     const s = data.student;
     
-    // â”€â”€ Header â”€â”€
+    // ── Header ──
     document.getElementById('headerName').textContent = s.parentName || 'Parent';
     
-    // â”€â”€ Student Info â”€â”€
-    document.getElementById('childName').textContent = s.childName || 'â€”';
+    // ── Student Info ──
+    document.getElementById('childName').textContent = s.childName || '—';
     document.getElementById('childDetails').textContent = 
-      `Age ${s.childAge || 'â€”'} Â· ${s.classType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Class`;
+      `Age ${s.childAge || '—'} · ${s.classType === 'offline' ? '🏫 Offline' : '💻 Online'} Class`;
     
     const dayLabel = s.dayId === 'monfri' ? 'Mon & Fri' :
                      s.dayId === 'tuethu' ? 'Tue & Thu' :
                      s.dayId === 'satsu' ? 'Sat & Sun' : s.dayId;
-    document.getElementById('batchInfo').textContent = `${dayLabel} (${s.time || 'â€”'})`;
+    document.getElementById('batchInfo').textContent = `${dayLabel} (${s.time || '—'})`;
     
-    // â”€â”€ Pre-fill DOB â”€â”€
+    // ── Pre-fill DOB ──
     if (s.dateOfBirth) {
       try {
         document.getElementById('profileDob').value = new Date(s.dateOfBirth).toISOString().split('T')[0];
@@ -335,20 +348,20 @@
       }
     }
     
-    // â”€â”€ Token Count (CRITICAL FIX) â”€â”€
-    // âœ… Using data.tokens.available (correct field from API)
+    // ── Token Count (CRITICAL FIX) ──
+    // ✅ Using data.tokens.available (correct field from API)
     const availableTokens = data.tokens?.available || 0;
     document.getElementById('tokenCount').textContent = availableTokens;
     
-    // â”€â”€ Token Breakdown â”€â”€
+    // ── Token Breakdown ──
     const breakdown = document.getElementById('tokenBreakdown');
     breakdown.innerHTML = `
-      <span class="available">âœ… ${data.tokens?.available || 0} Available</span>
-      <span class="used">ðŸ“š ${data.tokens?.used || 0} Used</span>
-      <span class="expired">â° ${data.tokens?.expired || 0} Expired</span>
+      <span class="available">✅ ${data.tokens?.available || 0} Available</span>
+      <span class="used">📚 ${data.tokens?.used || 0} Used</span>
+      <span class="expired">⏰ ${data.tokens?.expired || 0} Expired</span>
     `;
 
-    // â”€â”€ Booking Section (Always show for request system) â”€â”€
+    // ── Booking Section (Always show for request system) ──
     document.getElementById('bookingSection').style.display = 'block';
     document.getElementById('noTokensMsg').style.display = 'block';
     
@@ -366,7 +379,7 @@
     // Also fetch pending requests and prepend them to the booking list
     loadCompensationRequests(globalStudentId);
 
-    // â”€â”€ Bookings List â”€â”€
+    // ── Bookings List ──
     const bList = document.getElementById('bookingsList');
     bList.innerHTML = '';
     if (!data.compensations || data.compensations.length === 0) {
@@ -383,7 +396,7 @@
             <div class="batch-info">
               <div style="font-weight:600; margin-bottom:4px;">${formatDate(c.date)}</div>
               <div style="font-size:0.85rem; color:var(--muted);">
-                ${c.batchType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${c.time || 'â€”'}
+                ${c.batchType === 'offline' ? '🏫 Offline' : '💻 Online'} · ${c.time || '—'}
               </div>
             </div>
             <div>${statusPill}</div>
@@ -392,7 +405,7 @@
       });
     }
 
-    // â”€â”€ Attendance â”€â”€
+    // ── Attendance ──
     const aTbody = document.getElementById('attendanceTbody');
     aTbody.innerHTML = '';
     if (!data.attendance || data.attendance.length === 0) {
@@ -406,7 +419,7 @@
       });
     }
 
-    // â”€â”€ Fees â”€â”€
+    // ── Fees ──
     const fTbody = document.getElementById('feesTbody');
     fTbody.innerHTML = '';
     if (!data.fees || data.fees.length === 0) {
@@ -417,14 +430,14 @@
           ? `<span class="pill pill-green">Paid</span>` 
           : `<span class="pill pill-yellow">Pending</span>`;
         fTbody.innerHTML += `<tr>
-          <td><strong>${f.month || 'â€”'} ${f.year || ''}</strong></td>
+          <td><strong>${f.month || '—'} ${f.year || ''}</strong></td>
           <td>${p}</td>
-          <td>â‚¹${(f.amount || 0).toLocaleString('en-IN')}</td>
+          <td>₹${(f.amount || 0).toLocaleString('en-IN')}</td>
         </tr>`;
       });
     }
 
-    // â”€â”€ Certificates â”€â”€
+    // ── Certificates ──
     const cList = document.getElementById('certificatesList');
     cList.innerHTML = '';
     const levelHistory = s.levelHistory || [];
@@ -444,7 +457,7 @@
         cList.innerHTML += `
           <div class="certificate-item">
             <div class="cert-info">
-              <div style="font-weight:600; margin-bottom:4px;">Level ${h.level} Completion âœ…</div>
+              <div style="font-weight:600; margin-bottom:4px;">Level ${h.level} Completion ✅</div>
               <div style="font-size:0.85rem; color:var(--muted);">Completed on ${completedDate}</div>
             </div>
             <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" 
@@ -457,7 +470,7 @@
     }
   }
 
-  // â”€â”€â”€ AVAILABLE BATCHES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── AVAILABLE BATCHES ──────────────────────────────────────────────────
   async function loadAvailableBatches() {
     const date = document.getElementById('makeupDate').value;
     if (!date) {
@@ -467,7 +480,7 @@
     }
 
     document.getElementById('availableBatchesContainer').innerHTML = 
-      '<p style="color:var(--muted); font-size:0.9rem;">â³ Loading available slots...</p>';
+      '<p style="color:var(--muted); font-size:0.9rem;">⏳ Loading available slots...</p>';
     
     try {
       const res = await fetch(`${API_BASE}/available-batches`);
@@ -479,14 +492,14 @@
           html = '<p style="color:var(--muted); font-size:0.9rem;">No open slots available for this day.</p>';
         } else {
           data.availableSlots.forEach(slot => {
-            const dayLabel = slot.dayLabel || slot.dayId || 'â€”';
+            const dayLabel = slot.dayLabel || slot.dayId || '—';
             html += `
               <div class="batch-card">
                 <div class="batch-info">
-                  <div style="font-weight:600; margin-bottom:4px;">â° ${slot.time || 'â€”'}</div>
+                  <div style="font-weight:600; margin-bottom:4px;">⏰ ${slot.time || '—'}</div>
                   <div style="font-size:0.85rem; color:var(--muted);">
-                    ${slot.type === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${dayLabel}
-                    Â· <span style="color: var(--green, #22c55e); font-weight: 600;">Open</span>
+                    ${slot.type === 'offline' ? '🏫 Offline' : '💻 Online'} · ${dayLabel}
+                    · <span style="color: var(--green, #22c55e); font-weight: 600;">Open</span>
                   </div>
                 </div>
                 <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" 
@@ -509,16 +522,16 @@
     }
   }
 
-  // â”€â”€â”€ SUBMIT COMPENSATION REQUEST â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── SUBMIT COMPENSATION REQUEST ───────────────────────────────────────
   async function submitCompensationRequest(date, batchType, dayId, time) {
     if (!globalStudentId) {
-      showToast('âŒ Please login first.');
+      showToast('❌ Please login first.');
       return;
     }
     
     const reason = document.getElementById('makeupReason').value.trim();
     if (!reason) {
-      showToast('âŒ Please enter a reason for the make-up class.');
+      showToast('❌ Please enter a reason for the make-up class.');
       document.getElementById('makeupReason').focus();
       return;
     }
@@ -532,7 +545,7 @@
     const requestApiUrl = API_BASE.replace('/portal', '/compensation-requests');
 
     try {
-      const res = await fetch(requestApiUrl, {
+      const res = await portalFetch(requestApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -547,26 +560,26 @@
       const data = await res.json();
       
       if (data.success) {
-        showToast('âœ… Request submitted successfully!');
+        showToast('✅ Request submitted successfully!');
         document.getElementById('makeupDate').value = '';
         document.getElementById('makeupReason').value = '';
         document.getElementById('availableBatchesContainer').innerHTML = '';
         // Refresh dashboard after a short delay
         setTimeout(loadDashboard, 500);
       } else {
-        showToast('âŒ ' + (data.error || 'Failed to submit request'));
+        showToast('❌ ' + (data.error || 'Failed to submit request'));
       }
     } catch (err) {
       console.error('Request error:', err);
-      showToast('âŒ Server error during submission');
+      showToast('❌ Server error during submission');
     }
   }
 
-  // â”€â”€â”€ LOAD COMPENSATION REQUESTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── LOAD COMPENSATION REQUESTS ────────────────────────────────────────
   async function loadCompensationRequests(studentId) {
     const requestApiUrl = API_BASE.replace('/portal', `/compensation-requests/student/${studentId}`);
     try {
-      const res = await fetch(requestApiUrl);
+      const res = await portalFetch(requestApiUrl);
       const data = await res.json();
       
       if (data.success && data.data && data.data.length > 0) {
@@ -587,7 +600,7 @@
               <div class="batch-info">
                 <div style="font-weight:600; margin-bottom:4px;">Requested: ${formatDate(req.requestedDate)}</div>
                 <div style="font-size:0.85rem; color:var(--muted);">
-                  ${req.requestedBatchType === 'offline' ? 'ðŸ« Offline' : 'ðŸ’» Online'} Â· ${req.requestedTime || 'â€”'}
+                  ${req.requestedBatchType === 'offline' ? '🏫 Offline' : '💻 Online'} · ${req.requestedTime || '—'}
                 </div>
                 ${req.rejectionReason ? `<div style="font-size:0.8rem; color:#991b1b; margin-top:4px;">Reason: ${req.rejectionReason}</div>` : ''}
               </div>
@@ -606,38 +619,38 @@
     }
   }
 
-  // â”€â”€â”€ UPDATE DOB â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── UPDATE DOB ─────────────────────────────────────────────────────────
   async function updateDob() {
     if (!globalStudentId) return;
     const dobInput = document.getElementById('profileDob').value;
     if (!dobInput) {
-      showToast('âŒ Please select a date.');
+      showToast('❌ Please select a date.');
       return;
     }
 
     try {
-      const res = await fetch(`${API_BASE}/update-dob/${globalStudentId}`, {
+      const res = await portalFetch(`${API_BASE}/update-dob/${globalStudentId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dateOfBirth: dobInput })
       });
       const data = await res.json();
       if (data.success) {
-        showToast('âœ… Date of birth updated successfully!');
+        showToast('✅ Date of birth updated successfully!');
         loadDashboard(); // reload to show updated age
       } else {
-        showToast('âŒ ' + (data.error || 'Update failed'));
+        showToast('❌ ' + (data.error || 'Update failed'));
       }
     } catch (err) {
       console.error('Update DOB error:', err);
-      showToast('âŒ Server error during update');
+      showToast('❌ Server error during update');
     }
   }
 
-  // â”€â”€â”€ INIT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── INIT ──────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', () => {
     // Check if user is already logged in
-    if (globalStudentId) {
+    if (globalStudentId && portalToken) {
       loadDashboard();
     } else {
       document.getElementById('loginView').classList.add('active');
