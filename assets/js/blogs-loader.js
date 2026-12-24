@@ -2,7 +2,7 @@
    Lil Sculpr — Dynamic Blogs Loader
    ------------------------------------------------------------------
    Fetches published blogs from the backend API and renders them into
-   any page element with [data-blogs-carousel] or [data-blogs-grid],
+   any page element with [data-blogs-carousel] or [data-blogs-prepend],
    honouring each blog's admin-defined design customisation.
    Also fills #footerRecentPosts (if present) with the latest posts.
    ================================================================== */
@@ -41,181 +41,143 @@
     }
   }
 
-  /* ── Card builder (mirrors the admin live preview) ───────────── */
+  /* BLOG-CARD-START: this block is identical in
+     lilsculpr-demo-website/assets/js/blogs-loader.js and
+     lilsculpr-admin-panel/src/pages/Blogs/blogCard.js.
+     Change both together, so the admin preview matches the website. */
+  var BLOG_CARD_DEFAULTS = {
+    cardStyle: 'default', themeColor: '#034395', backgroundColor: '#ffffff',
+    textColor: '#1a1a2e', excerptColor: '#666666', metaColor: '#8a8a8a',
+    buttonColor: '#034395', buttonTextColor: '#ffffff', buttonText: 'Read More',
+    buttonStyle: 'pill', borderRadius: 20, cardPadding: 24, shadow: true,
+    hoverEffect: 'lift', imageHeight: 220, showImage: true, showDate: true,
+    showAuthor: true, showCategory: true, showBadge: false, badgeText: 'New',
+    badgeColor: '#f59e0b', badgeTextColor: '#ffffff'
+  };
 
-  function designOf(blog) {
-    var d = blog.design || {};
-    return {
-      cardStyle: d.cardStyle || 'default',
-      themeColor: d.themeColor || '#9c29b2',
-      backgroundColor: d.backgroundColor || '#ffffff',
-      textColor: d.textColor || '#2d3748',
-      excerptColor: d.excerptColor || '#6b7280',
-      metaColor: d.metaColor || '#9c29b2',
-      buttonColor: d.buttonColor || '#9c29b2',
-      buttonTextColor: d.buttonTextColor || '#ffffff',
-      buttonText: d.buttonText || 'Read More',
-      buttonStyle: d.buttonStyle || 'solid',
-      borderRadius: Number(d.borderRadius != null ? d.borderRadius : 20),
-      cardPadding: Number(d.cardPadding != null ? d.cardPadding : 30),
-      shadow: d.shadow !== false,
-      hoverEffect: d.hoverEffect || 'lift',
-      imageHeight: Number(d.imageHeight != null ? d.imageHeight : 240),
-      showImage: d.showImage !== false,
-      showDate: d.showDate !== false,
-      showAuthor: !!d.showAuthor,
-      showCategory: d.showCategory !== false,
-      showBadge: !!d.showBadge,
-      badgeText: d.badgeText || 'New',
-      badgeColor: d.badgeColor || '#f59e0b',
-      badgeTextColor: d.badgeTextColor || '#ffffff'
-    };
+  var BLOG_CARD_CSS =
+    '.blg-card{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;text-align:left;transition:transform .3s ease,box-shadow .3s ease;}' +
+    '.blg-card-img{position:relative;overflow:hidden;flex-shrink:0;}' +
+    '.blg-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}' +
+    '.blg-card-btn{transition:opacity .2s;}.blg-card-btn:hover{opacity:.85;}' +
+    '.blg-hover-lift:hover{transform:translateY(-8px);}' +
+    '.blg-hover-zoom:hover .blg-card-img img{transform:scale(1.08);}' +
+    '.blg-hover-glow:hover{box-shadow:0 0 28px var(--blg-glow) !important;}';
+
+  function blogCardEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function cardBoxStyles(d) {
-    var s = {
-      background: d.cardStyle === 'gradient'
-        ? 'linear-gradient(160deg, ' + d.backgroundColor + ', ' + d.themeColor + '22)'
-        : d.backgroundColor,
-      borderRadius: d.borderRadius + 'px',
-      padding: d.cardPadding + 'px'
-    };
-    if (d.shadow && d.cardStyle !== 'minimal' && d.cardStyle !== 'bordered') {
-      s.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
-    }
-    if (d.cardStyle === 'bordered') {
-      s.border = '2px solid ' + d.themeColor;
-    }
-    if (d.cardStyle === 'modern') {
-      s.borderTop = '5px solid ' + d.themeColor;
-    }
-    return Object.keys(s).map(function (k) { return k + ':' + s[k]; }).join(';') +
-      ';--blg-accent:' + d.themeColor;
-  }
+  function blogCardHtml(blog, url, dateText) {
+    var esc = blogCardEsc;
+    var d = {};
+    Object.keys(BLOG_CARD_DEFAULTS).forEach(function (k) {
+      var v = (blog.design || {})[k];
+      d[k] = v === undefined || v === null || v === '' ? BLOG_CARD_DEFAULTS[k] : v;
+    });
+    var body = "font-family:'Catamaran',sans-serif;";
+    var head = "font-family:'Baloo 2',cursive;";
+    var title = esc(blog.title);
+    var href = esc(url);
+    var tags = Array.isArray(blog.tags) ? blog.tags.slice(0, 3) : [];
+    var hasShadow = d.shadow && d.cardStyle !== 'minimal' && d.cardStyle !== 'bordered';
 
-  function buttonHtml(blogUrl, d) {
-    var s = [
-      'display:inline-flex', 'align-items:center', 'gap:8px',
-      'font-size:14px', 'font-weight:700', 'text-decoration:none',
-      'color:' + (d.buttonStyle === 'outline' ? d.buttonColor : d.buttonTextColor)
+    var box = [
+      'background:' + (d.cardStyle === 'gradient'
+        ? 'linear-gradient(160deg,' + d.backgroundColor + ',' + d.themeColor + '22)'
+        : d.backgroundColor),
+      'border-radius:' + Number(d.borderRadius) + 'px',
+      'box-shadow:' + (hasShadow ? '0 4px 24px rgba(0,0,0,.09)' : 'none'),
+      '--blg-glow:' + d.themeColor + '66'
     ];
-    if (d.buttonStyle === 'outline') {
-      s.push('border:2px solid ' + d.buttonColor, 'background:transparent');
-    } else {
-      s.push('background:' + d.buttonColor);
-    }
-    s.push('border-radius:' + (d.buttonStyle === 'pill' ? '999px' : '10px'));
-    s.push('padding:9px 20px');
-    return '<a href="' + esc(blogUrl) + '" class="link-btn blog-design-btn" style="' +
-      s.join(';') + '">' + esc(d.buttonText) +
-      ' <i class="fas fa-arrow-right"></i></a>';
-  }
+    if (d.cardStyle === 'bordered') box.push('border:2px solid ' + d.themeColor);
+    if (d.cardStyle === 'modern') box.push('border-top:5px solid ' + d.themeColor);
 
-  function buildBlogCard(blog, delay) {
-    var url = blog.pageUrl || ((blog.slug || '') + '.html');
-    var date = formatDate(blog.publishedAt || blog.createdAt);
-    var category = esc(blog.category || (blog.tags && blog.tags[0]) || 'Blog');
-    var author = esc(blog.author || 'Lil Sculpr Team');
-    var title = esc(blog.title || '');
-    var excerpt = esc(blog.excerpt || '');
-    var tags = Array.isArray(blog.tags) ? blog.tags : [];
+    var pill = head + 'display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:30px;line-height:1.3;';
+    var chips =
+      (d.showCategory && blog.category
+        ? '<span style="' + pill + 'background:' + esc(d.themeColor) + ';color:#fff;">' + esc(blog.category) + '</span>' : '') +
+      (d.showBadge && d.badgeText
+        ? '<span style="' + pill + 'background:' + esc(d.badgeColor) + ';color:' + esc(d.badgeTextColor) + ';">' + esc(d.badgeText) + '</span>' : '');
 
-    // Alternate accent color per card index (blue for even, orange for odd)
-    var isOrange = delay > 0.15;
-    var accentGrad = isOrange
-      ? 'linear-gradient(135deg,#ff6b00,#ff8c35)'
-      : 'linear-gradient(135deg,#034395,#1a6fd4)';
-    var accentSolid = isOrange ? '#ff6b00' : '#034395';
-    var tagBg = isOrange ? '#fff3e8' : '#e8f0fb';
-    var shadowColor = isOrange ? 'rgba(255,107,0,0.08)' : 'rgba(3,67,149,0.08)';
-    var shadowHoverColor = isOrange ? 'rgba(255,107,0,0.16)' : 'rgba(3,67,149,0.16)';
-
-    // Cover image or placeholder
-    var thumbHtml;
-    if (blog.coverImage) {
-      thumbHtml =
-        '<img src="' + esc(blog.coverImage) + '" alt="' + title +
-        '" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy">';
-    } else {
-      thumbHtml =
-        '<div style="width:100%;height:100%;background:linear-gradient(135deg,' + accentSolid + '22,' + accentSolid + '11);' +
-        'display:flex;align-items:center;justify-content:center;font-size:52px;">\uD83C\uDFA8</div>';
+    var image = '';
+    if (d.showImage) {
+      image =
+        '<div class="blg-card-img" style="height:' + Number(d.imageHeight) + 'px;">' +
+        (blog.coverImage
+          ? '<img src="' + esc(blog.coverImage) + '" alt="' + title + '" loading="lazy">'
+          : '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:52px;background:' + esc(d.themeColor) + '18;">\uD83C\uDFA8</div>') +
+        (chips ? '<div style="position:absolute;top:16px;left:16px;display:flex;flex-wrap:wrap;gap:6px;max-width:62%;">' + chips + '</div>' : '') +
+        (blog.readMinutes
+          ? '<div style="' + body + 'position:absolute;top:16px;right:16px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;line-height:1.5;padding:4px 10px;border-radius:20px;">' + Number(blog.readMinutes) + ' min read</div>' : '') +
+        '</div>';
     }
 
-    // Tag pills HTML
-    var tagPillsHtml = tags.slice(0, 3).map(function(t) {
-      return '<span style="background:' + tagBg + ';color:' + accentSolid + ';font-family:\'Catamaran\',sans-serif;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;">' + esc(t) + '</span>';
-    }).join('');
-
-    // Author avatar: use real image if exists, else initials circle
-    var authorImg =
-      '<img src="assets/img/blog/author-1.webp" alt="' + author + '" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid ' + (isOrange ? '#ffe0cc' : '#ccdaf5') + ';">';
-
-    var cardStyle =
-      'background:#fff;border-radius:20px;overflow:hidden;' +
-      'box-shadow:0 4px 24px ' + shadowColor + ';' +
-      'transition:transform 0.3s ease,box-shadow 0.3s ease;' +
-      'display:flex;flex-direction:column;height:100%;';
+    var outline = d.buttonStyle === 'outline';
+    var button =
+      '<a href="' + href + '" class="blg-card-btn" style="' + head +
+      'display:inline-block;flex-shrink:0;margin-left:auto;font-size:13px;font-weight:700;line-height:1.4;padding:9px 18px;text-decoration:none;' +
+      'color:' + esc(outline ? d.buttonColor : d.buttonTextColor) + ';' +
+      'background:' + (outline ? 'transparent' : esc(d.buttonColor)) + ';' +
+      'border:2px solid ' + esc(d.buttonColor) + ';' +
+      'border-radius:' + (d.buttonStyle === 'pill' ? 30 : 10) + 'px;">' + esc(d.buttonText) + ' \u2192</a>';
 
     return (
-      '<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="' + delay + 's" style="margin-bottom:32px;">' +
-      '<article class="blg-bc-card" style="' + cardStyle + '"' +
-      ' onmouseover="this.style.transform=\'translateY(-8px)\';this.style.boxShadow=\'0 16px 48px ' + shadowHoverColor + '\';"' +
-      ' onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 4px 24px ' + shadowColor + '\';">' +
-
-      // --- Thumbnail ---
-      '<div style="position:relative;overflow:hidden;height:220px;">' +
-      thumbHtml +
-      // Category badge top-left
-      '<div style="position:absolute;top:16px;left:16px;">' +
-      '<span style="background:' + accentGrad + ';color:#fff;font-family:\'Baloo 2\',cursive;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:30px;">' +
-      category + '</span>' +
-      '</div>' +
-      // Read time top-right
-      '<div style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);color:#fff;font-family:\'Catamaran\',sans-serif;font-size:11px;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:5px;">' +
-      '<i class="fas fa-clock" style="font-size:10px;"></i> 5 min read' +
-      '</div>' +
-      '</div>' +
-
-      // --- Body ---
-      '<div style="padding:24px 24px 20px;flex:1;display:flex;flex-direction:column;">' +
-
-      // Date row
-      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;">' +
-      '<i class="fas fa-calendar-alt" style="color:' + accentSolid + ';font-size:11px;"></i>' +
-      '<span style="font-family:\'Catamaran\',sans-serif;font-size:12px;color:#999;">' + esc(date) + '</span>' +
-      '</div>' +
-
-      // Title
-      '<h3 style="font-family:\'Baloo 2\',cursive;font-size:20px;font-weight:800;color:#1a1a2e;line-height:1.35;margin:0 0 12px;">' +
-      '<a href="' + esc(url) + '" style="color:inherit;text-decoration:none;">' + title + '</a>' +
-      '</h3>' +
-
-      // Excerpt
-      (excerpt ? '<p style="font-family:\'Catamaran\',sans-serif;font-size:14.5px;color:#666;line-height:1.7;margin:0 0 20px;flex:1;">' + excerpt + '</p>' : '<div style="flex:1;"></div>') +
-
-      // Tag pills
-      (tagPillsHtml ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;">' + tagPillsHtml + '</div>' : '') +
-
-      // Footer
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f0f0;padding-top:16px;">' +
-      '<div style="display:flex;align-items:center;gap:10px;">' +
-      authorImg +
-      '<div>' +
-      '<div style="font-family:\'Baloo 2\',cursive;font-size:13px;font-weight:700;color:#333;line-height:1.2;">' + author + '</div>' +
-      '<div style="font-family:\'Catamaran\',sans-serif;font-size:11px;color:#aaa;">Academy Blog</div>' +
-      '</div>' +
-      '</div>' +
-      '<a href="' + esc(url) + '" style="display:inline-flex;align-items:center;gap:6px;background:' + accentGrad + ';color:#fff;font-family:\'Baloo 2\',cursive;font-size:13px;font-weight:700;padding:9px 18px;border-radius:30px;text-decoration:none;transition:opacity 0.2s;"' +
-      ' onmouseover="this.style.opacity=\'0.85\';" onmouseout="this.style.opacity=\'1\';">' +
-      'Read More <i class="fas fa-arrow-right" style="font-size:11px;"></i>' +
-      '</a>' +
-      '</div>' + // footer
-
-      '</div>' + // body
-      '</article>' +
-      '</div>'
+      '<article class="blg-card blg-hover-' + esc(d.hoverEffect) + '" style="' + esc(box.join(';')) + '">' + image +
+      '<div style="padding:' + Number(d.cardPadding) + 'px;flex:1;display:flex;flex-direction:column;">' +
+      (!d.showImage && chips ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' + chips + '</div>' : '') +
+      (d.showDate && dateText
+        ? '<div style="' + body + 'font-size:12.5px;font-weight:600;color:' + esc(d.metaColor) + ';margin-bottom:10px;">' + esc(dateText) + '</div>' : '') +
+      '<h3 style="' + head + 'font-size:20px;font-weight:800;color:' + esc(d.textColor) + ';line-height:1.35;margin:0 0 12px;overflow-wrap:anywhere;">' +
+      '<a href="' + href + '" style="color:inherit;text-decoration:none;">' + title + '</a></h3>' +
+      '<p style="' + body + 'font-size:14.5px;color:' + esc(d.excerptColor) + ';line-height:1.7;margin:0 0 20px;flex:1;">' + esc(blog.excerpt) + '</p>' +
+      (tags.length
+        ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;">' + tags.map(function (t) {
+            return '<span style="' + body + 'background:' + esc(d.themeColor) + '18;color:' + esc(d.themeColor) + ';font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;">' + esc(t) + '</span>';
+          }).join('') + '</div>' : '') +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(0,0,0,.07);padding-top:16px;">' +
+      (d.showAuthor
+        ? '<span style="' + head + 'font-size:13px;font-weight:700;color:' + esc(d.textColor) + ';line-height:1.3;">' + esc(blog.author || 'Lil Sculpr Team') + '</span>' : '') +
+      button + '</div></div></article>'
     );
+  }
+  /* BLOG-CARD-END */
+
+  // Older hand-made articles that are not in the admin panel. Shown after the
+  // dynamic posts, so the homepage section is never empty.
+  var STATIC_POSTS = [
+    {
+      title: "Why Clay Modelling is Important for Kids' Brain Development",
+      pageUrl: 'why-clay-modelling-is-important-for-kids.html',
+      coverImage: 'assets/img/blog/blog-1.webp', category: 'Child Development',
+      excerpt: 'From strengthening fine motor skills to boosting creativity, discover the science-backed benefits of clay art for growing minds.',
+      tags: ['Fine Motor Skills', 'Creativity', 'Kids'], publishedAt: '2026-08-14', readMinutes: 5
+    },
+    {
+      title: 'Best Clay Modelling Academies in India \u2014 An Honest Look',
+      pageUrl: 'best-clay-modelling-academies-in-india.html',
+      coverImage: 'assets/img/blog/blog-2.webp', category: 'Academy Guide',
+      excerpt: 'We break down what makes a great clay academy \u2014 from structured curriculum to certified instructors \u2014 and where Lil Sculpr stands out.',
+      tags: ['Academy', 'India', 'Guide'], publishedAt: '2026-07-28', readMinutes: 7,
+      design: { themeColor: '#ff6b00', buttonColor: '#ff6b00' }
+    },
+    {
+      title: 'Why Lil Sculpr is the Best Clay Modelling Academy for Kids',
+      pageUrl: 'why-lil-sculptr-is-the-best-clay-modelling-academy-for-kids.html',
+      coverImage: 'assets/img/blog/blog-3.webp', category: 'Our Story',
+      excerpt: "From our 12-level structured curriculum to national award-winning instructors \u2014 here's why 565+ students trust Lil Sculpr to shape their creativity.",
+      tags: ['Lil Sculpr', 'Awards', 'Curriculum'], publishedAt: '2026-07-10', readMinutes: 6
+    }
+  ];
+
+  function blogUrl(blog) {
+    return blog.pageUrl || ((blog.slug || '') + '.html');
+  }
+
+  function buildBlogCard(blog) {
+    return blogCardHtml(blog, blogUrl(blog), formatDate(blog.publishedAt || blog.createdAt));
   }
 
   /* ── Carousel helpers ────────────────────────────────────────── */
@@ -264,7 +226,10 @@
 
   function injectStyles() {
     if (document.getElementById('blogs-loader-styles')) return;
-    var css = '@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 3px rgba(255,107,0,0.18);}50%{box-shadow:0 0 0 6px rgba(255,107,0,0.08);}}';
+    var css = '@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 3px rgba(255,107,0,0.18);}50%{box-shadow:0 0 0 6px rgba(255,107,0,0.08);}}' +
+      // Same height for every card in the homepage carousel
+      '[data-blogs-carousel] .slick-track{display:flex;}[data-blogs-carousel] .slick-slide{height:auto;}' +
+      BLOG_CARD_CSS;
     var tag = document.createElement('style');
     tag.id = 'blogs-loader-styles';
     tag.textContent = css;
@@ -296,12 +261,6 @@
 
   /* ── Render targets ──────────────────────────────────────────── */
 
-  function renderMessage($target, message) {
-    $target.html(
-      '<div class="col-12 text-center py-5"><p class="text-muted">' + message + '</p></div>'
-    );
-  }
-
   function fetchBlogs(limit) {
     // Try each API base in order. On localhost the config already points to
     // the local backend, so no extra fallback is needed here.
@@ -322,43 +281,42 @@
   function loadBlogs() {
     injectStyles();
 
-    var $targets = jQuery('[data-blogs-carousel], [data-blogs-grid]');
+    var $targets = jQuery('[data-blogs-carousel], [data-blogs-prepend]');
     if (!$targets.length) return;
 
     var limit = parseInt($targets.first().attr('data-limit'), 10) || 12;
 
+    function render(blogs) {
+      var urls = blogs.map(blogUrl);
+
+      $targets.each(function () {
+        var $t = jQuery(this);
+
+        // blog.html: put the dynamic posts before the hand-made cards
+        if ($t.is('[data-blogs-prepend]')) {
+          $t.prepend(blogs.map(buildBlogCard).join(''));
+          return;
+        }
+
+        // Homepage carousel: dynamic posts first, then the hand-made ones
+        var posts = blogs.concat(STATIC_POSTS.filter(function (p) {
+          return urls.indexOf(p.pageUrl) === -1;
+        })).slice(0, limit);
+        $t.html(posts.map(function (b) {
+          return '<div class="col-lg-4 col-md-6" style="padding-top:12px;padding-bottom:32px;">' + buildBlogCard(b) + '</div>';
+        }).join(''));
+        refreshCarousel($t);
+      });
+
+      renderFooterRecent(blogs);
+    }
+
     fetchBlogs(limit)
       .done(function (resp) {
-        var blogs = (resp && resp.success && resp.data) ? resp.data : [];
-
-        $targets.each(function () {
-          var $t = jQuery(this);
-          if (!blogs.length) {
-            renderMessage($t, 'No blog posts published yet. Check back soon!');
-            return;
-          }
-          var html = blogs.map(function (b, i) {
-            return buildBlogCard(b, (0.1 + (i % 3) * 0.1).toFixed(2));
-          }).join('');
-
-          if ($t.is('[data-blogs-carousel]')) {
-            $t.html(html);
-            refreshCarousel($t);
-          } else {
-            $t.addClass('row').html(html);
-          }
-        });
-
-        renderFooterRecent(blogs);
-
-        if (typeof WOW !== 'undefined') {
-          try { new WOW().init(); } catch (e) { /* noop */ }
-        }
+        render((resp && resp.success && resp.data) || []);
       })
       .fail(function () {
-        $targets.each(function () {
-          renderMessage(jQuery(this), 'Unable to load blogs right now. Please try again later.');
-        });
+        render([]); // still show the hand-made articles
       });
   }
 

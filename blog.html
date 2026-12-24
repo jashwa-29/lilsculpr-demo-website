@@ -57,8 +57,8 @@
           Tips, inspiration, and behind-the-scenes moments from our vibrant clay community.
         </p>
 
-        <!-- Cards Row -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;max-width:1100px;margin:0 auto;">
+        <!-- Cards Row: posts from the admin panel are added in front of these -->
+        <div data-blogs-prepend data-limit="100" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;max-width:1100px;margin:0 auto;">
 
           <!-- Blog Card 1 -->
           <article id="blog-card-1" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(3,67,149,0.08);transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;flex-direction:column;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 16px 48px rgba(3,67,149,0.16)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 24px rgba(3,67,149,0.08)';">
@@ -216,6 +216,16 @@
   <script src="assets/js/jquery-3.5.0.min.js"></script>
   <script src="assets/js/bootstrap.min.js"></script>
   <script src="assets/js/slick.min.js"></script>
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/js/isotope.pkgd.min.js"></script>
+  <script src="assets/js/jquery-ui.min.js"></script>
+  <script src="assets/js/jquery.counterup.min.js"></script>
+  <script src="assets/js/parallax.min.js"></script>
+  <script src="assets/js/vscustom-carousel.min.js"></script>
+  <script src="assets/js/wow.min.js"></script>
   <script src="assets/js/main.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/blogs-loader.js"></script>
 </body>
 </html>
